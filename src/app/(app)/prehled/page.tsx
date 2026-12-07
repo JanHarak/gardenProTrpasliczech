@@ -49,12 +49,14 @@ export default async function PrehledPage() {
   const horizon = addDays(today, 14) > monthEnd ? addDays(today, 14) : monthEnd;
 
   const supabase = await createClient();
-  const forecast = await getForecastSafe(garden.lat, garden.lon);
-  const crops = await gardenCrops(ctx);
 
-  const [tasks, rangeTasks, journalRes, tipsRes, itemsRes, cropRows, tipCtx] = await Promise.all([
-    todaysTasks(ctx, forecast, 6),
-    ensureTasks(ctx, monthStart, horizon, forecast),
+  // Stage 1 — everything independent runs concurrently, so the external
+  // weather call no longer serializes ahead of the DB queries (and the DB
+  // queries no longer wait for the forecast). Previously forecast and crops
+  // were awaited one after another before any of these even started.
+  const [forecast, crops, journalRes, tipsRes, itemsRes] = await Promise.all([
+    getForecastSafe(garden.lat, garden.lon),
+    gardenCrops(ctx),
     supabase
       .from("journal_entries")
       .select("id, type, text, occurred_at, photos")
@@ -64,6 +66,12 @@ export default async function PrehledPage() {
       .limit(3),
     supabase.from("tips").select("id, slug, title, perex, topic, weather_trigger, crop_pks, months"),
     supabase.from("garden_items").select("id, kind, name, x, y, width, length, rotation, plantable, updated_at").eq("garden_id", garden.id),
+  ]);
+
+  // Stage 2 — work that needs the forecast (tasks) or the crop list.
+  const [tasks, rangeTasks, cropRows, tipCtx] = await Promise.all([
+    todaysTasks(ctx, forecast, 6),
+    ensureTasks(ctx, monthStart, horizon, forecast),
     crops.length
       ? supabase.from("crops").select("crop_pk, slug, icon, category").in("crop_pk", crops.map((c) => c.crop_pk))
       : Promise.resolve({ data: [] as { crop_pk: number | null; slug: string | null; icon: string | null; category: string | null }[] }),
