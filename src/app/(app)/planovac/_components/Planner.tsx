@@ -9,7 +9,7 @@ import type { ItemKind, Season } from "@/lib/types";
 import { dismissSetup, loadCropContext, syncPlan } from "../actions";
 import { AERIAL_LABEL, AERIAL_OPACITY, aerialUnderlay, nextAerialLevel, parseOrigin, type AerialLevel } from "../_lib/aerial";
 import { estimatePlants } from "../_lib/crops";
-import { findFreeSpot, formatDims, area, resizeFootprint, rotateItem, round2, type Rect } from "../_lib/geometry";
+import { findFreeSpot, formatDims, area, resizeFootprint, rotateItem, rotateTo, round2, type Rect } from "../_lib/geometry";
 import { buildRelMap, computeWarnings, plantingsFor } from "../_lib/rules";
 import type { CropInfo, DiaryEntry, NeighborRel, PlanItem, PlanPlanting, PlanSnapshot, SyncInput, Tool } from "../_lib/types";
 import { DetailPanel } from "./DetailPanel";
@@ -323,6 +323,13 @@ export function Planner(props: Props) {
     patchItem(id, rotateItem(it));
   };
 
+  /** Free rotation: absolute angle in degrees, around the object's centre. */
+  const rotateToAngle = (id: string, deg: number) => {
+    const it = planRef.current.items.find((i) => i.id === id);
+    if (!it) return;
+    patchItem(id, rotateTo(it, deg));
+  };
+
   const nudge = (dx: number, dy: number) => {
     if (!selectedId) return;
     const it = planRef.current.items.find((i) => i.id === selectedId);
@@ -563,10 +570,14 @@ export function Planner(props: Props) {
                 onGestureStart={onGestureStart}
                 onGestureEnd={onGestureEnd}
                 onLiveMove={(id, x, y) => patchItem(id, { x, y }, false)}
-                onLiveResize={(id, w, h) => resize(id, w, h, false)}
+                onLivePatch={(id, patch) => patchItem(id, patch, false)}
                 onDraw={onDraw}
                 onNudge={nudge}
                 onRotate={() => selectedId && rotate(selectedId)}
+                onRotateBy={(d) => {
+                  const it = selectedId ? planRef.current.items.find((i) => i.id === selectedId) : null;
+                  if (it) rotateToAngle(it.id, it.rotation + d);
+                }}
                 onDelete={() => selectedId && removeItem(selectedId)}
               />
             ) : (
@@ -574,7 +585,7 @@ export function Planner(props: Props) {
             )}
           </div>
           <div className="flex flex-wrap justify-between gap-2 text-xs text-muted">
-            <span>1 čtverec = 1 m · tažením posunete, rohem změníte velikost (se Shiftem po 10 cm)</span>
+            <span>1 čtverec = 1 m · tažením posunete, rohem změníte velikost, kroužkem nad objektem otočíte (se Shiftem jemně)</span>
             <span>Tečky = počet rostlin podle doporučeného sponu</span>
           </div>
 
@@ -614,6 +625,7 @@ export function Planner(props: Props) {
           onResize={(id, w, h) => resize(id, w, h)}
           onMoveTo={(id, x, y) => patchItem(id, { x: round2(x), y: round2(y) })}
           onRotate={rotate}
+          onRotateTo={rotateToAngle}
           onRemove={removeItem}
           onConfirm={(id) => patchItem(id, { confirmed: true, needs_check: false })}
           onRemovePlanting={removePlanting}

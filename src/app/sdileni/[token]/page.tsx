@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { LogoMark } from "@/components/icons";
+import { footprint } from "@/app/(app)/planovac/_lib/geometry";
 import { GARDEN_SIZE_LABELS, GARDEN_TYPE_LABELS, ITEM_KINDS } from "@/lib/labels";
 import { SEASON_LABELS, todayISO } from "@/lib/dates";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -108,15 +109,17 @@ export default async function SharedGardenPage({ params }: PageProps<"/sdileni/[
                 const y = Number(it.y);
                 const w = Number(it.width);
                 const l = Number(it.length);
-                const cx = x + w / 2;
-                const cy = y + l / 2;
+                // x, y = top-left of the rotated footprint
+                const fp = footprint({ width: w, length: l, rotation: Number(it.rotation) || 0 });
+                const cx = x + fp.w / 2;
+                const cy = y + fp.h / 2;
                 const fs = Math.max(0.22, Math.min(0.45, Math.min(w, l) / 3));
                 return (
                   <g key={it.id} transform={it.rotation ? `rotate(${it.rotation} ${cx} ${cy})` : undefined}>
                     {k?.round ? (
                       <ellipse cx={cx} cy={cy} rx={w / 2} ry={l / 2} fill={k.fill} stroke="rgb(0 0 0 / 0.15)" strokeWidth={0.03} />
                     ) : (
-                      <rect x={x} y={y} width={w} height={l} rx={0.08} fill={k?.fill ?? "#ccc"} stroke="rgb(0 0 0 / 0.15)" strokeWidth={0.03} />
+                      <rect x={cx - w / 2} y={cy - l / 2} width={w} height={l} rx={0.08} fill={k?.fill ?? "#ccc"} stroke="rgb(0 0 0 / 0.15)" strokeWidth={0.03} />
                     )}
                     {Math.min(w, l) >= 0.7 ? (
                       <text x={cx} y={cy} fontSize={fs} textAnchor="middle" dominantBaseline="middle" fill={k?.text ?? "#000"} fontWeight={700} transform={it.rotation ? `rotate(${-it.rotation} ${cx} ${cy})` : undefined}>

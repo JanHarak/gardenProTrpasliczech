@@ -5,6 +5,7 @@ import { Constants } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 import { CROP_COLS, toCropInfo } from "./_lib/crops";
 import { fetchCropContext } from "./_lib/crop-context";
+import { normRotation } from "./_lib/geometry";
 import type { CropInfo, NeighborRel, PlanItem, PlanPlanting, SyncInput } from "./_lib/types";
 
 const KINDS = new Set<string>(Constants.public.Enums.item_kind);
@@ -19,7 +20,7 @@ const num = (v: unknown, min: number, max: number) => {
 
 function cleanItem(it: PlanItem, gardenId: string) {
   if (!UUID.test(it.id) || !KINDS.has(it.kind)) return null;
-  const rotation = [0, 90, 180, 270].includes(it.rotation) ? it.rotation : 0;
+  const rotation = normRotation(Number(it.rotation));
   return {
     id: it.id,
     garden_id: gardenId,

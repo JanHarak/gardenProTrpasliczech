@@ -22,6 +22,7 @@ import {
   parseISO,
 } from "@/lib/dates";
 import { holidayOn } from "@/lib/holidays";
+import { footprint } from "@/app/(app)/planovac/_lib/geometry";
 import { ITEM_KINDS } from "@/lib/labels";
 import { nameDayLine } from "@/lib/namedays";
 import { createClient } from "@/lib/supabase/server";
@@ -400,13 +401,21 @@ function GardenPreview({ widthM, lengthM, items, today, className = "" }: { widt
         >
           {items.map((i) => {
             const k = ITEM_KINDS[i.kind];
-            const rot = i.rotation === 90 || i.rotation === 270;
-            const iw = Number(rot ? i.length : i.width);
-            const il = Number(rot ? i.width : i.length);
-            return k?.round ? (
-              <ellipse key={i.id} cx={Number(i.x) + iw / 2} cy={Number(i.y) + il / 2} rx={iw / 2} ry={il / 2} fill={k.fill} />
-            ) : (
-              <rect key={i.id} x={Number(i.x)} y={Number(i.y)} width={iw} height={il} rx={Math.min(iw, il) * 0.08} fill={k?.fill ?? "#ccc"} />
+            const rot = Number(i.rotation) || 0;
+            const iw = Number(i.width);
+            const il = Number(i.length);
+            // x, y = top-left of the rotated footprint
+            const fp = footprint({ width: iw, length: il, rotation: rot });
+            const cx = Number(i.x) + fp.w / 2;
+            const cy = Number(i.y) + fp.h / 2;
+            return (
+              <g key={i.id} transform={rot ? `rotate(${rot} ${cx} ${cy})` : undefined}>
+                {k?.round ? (
+                  <ellipse cx={cx} cy={cy} rx={iw / 2} ry={il / 2} fill={k.fill} />
+                ) : (
+                  <rect x={cx - iw / 2} y={cy - il / 2} width={iw} height={il} rx={Math.min(iw, il) * 0.08} fill={k?.fill ?? "#ccc"} />
+                )}
+              </g>
             );
           })}
         </svg>

@@ -1,6 +1,7 @@
 import type { Enums, ItemKind, Season } from "@/lib/types";
 
-export type Rotation = 0 | 90 | 180 | 270;
+/** Clockwise angle in degrees, 0 ≤ r < 360, 0.1° precision. */
+export type Rotation = number;
 export type RotationGroup = Enums["rotation_group"];
 
 /** Planner object in local metres. x, y = top-left corner of the (rotated) footprint. */

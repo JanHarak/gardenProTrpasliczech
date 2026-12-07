@@ -5,7 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Planner } from "./_components/Planner";
 import { fetchCropContext } from "./_lib/crop-context";
 import { CROP_COLS, toCropInfo } from "./_lib/crops";
-import type { DiaryEntry, PlanItem, PlanPlanting, Rotation } from "./_lib/types";
+import { normRotation } from "./_lib/geometry";
+import type { DiaryEntry, PlanItem, PlanPlanting } from "./_lib/types";
 
 export const metadata: Metadata = { title: "Plánovač zahrady" };
 
@@ -26,7 +27,7 @@ export default async function PlannerPage({ searchParams }: PageProps<"/planovac
     y: Number(r.y),
     width: Number(r.width),
     length: Number(r.length),
-    rotation: ([0, 90, 180, 270].includes(r.rotation) ? r.rotation : 0) as Rotation,
+    rotation: normRotation(Number(r.rotation)),
     plantable: r.plantable,
     source: r.source,
     confirmed: r.confirmed,

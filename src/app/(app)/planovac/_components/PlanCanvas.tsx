@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { ITEM_KINDS } from "@/lib/labels";
 import type { Season } from "@/lib/types";
 import { cropColor } from "../_lib/crops";
-import { SUN_ELEVATION, convexHull, footprint, formatDims, formatM, northVector, rectOf, snap, type Rect } from "../_lib/geometry";
+import { SUN_ELEVATION, centerOf, convexHull, cornersOf, footprint, formatDims, formatM, normRotation, northVector, rectOf, round2, snap, type Rect } from "../_lib/geometry";
 import { hasWarning, type ItemWarnings } from "../_lib/rules";
 import type { AerialUnderlay } from "../_lib/aerial";
 import type { CropInfo, PlanItem, PlanPlanting, Tool } from "../_lib/types";
@@ -15,7 +15,8 @@ type Pt = { x: number; y: number };
 
 type Gesture =
   | { type: "move"; id: string; start: Pt; orig: Pt; moved: boolean }
-  | { type: "resize"; id: string; start: Pt; orig: { w: number; h: number } }
+  | { type: "resize"; id: string; start: Pt; orig: { w: number; l: number; rotation: number; corner: Pt } }
+  | { type: "rotate"; id: string; center: Pt; item: PlanItem }
   | { type: "pan"; start: Pt; orig: View; moved: boolean }
   | { type: "draw"; kind: "bed" | "path"; start: Pt }
   | { type: "measure"; start: Pt }
@@ -41,15 +42,20 @@ export type CanvasProps = {
   onGestureStart: () => void;
   onGestureEnd: () => void;
   onLiveMove: (id: string, x: number, y: number) => void;
-  onLiveResize: (id: string, fw: number, fh: number) => void;
+  /** Live (no history) change during resize / rotate gestures */
+  onLivePatch: (id: string, patch: Partial<PlanItem>) => void;
   onDraw: (kind: "bed" | "path", rect: Rect) => void;
   onNudge: (dx: number, dy: number) => void;
   onRotate: () => void;
+  /** Rotate the selected object by a number of degrees (keys [ and ]) */
+  onRotateBy: (deg: number) => void;
   onDelete: () => void;
 };
 
 const MIN_ZOOM = 3;
 const MAX_ZOOM = 320;
+/** Distance of the rotation handle above the object, px */
+const ROT_ARM = 30;
 
 function outlineRings(outline: unknown): Pt[][] {
   const o = outline as { type?: string; coordinates?: unknown } | null;
@@ -123,7 +129,7 @@ export function PlanCanvas(p: CanvasProps) {
   const startPinchIfNeeded = () => {
     if (pointers.current.size !== 2) return false;
     const g = gesture.current;
-    if (g && (g.type === "move" || g.type === "resize")) p.onGestureEnd();
+    if (g && (g.type === "move" || g.type === "resize" || g.type === "rotate")) p.onGestureEnd();
     const [a, b] = [...pointers.current.values()];
     gesture.current = { type: "pinch", dist0: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, orig: v };
     setPreview(null);
@@ -149,9 +155,19 @@ export function PlanCanvas(p: CanvasProps) {
     const s = local(e.clientX, e.clientY);
     pointers.current.set(e.pointerId, s);
     if (startPinchIfNeeded()) return;
-    const f = footprint(it);
     p.onGestureStart();
-    gesture.current = { type: "resize", id: it.id, start: toWorld(s), orig: { w: f.w, h: f.h } };
+    gesture.current = { type: "resize", id: it.id, start: toWorld(s), orig: { w: it.width, l: it.length, rotation: it.rotation, corner: cornersOf(it)[0] } };
+  };
+
+  const onRotateHandlePointerDown = (e: ReactPointerEvent, it: PlanItem) => {
+    if (e.button > 0) return;
+    e.stopPropagation();
+    svgRef.current?.setPointerCapture(e.pointerId);
+    const s = local(e.clientX, e.clientY);
+    pointers.current.set(e.pointerId, s);
+    if (startPinchIfNeeded()) return;
+    p.onGestureStart();
+    gesture.current = { type: "rotate", id: it.id, center: centerOf(it), item: it };
   };
 
   const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
@@ -203,9 +219,25 @@ export function PlanCanvas(p: CanvasProps) {
       if (Math.abs(dx) + Math.abs(dy) > 0.05) g.moved = true;
       if (g.moved) p.onLiveMove(g.id, snap(g.orig.x + dx, step), snap(g.orig.y + dy, step));
     } else if (g.type === "resize") {
-      const fw = Math.max(0.5, snap(g.orig.w + (w.x - g.start.x), step));
-      const fh = Math.max(0.5, snap(g.orig.h + (w.y - g.start.y), step));
-      p.onLiveResize(g.id, fw, fh);
+      // Drag in the object's own axes; the opposite (top-left) corner stays put.
+      const t = (g.orig.rotation * Math.PI) / 180;
+      const cos = Math.cos(t);
+      const sin = Math.sin(t);
+      const dx = w.x - g.start.x;
+      const dy = w.y - g.start.y;
+      const width = Math.max(0.5, snap(g.orig.w + dx * cos + dy * sin, step));
+      const length = Math.max(0.5, snap(g.orig.l - dx * sin + dy * cos, step));
+      const cx = g.orig.corner.x + (width / 2) * cos - (length / 2) * sin;
+      const cy = g.orig.corner.y + (width / 2) * sin + (length / 2) * cos;
+      const fp = footprint({ width, length, rotation: g.orig.rotation });
+      p.onLivePatch(g.id, { width, length, x: round2(cx - fp.w / 2), y: round2(cy - fp.h / 2) });
+    } else if (g.type === "rotate") {
+      // Handle sits above the object: pointing up = 0°. Snaps to 15°, Shift = 1°.
+      const raw = (Math.atan2(w.y - g.center.y, w.x - g.center.x) * 180) / Math.PI + 90;
+      const stepDeg = e.shiftKey ? 1 : 15;
+      const rotation = normRotation(Math.round(raw / stepDeg) * stepDeg);
+      const fp = footprint({ ...g.item, rotation });
+      p.onLivePatch(g.id, { rotation, x: round2(g.center.x - fp.w / 2), y: round2(g.center.y - fp.h / 2) });
     } else if (g.type === "draw" || g.type === "measure") {
       setPreview({ type: g.type, a: g.start, b: w });
     }
@@ -220,7 +252,7 @@ export function PlanCanvas(p: CanvasProps) {
       return;
     }
     gesture.current = null;
-    if (g.type === "move" || g.type === "resize") p.onGestureEnd();
+    if (g.type === "move" || g.type === "resize" || g.type === "rotate") p.onGestureEnd();
     else if (g.type === "pan") {
       if (!g.moved) p.onSelect(null);
     } else if (g.type === "draw") {
@@ -249,6 +281,9 @@ export function PlanCanvas(p: CanvasProps) {
     } else if ((e.key === "r" || e.key === "R") && p.selectedId && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       p.onRotate();
+    } else if ((e.key === "[" || e.key === "]") && p.selectedId) {
+      e.preventDefault();
+      p.onRotateBy((e.key === "]" ? 1 : -1) * (e.shiftKey ? 1 : 15));
     } else if ((e.key === "Delete" || e.key === "Backspace") && p.selectedId) {
       e.preventDefault();
       p.onDelete();
@@ -274,14 +309,8 @@ export function PlanCanvas(p: CanvasProps) {
     ? p.items
         .filter((it) => ITEM_KINDS[it.kind].height >= 0.5)
         .map((it) => {
-          const r = rectOf(it);
           const len = ITEM_KINDS[it.kind].height / Math.tan((SUN_ELEVATION[p.season] * Math.PI) / 180);
-          const corners = [
-            { x: r.x, y: r.y },
-            { x: r.x + r.w, y: r.y },
-            { x: r.x + r.w, y: r.y + r.h },
-            { x: r.x, y: r.y + r.h },
-          ];
+          const corners = cornersOf(it);
           const hull = convexHull([...corners, ...corners.map((c) => ({ x: c.x + north.x * len, y: c.y + north.y * len }))]);
           return { id: it.id, points: hull.map((c) => `${sx(c.x)},${sy(c.y)}`).join(" ") };
         })
@@ -304,7 +333,7 @@ export function PlanCanvas(p: CanvasProps) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         role="group"
-        aria-label={`Mapa zahrady ${formatDims(p.width, p.length)}. Šipky posunou vybraný objekt o 0,5 m, se Shiftem o 0,1 m. R otočí, Delete odstraní.`}
+        aria-label={`Mapa zahrady ${formatDims(p.width, p.length)}. Šipky posunou vybraný objekt o 0,5 m, se Shiftem o 0,1 m. R otočí o 90°, [ a ] o 15° (se Shiftem o 1°), Delete odstraní.`}
       >
         <rect x={sx(0)} y={sy(0)} width={p.width * v.zoom} height={p.length * v.zoom} fill="#F4F9F4" stroke="#B9D3BC" strokeWidth={2} />
         {p.aerial && p.aerialOpacity ? (
@@ -333,10 +362,17 @@ export function PlanCanvas(p: CanvasProps) {
         {sorted.map((it) => {
           const def = ITEM_KINDS[it.kind];
           const r = rectOf(it);
-          const X = sx(r.x);
-          const Y = sy(r.y);
-          const Wp = r.w * v.zoom;
-          const Hp = r.h * v.zoom;
+          const c = centerOf(it);
+          const CX = sx(c.x);
+          const CY = sy(c.y);
+          // own size in px; X, Y = top-left in the object's frame (before rotation)
+          const Wp = it.width * v.zoom;
+          const Hp = it.length * v.zoom;
+          const X = CX - Wp / 2;
+          const Y = CY - Hp / 2;
+          const rot = it.rotation;
+          // keep text readable: turn the content upside up when the object points down
+          const flip = rot > 90 && rot <= 270;
           const sel = it.id === p.selectedId;
           const warn = p.warnings.get(it.id);
           const warned = hasWarning(warn);
@@ -351,7 +387,7 @@ export function PlanCanvas(p: CanvasProps) {
           const rowsFit = Math.max(0, Math.floor((Hp - dotTop - 6) / 10));
           const visibleDots = dots.slice(0, cols * rowsFit);
           const cropNames = crops.map((c) => p.crops.get(c.crop_pk)?.name ?? "").filter(Boolean).join(", ");
-          const desc = `${it.name}, ${def.label}, ${formatDims(it.width, it.length, def.round)}, ${formatM(it.x)} m zleva, ${formatM(it.y)} m shora${it.plantable ? `, ${cropNames || "volno"}` : ""}${warned ? ", má upozornění" : ""}`;
+          const desc = `${it.name}, ${def.label}, ${formatDims(it.width, it.length, def.round)}${rot ? `, otočeno o ${formatM(rot)}°` : ""}, ${formatM(it.x)} m zleva, ${formatM(it.y)} m shora${it.plantable ? `, ${cropNames || "volno"}` : ""}${warned ? ", má upozornění" : ""}`;
           return (
             <g
               key={it.id}
@@ -370,49 +406,63 @@ export function PlanCanvas(p: CanvasProps) {
               onBlur={() => setFocusedId((f) => (f === it.id ? null : f))}
               style={{ cursor: p.tool === "select" ? "move" : "crosshair", outline: "none" }}
             >
-              {def.round ? (
-                <ellipse cx={X + Wp / 2} cy={Y + Hp / 2} rx={Wp / 2} ry={Hp / 2} fill={def.fill} fillOpacity={it.kind === "fruit_tree" ? 0.8 : 1} stroke={warned ? "#C25E00" : "rgba(23,37,26,0.25)"} strokeWidth={warned ? 2 : 1} strokeDasharray={it.kind === "fruit_tree" || warned ? "5 3" : undefined} />
-              ) : (
-                <rect x={X} y={Y} width={Wp} height={Hp} rx={Math.min(6, Wp / 4, Hp / 4)} fill={def.fill} fillOpacity={it.kind === "greenhouse" ? 0.85 : 1} stroke={warned ? "#C25E00" : "rgba(23,37,26,0.25)"} strokeWidth={warned ? 2 : 1} strokeDasharray={warned ? "5 3" : undefined} />
-              )}
-              {!it.confirmed ? <rect x={X + 2} y={Y + 2} width={Math.max(0, Wp - 4)} height={Math.max(0, Hp - 4)} fill="none" stroke="#1D4A7A" strokeDasharray="3 3" /> : null}
-              {showLabel ? (
-                <text x={X + 6} y={Y + 15} fontSize={12} fontWeight={800} fill={def.text} style={{ pointerEvents: "none" }}>
-                  {label}
+              <g transform={rot ? `rotate(${rot} ${CX} ${CY})` : undefined}>
+                {def.round ? (
+                  <ellipse cx={CX} cy={CY} rx={Wp / 2} ry={Hp / 2} fill={def.fill} fillOpacity={it.kind === "fruit_tree" ? 0.8 : 1} stroke={warned ? "#C25E00" : "rgba(23,37,26,0.25)"} strokeWidth={warned ? 2 : 1} strokeDasharray={it.kind === "fruit_tree" || warned ? "5 3" : undefined} />
+                ) : (
+                  <rect x={X} y={Y} width={Wp} height={Hp} rx={Math.min(6, Wp / 4, Hp / 4)} fill={def.fill} fillOpacity={it.kind === "greenhouse" ? 0.85 : 1} stroke={warned ? "#C25E00" : "rgba(23,37,26,0.25)"} strokeWidth={warned ? 2 : 1} strokeDasharray={warned ? "5 3" : undefined} />
+                )}
+                {!it.confirmed ? <rect x={X + 2} y={Y + 2} width={Math.max(0, Wp - 4)} height={Math.max(0, Hp - 4)} fill="none" stroke="#1D4A7A" strokeDasharray="3 3" /> : null}
+                <g transform={flip ? `rotate(180 ${CX} ${CY})` : undefined} style={{ pointerEvents: "none" }}>
+                  {showLabel ? (
+                    <text x={X + 6} y={Y + 15} fontSize={12} fontWeight={800} fill={def.text}>
+                      {label}
+                    </text>
+                  ) : null}
+                  {it.plantable
+                    ? visibleDots.map((d, i) => <circle key={i} cx={X + 10 + (i % cols) * 10} cy={Y + dotTop + 4 + Math.floor(i / cols) * 10} r={3.5} fill={d.c} stroke="#fff" strokeWidth={1} />)
+                    : Wp > 30 && Hp > 30 ? (
+                        <Icon name={def.icon} x={CX - 11} y={CY - (showLabel && Hp > 50 ? 4 : 11)} size={22} strokeWidth={1.8} style={{ color: def.text }} />
+                      ) : null}
+                </g>
+                {sel || focusedId === it.id ? (
+                  <rect x={X - 4} y={Y - 4} width={Wp + 8} height={Hp + 8} rx={8} fill="none" stroke="#1F5F24" strokeWidth={3} strokeDasharray={sel ? undefined : "4 3"} style={{ pointerEvents: "none" }} />
+                ) : null}
+                {sel && p.tool === "select" ? (
+                  <>
+                    <line x1={CX} y1={Y - 4} x2={CX} y2={Y - ROT_ARM} stroke="#1F5F24" strokeWidth={2} style={{ pointerEvents: "none" }} />
+                    <circle cx={CX} cy={Y - ROT_ARM} r={12} fill="#fff" stroke="#1F5F24" strokeWidth={2} style={{ cursor: "grab" }} onPointerDown={(e) => onRotateHandlePointerDown(e, it)}>
+                      <title>Otočit tažením (po 15°, se Shiftem po 1°)</title>
+                    </circle>
+                    <Icon name="rotate" x={CX - 7} y={Y - ROT_ARM - 7} size={14} strokeWidth={2.2} style={{ color: "#1F5F24", pointerEvents: "none" }} />
+                    <rect
+                      x={X + Wp - 8}
+                      y={Y + Hp - 8}
+                      width={16}
+                      height={16}
+                      rx={4}
+                      fill="#fff"
+                      stroke="#1F5F24"
+                      strokeWidth={2}
+                      style={{ cursor: "nwse-resize" }}
+                      onPointerDown={(e) => onHandlePointerDown(e, it)}
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : null}
+              </g>
+              {sel && rot ? (
+                <text x={sx(r.x + r.w / 2)} y={sy(r.y + r.h) + 20} fontSize={12} fontWeight={800} fill="#1F5F24" stroke="#fff" strokeWidth={4} paintOrder="stroke" textAnchor="middle" style={{ pointerEvents: "none" }}>
+                  {formatM(rot)}°
                 </text>
               ) : null}
-              {it.plantable
-                ? visibleDots.map((d, i) => (
-                    <circle key={i} cx={X + 10 + (i % cols) * 10} cy={Y + dotTop + 4 + Math.floor(i / cols) * 10} r={3.5} fill={d.c} stroke="#fff" strokeWidth={1} style={{ pointerEvents: "none" }} />
-                  ))
-                : Wp > 30 && Hp > 30 ? (
-                    <Icon name={def.icon} x={X + Wp / 2 - 11} y={Y + Hp / 2 - (showLabel && Hp > 50 ? 4 : 11)} size={22} strokeWidth={1.8} style={{ color: def.text, pointerEvents: "none" }} />
-                  ) : null}
               {warned ? (
                 <g aria-hidden="true" style={{ pointerEvents: "none" }}>
-                  <circle cx={X + Wp - 2} cy={Y + 2} r={9} fill="#C25E00" stroke="#fff" strokeWidth={1.5} />
-                  <text x={X + Wp - 2} y={Y + 6.5} fontSize={12} fontWeight={800} fill="#fff" textAnchor="middle">
+                  <circle cx={sx(r.x + r.w) - 2} cy={sy(r.y) + 2} r={9} fill="#C25E00" stroke="#fff" strokeWidth={1.5} />
+                  <text x={sx(r.x + r.w) - 2} y={sy(r.y) + 6.5} fontSize={12} fontWeight={800} fill="#fff" textAnchor="middle">
                     !
                   </text>
                 </g>
-              ) : null}
-              {sel || focusedId === it.id ? (
-                <rect x={X - 4} y={Y - 4} width={Wp + 8} height={Hp + 8} rx={8} fill="none" stroke="#1F5F24" strokeWidth={3} strokeDasharray={sel ? undefined : "4 3"} style={{ pointerEvents: "none" }} />
-              ) : null}
-              {sel && p.tool === "select" ? (
-                <rect
-                  x={X + Wp - 8}
-                  y={Y + Hp - 8}
-                  width={16}
-                  height={16}
-                  rx={4}
-                  fill="#fff"
-                  stroke="#1F5F24"
-                  strokeWidth={2}
-                  style={{ cursor: "nwse-resize" }}
-                  onPointerDown={(e) => onHandlePointerDown(e, it)}
-                  aria-hidden="true"
-                />
               ) : null}
             </g>
           );

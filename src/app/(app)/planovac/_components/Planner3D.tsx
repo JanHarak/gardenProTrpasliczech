@@ -204,12 +204,15 @@ export default function Planner3D(p: Props) {
     disposeGroup(c.objects);
     for (const it of items) {
       const def = ITEM_KINDS[it.kind];
-      const f = footprint(it);
+      const fp = footprint(it);
+      // meshes use the own size; the group turns them (clockwise on the plan = -y in 3D)
+      const f = { w: it.width, h: it.length };
       const h = Math.max(0.03, def.height);
       const sel = it.id === selectedId;
       const group = new THREE.Group();
       group.userData.itemId = it.id;
-      group.position.set(it.x + f.w / 2, 0, it.y + f.h / 2);
+      group.position.set(it.x + fp.w / 2, 0, it.y + fp.h / 2);
+      group.rotation.y = (-it.rotation * Math.PI) / 180;
       const mat = new THREE.MeshStandardMaterial({
         color: def.fill,
         transparent: it.kind === "greenhouse",

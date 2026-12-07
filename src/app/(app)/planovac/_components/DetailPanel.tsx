@@ -7,7 +7,7 @@ import { ITEM_KINDS } from "@/lib/labels";
 import { SEASON_LABELS } from "@/lib/dates";
 import type { Season } from "@/lib/types";
 import { ROTATION_GROUP_LABELS, cropColor, cropIcon, estimatePlants, monthsText, spacingText } from "../_lib/crops";
-import { area, footprint, formatDims, formatM, parseDecimal } from "../_lib/geometry";
+import { area, editSize, formatDims, formatM, parseDecimal } from "../_lib/geometry";
 import { groupsByYear, hasWarning, neighborText, plantingsFor, recommendNext, rotationText, type ItemWarnings, type RelMap } from "../_lib/rules";
 import type { CropInfo, DiaryEntry, PlanItem, PlanSnapshot } from "../_lib/types";
 import type { GardenInfo } from "./Planner";
@@ -84,6 +84,7 @@ type Props = {
   onResize: (id: string, fw: number, fh: number) => void;
   onMoveTo: (id: string, x: number, y: number) => void;
   onRotate: (id: string) => void;
+  onRotateTo: (id: string, deg: number) => void;
   onRemove: (id: string) => void;
   onConfirm: (id: string) => void;
   onRemovePlanting: (id: string) => void;
@@ -153,7 +154,7 @@ function ItemDetail(p: Props & { it: PlanItem }) {
   const { it } = p;
   const def = ITEM_KINDS[it.kind];
   const w = p.warnings.get(it.id);
-  const f = footprint(it);
+  const f = editSize(it);
   const nameId = useId();
   const here = plantingsFor(it.id, p.year, p.season, p.plan.plantings);
   const diary = p.diary.filter((d) => d.itemId === it.id).slice(0, 3);
@@ -337,6 +338,7 @@ function ItemDetail(p: Props & { it: PlanItem }) {
           <NumField key={`fh${f.h}`} label="Délka" value={f.h} min={0.2} max={999} onCommit={(v) => p.onResize(it.id, f.w, v)} />
           <NumField key={`x${it.x}`} label="Zleva" value={it.x} min={-50} max={999} onCommit={(v) => p.onMoveTo(it.id, v, it.y)} />
           <NumField key={`y${it.y}`} label="Shora" value={it.y} min={-50} max={999} onCommit={(v) => p.onMoveTo(it.id, it.x, v)} />
+          <NumField key={`r${it.rotation}`} label="Otočení" suffix="°" value={it.rotation} min={-360} max={360} onCommit={(v) => p.onRotateTo(it.id, v)} />
         </div>
       </div>
 
@@ -350,7 +352,7 @@ function ItemDetail(p: Props & { it: PlanItem }) {
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className="btn btn-secondary" onClick={() => p.onRotate(it.id)}>
           <Icon name="rotate" size={18} />
-          Otočit
+          Otočit o 90°
         </button>
         <button type="button" className="btn btn-danger" onClick={() => p.onRemove(it.id)}>
           <Icon name="trash" size={18} />
