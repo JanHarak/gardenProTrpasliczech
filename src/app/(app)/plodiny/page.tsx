@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmptyState, Page } from "@/components/ui";
 import { getAppContext } from "@/lib/app-context";
 import { MONTHS_LOC, plural, todayISO } from "@/lib/dates";
+import { AutoLoadMore } from "./_components/AutoLoadMore";
 import { CatalogSearch, FilterBar, NowToggles, ResetFilters } from "./_components/CatalogControls";
 import { CropCard } from "./_components/CropCard";
 import { filtersToHref, hasActiveFilters, PAGE_SIZE, parseFilters } from "./_lib/filters";
@@ -117,12 +118,10 @@ export default async function PlodinyPage(props: PageProps<"/plodiny">) {
             ))}
           </ul>
           {list.length > shown.length ? (
-            <div className="flex flex-col items-center gap-2">
-              <Link href={filtersToHref({ ...filters, limit: filters.limit + PAGE_SIZE })} scroll={false} className="btn btn-secondary">
-                Načíst další plodiny
-              </Link>
-              <span className="text-[13px] text-muted">Zbývá {list.length - shown.length}</span>
-            </div>
+            <AutoLoadMore
+              nextHref={filtersToHref({ ...filters, limit: filters.limit + PAGE_SIZE })}
+              remaining={list.length - shown.length}
+            />
           ) : null}
         </>
       ) : (
