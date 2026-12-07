@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, kalendář</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="flex: none; padding: 10px 12px 10px; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px">
+<div style="display: flex; align-items: center; gap: 2px">
+<a href="A-nastaveni-mobil.dc.html" aria-label="Zpět" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Kalendář</h1>
+</div>
+<div role="group" aria-label="Zobrazení" style="display: inline-flex; padding: 3px; border-radius: 11px; background: #EEF6EF">
+<button type="button" onClick="{{ setMonth }}" aria-pressed="{{ monthPressed }}" style="min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: {{ monthBg }}; color: {{ monthFg }}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Měsíc</button>
+<button type="button" onClick="{{ setYear }}" aria-pressed="{{ yearPressed }}" style="min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: {{ yearBg }}; color: {{ yearFg }}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Rok</button>
+</div>
+</div>
+<sc-if value="{{ isMonth }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<button type="button" onClick="{{ prev }}" aria-label="Předchozí měsíc" style="width: 44px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{ prevOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h2 aria-live="polite" style="margin: 0; font-size: 17px; font-weight: 800">{{ monthLabel }}</h2>
+<div style="display: flex; align-items: center">
+<button type="button" onClick="{{ goToday }}" style="min-height: 36px; padding: 0 10px; border: 1px solid #D5E2D7; border-radius: 9px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; color: #1F5F24; cursor: pointer">Dnes</button>
+<button type="button" onClick="{{ next }}" aria-label="Další měsíc" style="width: 44px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{ nextOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11px; font-weight: 700; color: #5B6B5E"><span>Po</span><span>Út</span><span>St</span><span>Čt</span><span>Pá</span><span>So</span><span>Ne</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+<sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><span style="height: 46px"></span></sc-if>
+<sc-if value="{{ c.real }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" aria-label="{{ c.aria }}" style="height: 46px; border: 0; border-radius: 12px; background: {{ c.bg }}; box-shadow: {{ c.ring }}; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; position: relative">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: {{ c.numBg }}; color: {{ c.numFg }}; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ c.n }}</span>
+<span style="display: flex; gap: 2px; height: 5px"><sc-for list="{{ c.dots }}" as="d" hint-placeholder-count="1"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{ d }}"></span></sc-for></span>
+<sc-if value="{{ c.hasMoon }}" hint-placeholder-val="{{ false }}"><svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; top: 3px; right: 3px"><circle cx="12" cy="12" r="9" fill="{{ c.moonBase }}" stroke="#5B6B5E" stroke-width="2"></circle><path d="{{ c.moonPath }}" fill="#3D4D40"></path></svg></sc-if>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+</header>
+
+<div style="flex: 1; overflow: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ isMonth }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 700; color: #2E7D32">{{ day.rel }}</span>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">{{ day.title }}</h2>
+<span style="font-size: 13px; color: #3D4D40">{{ day.nameLine }}</span>
+<sc-if value="{{ day.hasHoliday }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 4px; padding: 3px 9px; border-radius: 999px; background: #FDEBDD; color: #7C2D12; font-size: 12px; font-weight: 700">{{ day.holiday }}</span></sc-if>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="padding: 6px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2EBE3; font-size: 12px; font-weight: 600">{{ day.weather }}</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2EBE3; font-size: 12px; font-weight: 600">Měsíc: {{ day.moon }}</span>
+</div>
+<sc-if value="{{ day.hasAlert }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FFF4E5; border: 1px solid #F5D9AE; font-size: 13px; font-weight: 600; color: #6B3A00">{{ day.alert }}</div></sc-if>
+<sc-for list="{{ day.tasks }}" as="t" hint-placeholder-count="2">
+<button type="button" onClick="{{ t.toggle }}" aria-pressed="{{ t.pressed }}" style="display: flex; align-items: flex-start; gap: 10px; min-height: 52px; padding: 10px 12px; border: 1px solid #E2EBE3; border-radius: 12px; background: #FFFFFF; font: inherit; color: #17251A; text-align: left; cursor: pointer">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid {{ t.bd }}; background: {{ t.box }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><sc-if value="{{ t.done }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600; text-decoration: {{ t.deco }}; color: {{ t.col }}">{{ t.text }}</span><span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: {{ t.tagBg }}; color: {{ t.tagFg }}">{{ t.tag }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ day.noTasks }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px; border-radius: 12px; border: 1px dashed #C9DCCB; font-size: 13px; color: #5B6B5E">Na tento den nic naplánováno nemáte.</p></sc-if>
+<div style="display: flex; gap: 8px">
+<label style="flex: 1; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Nový úkol</span><input type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Přidat vlastní úkol" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid #D5E2D7; border-radius: 10px; font: inherit; font-size: 14px; color: #17251A; background: #FFFFFF"></label>
+<button type="button" onClick="{{ addTask }}" aria-label="Přidat úkol" style="width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: #2E7D32; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ isYear }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ year }}" as="y" hint-placeholder-count="12">
+<button type="button" onClick="{{ y.open }}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: {{ y.bg }}; border: 1px solid {{ y.bd }}; font: inherit; color: {{ y.fg }}; text-align: left; cursor: pointer">
+<span style="display: flex; justify-content: space-between; width: 100%"><strong style="font-size: 16px">{{ y.name }}</strong><sc-if value="{{ y.now }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 9px; border-radius: 999px; background: #FFFFFF; color: #1F5F24; font-size: 11px; font-weight: 800">Teď</span></sc-if></span>
+<span style="font-size: 13px; line-height: 1.45">{{ y.line }}</span>
+</button>
+</sc-for>
+</sc-if>
+</div>
+
+<nav aria-label="Hlavní menu" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="A-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'month', mi: 0, sel: '2026-11-29', layers: { prace: true, vysev: true, sklizen: true, pocasi: true, svatky: true, mesic: true, muj: true }, done: {}, custom: {}, draft: '' };
+  }
+  calData() {
+    // DATA START
+    const MONTHS = [[2026, 11], [2026, 12], [2027, 1]];
+    const MN = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+    const MNG = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+    const WD = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+    const NAMES = {
+      11: ['Felix', 'Památka zesnulých', 'Hubert', 'Karel', 'Miriam', 'Liběna', 'Saskie', 'Bohumír', 'Bohdan', 'Evžen', 'Martin', 'Benedikt', 'Tibor', 'Sáva', 'Leopold', 'Otmar', 'Mahulena', 'Romana', 'Alžběta', 'Nikola', 'Albert', 'Cecílie', 'Klement', 'Emílie', 'Kateřina', 'Artur', 'Xenie', 'René', 'Zina', 'Ondřej'],
+      12: ['Iva', 'Blanka', 'Svatoslav', 'Barbora', 'Jitka', 'Mikuláš', 'Ambrož', 'Květoslava', 'Vratislav', 'Julie', 'Dana', 'Simona', 'Lucie', 'Lýdie', 'Radana', 'Albína', 'Daniel', 'Miloslav', 'Ester', 'Dagmar', 'Natálie', 'Šimon', 'Vlasta', 'Adam a Eva', '', 'Štěpán', 'Žaneta', 'Bohumila', 'Judita', 'David', 'Silvestr'],
+      1: ['', 'Karina', 'Radmila', 'Diana', 'Dalimil', 'Tři králové', 'Vilma', 'Čestmír', 'Vladan', 'Břetislav', 'Bohdana', 'Pravoslav', 'Edita', 'Radovan', 'Alice', 'Ctirad', 'Drahoslav', 'Vladislav', 'Doubravka', 'Ilona', 'Běla', 'Slavomír', 'Zdeněk', 'Milena', 'Miloš', 'Zora', 'Ingrid', 'Otýlie', 'Zdislava', 'Robin', 'Marika']
+    };
+    const HOLI = { '2026-11-17': 'Den boje za svobodu a demokracii', '2026-12-24': 'Štědrý den', '2026-12-25': '1. svátek vánoční', '2026-12-26': '2. svátek vánoční', '2027-01-01': 'Nový rok, Den obnovy českého státu' };
+    const EV = {
+      '2026-11-01': [['prace', 'Shrabat listí na kompost']], '2026-11-05': [['vysev', 'Výsadba ovocných stromků']],
+      '2026-11-08': [['prace', 'Zamulčovat jahodník']], '2026-11-14': [['prace', 'Vypustit a uklidit hadice']],
+      '2026-11-15': [['sklizen', 'Sklidit kořenovou zeleninu před mrazem']], '2026-11-18': [['prace', 'Vymýt a vydezinfikovat skleník']],
+      '2026-11-20': [['sklizen', 'Sklizeň kapusty']], '2026-11-22': [['prace', 'Přikrýt šalvěj chvojím']],
+      '2026-11-25': [['vysev', 'Zasadit česnek do Záhonu 2']], '2026-11-27': [['sklizen', 'Kapusta po mrazíku']],
+      '2026-11-29': [['prace', 'Zakrýt jahodník textilií'], ['prace', 'Přihrnout zeminu k růžím'], ['prace', 'Doplnit krmítka pro ptáky']],
+      '2026-11-30': [['vysev', 'Poslední termín pro sázení česneku']],
+      '2026-12-01': [['pocasi', 'Mráz až −4 °C v noci']], '2026-12-02': [['prace', 'Zkontrolovat uskladněná jablka']],
+      '2026-12-04': [['prace', 'Barborky: nařezat větvičky třešně do vázy']], '2026-12-06': [['prace', 'Zalít stálezelené za bezmrazého dne']],
+      '2026-12-09': [['prace', 'Projít katalogy osiv']], '2026-12-12': [['prace', 'Bílý nátěr kmenů ovocných stromů']],
+      '2026-12-16': [['prace', 'Zkontrolovat uskladněnou zeleninu']], '2026-12-19': [['prace', 'Přenést rychlené cibuloviny do tepla']],
+      '2026-12-20': [['sklizen', 'Sklizeň póru']], '2026-12-28': [['prace', 'Naplánovat osevní postup na rok 2027']],
+      '2027-01-03': [['prace', 'Sepsat seznam osiv k nákupu']], '2027-01-09': [['prace', 'Vyzkoušet klíčivost starých semen']],
+      '2027-01-13': [['prace', 'Setřást sníh ze stromů a keřů']], '2027-01-17': [['prace', 'Zkontrolovat hlízy jiřin']],
+      '2027-01-23': [['prace', 'Zimní řez jádrovin za bezmrazého dne']], '2027-01-26': [['vysev', 'Výsev chilli papriček na parapet']]
+    };
+    const WX = { '2026-11-29': [4, -1, 'oblačno'], '2026-11-30': [3, -2, 'polojasno'], '2026-12-01': [2, -4, 'jasno'], '2026-12-02': [4, -1, 'oblačno'], '2026-12-03': [6, 1, 'déšť'], '2026-12-04': [5, 0, 'oblačno'], '2026-12-05': [3, -3, 'jasno'] };
+    const TYPES = { prace: ['Práce', '#E3F1E4', '#1F5F24', '#2E7D32'], vysev: ['Výsev a výsadba', '#E9F5D8', '#3F6212', '#7FB069'], sklizen: ['Sklizeň', '#FCE7D4', '#7A3A0B', '#C2410C'], pocasi: ['Počasí', '#DCE8F5', '#1D4A7A', '#2B5FA0'], muj: ['Moje', '#ECE4F6', '#4E3380', '#6D4BA8'] };
+    const S = 29.530588853;
+    const age = (y, m, d) => { const t = (Date.UTC(y, m - 1, d, 12) - Date.UTC(2000, 0, 6, 18, 14)) / 86400000; return ((t % S) + S) % S; };
+    const PH = [[0, 'Nov'], [S / 4, 'První čtvrť'], [S / 2, 'Úplněk'], [3 * S / 4, 'Poslední čtvrť']];
+    const moonOf = (y, m, d) => {
+      const a = age(y, m, d);
+      for (const p of PH) { for (const tt of [p[0], p[0] + S]) { if (a - 0.5 <= tt && tt < a + 0.5) return { phase: p[1], a }; } }
+      return { phase: '', a };
+    };
+    const MOONSVG = { 'Nov': ['#3D4D40', ''], 'Úplněk': ['#F4ECCB', ''], 'První čtvrť': ['#F4ECCB', 'M12 3a9 9 0 0 0 0 18z'], 'Poslední čtvrť': ['#F4ECCB', 'M12 3a9 9 0 0 1 0 18z'] };
+    const key = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    // DATA END
+    return { MONTHS, MN, MNG, WD, NAMES, HOLI, EV, WX, TYPES, moonOf, MOONSVG, key };
+  }
+  renderVals() {
+    const st = this.state; const D = this.calData();
+    const TODAY = '2026-11-29';
+    const [Y, M] = D.MONTHS[st.mi];
+    const days = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+    const offset = (new Date(Date.UTC(Y, M - 1, 1)).getUTCDay() + 6) % 7;
+    const L = st.layers;
+    const eventsOf = (k) => {
+      const base = (D.EV[k] || []).map((e, i) => ({ type: e[0], text: e[1], id: k + '|' + i }));
+      const mine = (st.custom[k] || []).map((t, i) => ({ type: 'muj', text: t, id: k + '|c' + i }));
+      return base.concat(mine);
+    };
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push({ empty: true, real: false });
+    for (let d = 1; d <= days; d++) {
+      const k = D.key(Y, M, d); const ev = eventsOf(k).filter(e => L[e.type]);
+      const isToday = k === TODAY, isSel = k === st.sel;
+      const wx = D.WX[k]; const mo = D.moonOf(Y, M, d); const hol = D.HOLI[k] || '';
+      const name = (D.NAMES[M] || [])[d - 1] || '';
+      const dots = ev.slice(0, 3).map(e => D.TYPES[e.type][3]);
+      const chips = ev.slice(0, 2).map(e => ({ text: e.text, bg: D.TYPES[e.type][1], fg: D.TYPES[e.type][2], deco: st.done[e.id] ? 'line-through' : 'none' }));
+      const ms = D.MOONSVG[mo.phase] || ['#FFFFFF', ''];
+      cells.push({
+        empty: false, real: true, n: d, chips, dots, hasMore: ev.length > 2, more: ev.length - 2,
+        nameday: name, showName: L.svatky && !!name, holiday: hol, hasHoliday: L.svatky && !!hol,
+        hasWeather: L.pocasi && !!wx, wText: wx ? wx[0] + '° / ' + wx[1] + '°' : '', wColor: wx && wx[1] <= -3 ? '#1D4A7A' : '#5B6B5E',
+        hasMoon: L.mesic && !!mo.phase, moonBase: ms[0], moonPath: ms[1],
+        bg: isSel ? '#EEF6EF' : 'transparent', ring: isSel ? 'inset 0 0 0 2px #2E7D32' : 'none',
+        numBg: isToday ? '#2E7D32' : 'transparent', numFg: isToday ? '#FFFFFF' : (hol ? '#9A3412' : '#17251A'),
+        pressed: isSel ? 'true' : 'false', aria: d + '. ' + D.MNG[M - 1] + (ev.length ? ', ' + ev.length + ' úkolů' : ''),
+        pick: () => this.setState({ sel: k, draft: '' })
+      });
+    }
+    while (cells.length % 7) cells.push({ empty: true, real: false });
+    const sp = st.sel.split('-').map(Number);
+    const sDate = new Date(Date.UTC(sp[0], sp[1] - 1, sp[2]));
+    const sName = (D.NAMES[sp[1]] || [])[sp[2] - 1] || '';
+    const sHol = D.HOLI[st.sel] || '';
+    const sWx = D.WX[st.sel]; const sMo = D.moonOf(sp[0], sp[1], sp[2]);
+    const diff = Math.round((sDate - Date.UTC(2026, 10, 29)) / 86400000);
+    const rel = diff === 0 ? 'Dnes' : diff === 1 ? 'Zítra' : diff === -1 ? 'Včera' : (diff > 0 ? 'Za ' + diff + ' dní' : 'Před ' + (-diff) + ' dny');
+    const allEv = eventsOf(st.sel);
+    const alertEv = allEv.find(e => e.type === 'pocasi');
+    const tasks = allEv.filter(e => e.type !== 'pocasi').map(e => {
+      const dn = !!st.done[e.id];
+      return { text: e.text, done: dn, pressed: dn ? 'true' : 'false', box: dn ? '#2E7D32' : '#FFFFFF', bd: dn ? '#2E7D32' : '#A9BDAC', deco: dn ? 'line-through' : 'none', col: dn ? '#5B6B5E' : '#17251A', tag: D.TYPES[e.type][0], tagBg: D.TYPES[e.type][1], tagFg: D.TYPES[e.type][2], toggle: () => this.setState({ done: Object.assign({}, st.done, { [e.id]: !dn }) }) };
+    });
+    const day = {
+      rel, title: D.WD[sDate.getUTCDay()].replace(/^./, c => c.toUpperCase()) + ' ' + sp[2] + '. ' + D.MNG[sp[1] - 1],
+      nameLine: !sName ? 'Bez jmenin' : (['Památka zesnulých', 'Tři králové'].indexOf(sName) >= 0 ? sName : (sName.indexOf(' a ') > 0 ? 'Svátek mají ' + sName : 'Svátek má ' + sName)),
+      hasHoliday: !!sHol, holiday: sHol,
+      weather: sWx ? sWx[0] + ' °C / ' + sWx[1] + ' °C, ' + sWx[2] : 'Předpověď zatím není',
+      moon: sMo.phase || (sMo.a < 14.77 ? 'Dorůstající' : 'Ubývající'),
+      hasAlert: !!alertEv, alert: alertEv ? alertEv.text + '. Zakryjte citlivé rostliny už večer předem.' : '',
+      tasks, noTasks: tasks.length === 0
+    };
+    const lay = [['prace', 'Práce'], ['vysev', 'Výsev a výsadba'], ['sklizen', 'Sklizeň'], ['muj', 'Moje úkoly'], ['pocasi', 'Počasí'], ['svatky', 'Svátky a jmeniny'], ['mesic', 'Fáze Měsíce']];
+    const dotC = { prace: '#2E7D32', vysev: '#7FB069', sklizen: '#C2410C', muj: '#6D4BA8', pocasi: '#2B5FA0', svatky: '#9A3412', mesic: '#B59B3B' };
+    const layers = lay.map(l => { const on = !!L[l[0]]; return { label: l[1], dot: dotC[l[0]], op: on ? 1 : 0.35, pressed: on ? 'true' : 'false', bd: on ? '#C9D6CB' : '#E2EBE3', bg: on ? '#FFFFFF' : '#F4F6F4', fg: on ? '#17251A' : '#5B6B5E', toggle: () => this.setState({ layers: Object.assign({}, L, { [l[0]]: !on }) }) }; });
+    const YEAR = [
+      ['Leden', ['Plánování a nákup osiv', 'Výsev chilli na parapet', 'Kontrola uskladněné zeleniny']],
+      ['Únor', ['Výsev papriky a celeru', 'Zimní řez ovocných stromů', 'Příprava pařeniště']],
+      ['Březen', ['Výsev ředkviček, hrachu a mrkve ven', 'Sázení cibule', 'Řez růží']],
+      ['Duben', ['Sázení brambor', 'Výsev zeleniny do záhonů', 'Přepichování sadby']],
+      ['Květen', ['Výsadba rajčat po zmrzlých mužích', 'Výsev fazolí a okurek', 'Mulčování']],
+      ['Červen', ['Sklizeň jahod', 'Vylamování stvolů česneku', 'Pravidelná zálivka']],
+      ['Červenec', ['Sklizeň česneku a rybízu', 'Letní řez', 'Sklizeň okurek']],
+      ['Srpen', ['Sklizeň rajčat a paprik', 'Výsadba jahodníku', 'Výsev polníčku']],
+      ['Září', ['Sklizeň brambor a dýní', 'Výsev zeleného hnojení', 'Sběr semen']],
+      ['Říjen', ['Sázení česneku', 'Výsadba stromků', 'Sklizeň kořenové zeleniny']],
+      ['Listopad', ['Zazimování růží a jahodníku', 'Úklid listí', 'Čištění nářadí']],
+      ['Prosinec', ['Bílý nátěr kmenů', 'Barborky', 'Plánování příští sezóny']]
+    ];
+    const mIdx = { 11: 0, 12: 1, 1: 2 };
+    const year = YEAR.map((y, i) => { const m = i + 1; const now = m === 11; return { name: y[0], items: y[1], line: y[1].join(' · '), now, bg: now ? '#2E7D32' : '#FFFFFF', bd: now ? '#2E7D32' : '#E2EBE3', fg: now ? '#FFFFFF' : '#17251A', dot: now ? '#CFE8D1' : '#2E7D32', open: () => { if (mIdx[m] !== undefined) this.setState({ view: 'month', mi: mIdx[m], sel: D.key(D.MONTHS[mIdx[m]][0], m, m === 11 ? 29 : 1) }); } }; });
+    const isMonth = st.view === 'month';
+    return {
+      isMonth, isYear: !isMonth, cells, day, layers, year,
+      monthLabel: D.MN[M - 1].replace(/^./, c => c.toUpperCase()) + ' ' + Y,
+      prev: () => { if (st.mi > 0) { const n = st.mi - 1; const [y2, m2] = D.MONTHS[n]; this.setState({ mi: n, sel: n === 0 ? TODAY : D.key(y2, m2, 1) }); } },
+      next: () => { if (st.mi < D.MONTHS.length - 1) { const n = st.mi + 1; const [y2, m2] = D.MONTHS[n]; this.setState({ mi: n, sel: D.key(y2, m2, 1) }); } },
+      prevOp: st.mi > 0 ? 1 : 0.4, nextOp: st.mi < D.MONTHS.length - 1 ? 1 : 0.4,
+      goToday: () => this.setState({ mi: 0, sel: TODAY }),
+      setMonth: () => this.setState({ view: 'month' }), setYear: () => this.setState({ view: 'year' }),
+      monthPressed: isMonth ? 'true' : 'false', yearPressed: isMonth ? 'false' : 'true',
+      monthBg: isMonth ? '#2E7D32' : 'transparent', monthFg: isMonth ? '#FFFFFF' : '#3D4D40',
+      yearBg: isMonth ? 'transparent' : '#2E7D32', yearFg: isMonth ? '#3D4D40' : '#FFFFFF',
+      draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      addTask: () => { const t = st.draft.trim(); if (!t) return; const cur = st.custom[st.sel] || []; this.setState({ custom: Object.assign({}, st.custom, { [st.sel]: cur.concat([t]) }), draft: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

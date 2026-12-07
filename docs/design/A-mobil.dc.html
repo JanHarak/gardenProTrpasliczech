@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, přehled</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="padding: 20px 20px 12px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2EBE3">
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span>
+<button type="button" aria-label="Upozornění" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E2EBE3; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg>
+<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #C25E00"></span>
+</button>
+</header>
+
+<div style="flex: 1; overflow: auto; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: #2E7D32">Ne 29. 11. 2026 · Svátek má Zina</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Dobré ráno, Jano</h1>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z"></path></svg>
+<div style="display: flex; flex-direction: column; flex: 1">
+<span style="font-size: 30px; font-weight: 800; line-height: 1">4 °C</span>
+<span style="font-size: 13px; color: #5B6B5E">Oblačno · Chotěboř</span>
+</div>
+<a href="A-pocasi-mobil.dc.html" style="font-size: 14px; font-weight: 700; text-decoration: none; min-height: 44px; display: flex; align-items: center">7 dní</a>
+</div>
+
+<div role="alert" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F5D9AE">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l9.5 17h-19z"></path><path d="M12 10v4"></path><path d="M12 17.5v.5"></path></svg>
+<span style="font-size: 14px; color: #6B3A00; line-height: 1.4"><strong>Mráz až −4 °C</strong> v noci na úterý. Zakryjte jahodník.</span>
+</div>
+
+<section aria-labelledby="mtodo-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 id="mtodo-h" style="margin: 0; font-size: 17px; font-weight: 700">Na dnes</h2>
+<span style="font-size: 13px; font-weight: 600; color: #2E7D32">{{ doneCount }}/{{ total }}</span>
+</div>
+<sc-for list="{{ todos }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.toggle }}" aria-pressed="{{ t.pressed }}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; color: #17251A">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid {{ t.bd }}; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+<sc-if value="{{ t.done }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+</span>
+<span style="font-size: 15px; font-weight: 600; text-decoration: {{ t.deco }}; color: {{ t.col }}">{{ t.text }}</span>
+</button>
+</sc-for>
+</section>
+
+<a href="A-tipy-mobil.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; background: #2E7D32; text-decoration: none">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #D7EED9">Tip dne</span>
+<span style="font-size: 16px; font-weight: 700; color: #FFFFFF; line-height: 1.35">Česnek ozimý ještě stihnete zasadit do konce listopadu</span>
+</a>
+</div>
+
+<nav aria-label="Hlavní menu" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: { 1: true } };
+  }
+  renderVals() {
+    const base = ['Přihrnout zeminu k růžím', 'Shrabat listí na kompost', 'Vyčistit nářadí', 'Doplnit krmítka'];
+    const done = this.state.done;
+    const todos = base.map((text, i) => {
+      const d = !!done[i];
+      return {
+        text, done: d, pressed: d ? 'true' : 'false',
+        bg: d ? '#2E7D32' : '#FFFFFF', bd: d ? '#2E7D32' : '#A9BDAC',
+        deco: d ? 'line-through' : 'none', col: d ? '#5B6B5E' : '#17251A',
+        toggle: () => this.setState({ done: Object.assign({}, done, { [i]: !d }) })
+      };
+    });
+    return { todos, doneCount: todos.filter(t => t.done).length, total: todos.length };
+  }
+}
+</script>
+</body>
+</html>

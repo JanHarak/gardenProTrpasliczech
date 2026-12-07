@@ -1,0 +1,25 @@
+{
+  "id": "/prehled",
+  "name": "GardenPro Trpasliczech",
+  "short_name": "GardenPro",
+  "description": "Zahrádkářský deník: plánovač zahrady, kalendář prací, katalog plodin a počasí s upozorněními.",
+  "lang": "cs",
+  "dir": "ltr",
+  "start_url": "/prehled",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#2e7d32",
+  "background_color": "#fafcfa",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nový zápis do deníku", "short_name": "Zápis", "url": "/denik", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kalendář prací", "short_name": "Kalendář", "url": "/kalendar", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Počasí", "short_name": "Počasí", "url": "/pocasi", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

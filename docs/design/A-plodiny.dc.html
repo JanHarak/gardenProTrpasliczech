@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – plodiny</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; padding: 28px 20px; border-right: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2E7D32"></rect><path d="M10 22c0-7 5-12 13-12 0 8-5 13-12 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 23l7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span>
+</a>
+<nav aria-label="Hlavní menu" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Přehled</a>
+<a href="A-denik.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Deník</a>
+<a href="A-planovac.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Plánovač zahrady</a>
+<a href="A-plodiny.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: #EEF6EF; color: #1F5F24; font-weight: 700; font-size: 15px; text-decoration: none">Plodiny</a>
+<a href="A-kalendar.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Kalendář</a>
+<a href="A-pocasi.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Počasí</a>
+<a href="A-tipy.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Tipy a triky</a>
+</nav>
+<a href="A-nastaveni.dc.html" aria-label="Nastavení a profil" style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E2EBE3; border-radius: 12px; text-decoration: none; color: #17251A">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none">JN</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px">Jana Nováková</span><span style="font-size: 13px; color: #5B6B5E">Zahrada Chotěboř</span></span>
+</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px clamp(16px, 3vw, 36px) 40px; display: flex; flex-direction: column; gap: 18px; background: #FAFCFA">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #2E7D32">Katalog · {{ total }} plodin</p>
+<h1 style="margin: 0; font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em">Plodiny</h1>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid #D5E2D7; border-radius: 12px; background: #FFFFFF; flex: 0 1 340px; min-width: 220px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B5E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Hledat plodinu</span>
+<input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Hledat, třeba česnek nebo Allium" style="border: 0; outline: none; font: inherit; font-size: 15px; background: transparent; width: 100%; color: #17251A">
+</label>
+</header>
+
+<section aria-label="Teď v listopadu" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 18px; border-radius: 16px; background: #2E7D32; color: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 16px">Teď v listopadu</strong>
+<span style="font-size: 14px; color: #E2F2E3">Sázet můžete česnek a rybíz. Sklízet kapustu, pór a polníček.</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{ toggleSow }}" aria-pressed="{{ sowPressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #FFFFFF; background: {{ sowBg }}; color: {{ sowFg }}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sázet teď</button>
+<button type="button" onClick="{{ toggleHarv }}" aria-pressed="{{ harvPressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #FFFFFF; background: {{ harvBg }}; color: {{ harvFg }}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sklízet teď</button>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div role="group" aria-label="Kategorie" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ c.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" onClick="{{ toggleEasy }}" aria-pressed="{{ easyPressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid {{ easyBd }}; background: {{ easyBg }}; color: #17251A; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Pro začátečníky</button>
+<button type="button" onClick="{{ toggleMine }}" aria-pressed="{{ minePressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid {{ mineBd }}; background: {{ mineBg }}; color: #17251A; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Jen v mé zahradě</button>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5B6B5E">
+<span>Zobrazeno {{ shown }} z {{ total }}</span>
+<span style="display: flex; gap: 14px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 5px; border-radius: 3px; background: #9FCF9F"></span>Výsev, výsadba</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 5px; border-radius: 3px; background: #1F5F24"></span>Sklizeň</span>
+</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ crops }}" as="p" hint-placeholder-count="9">
+<article style="position: relative; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; overflow: hidden; display: flex; flex-direction: column">
+<a href="A-plodina.dc.html" style="display: flex; flex-direction: column; text-decoration: none; color: #17251A; flex: 1">
+<div style="height: 96px; background: {{ p.tint }}; display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="{{ p.ink }}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg>
+<sc-if value="{{ p.badge.has }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: {{ p.badge.fg }}; font-size: 12px; font-weight: 700">{{ p.badge.text }}</span></sc-if>
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 17px">{{ p.name }}</strong>
+<span style="font-size: 13px; color: #5B6B5E; font-style: italic">{{ p.latin }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600">
+<span style="padding: 3px 9px; border-radius: 999px; background: #F2F6F2; color: #3D4D40">{{ p.cat }}</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F2F6F2; color: #3D4D40">{{ p.diffText }}</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F2F6F2; color: #3D4D40">{{ p.sun }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px" aria-label="Kalendář: {{ p.calText }}">
+<sc-for list="{{ p.months }}" as="m" hint-placeholder-count="12">
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0; border-radius: 3px; outline: {{ m.ring }}">
+<span style="height: 5px; border-radius: 2px; background: {{ m.sow }}"></span>
+<span style="height: 5px; border-radius: 2px; background: {{ m.harv }}"></span>
+</span>
+</sc-for>
+</div>
+<sc-if value="{{ p.inGarden }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #1F5F24">Roste u vás: {{ p.where }}</span></sc-if>
+</div>
+</a>
+<button type="button" onClick="{{ p.fav }}" aria-pressed="{{ p.favPressed }}" aria-label="Oblíbené: {{ p.name }}" style="position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ p.favFill }}" stroke="#2E7D32" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 28px; text-align: center; border-radius: 16px; border: 1px dashed #C9DCCB; color: #5B6B5E">Žádná plodina neodpovídá filtrům. Zkuste některý vypnout.</p></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', cat: 'Vše', sow: false, harv: false, easy: false, mine: false, favs: { 'Česnek ozimý': true } };
+  }
+  renderVals() {
+    const st = this.state; const NOW = 11;
+    const I = {
+      Zelenina: ['M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z', '#1F5F24'],
+      Ovoce: ['M12 8c-4 0-7 3-7 7s3 6 7 6 7-2 7-6-3-7-7-7zM12 8c0-2 1-4 3-5', '#8A2B2B'],
+      Bylinky: ['M12 21V5M12 9l-4-3M12 13l4-3M12 17l-4-3', '#2F6B3C'],
+      'Květiny': ['M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 10c-1-4 2-6 0-7-2 1 1 3 0 7M12 14c1 4-2 6 0 7 2-1-1-3 0-7M10 12c-4 1-6-2-7 0 1 2 3-1 7 0M14 12c4-1 6 2 7 0-1-2-3 1-7 0', '#9A5A00']
+    };
+    const R = (a, b) => { const o = []; let m = a; while (true) { o.push(m); if (m === b) break; m = m % 12 + 1; } return o; };
+    const raw = [
+      ['Česnek ozimý', 'Allium sativum', 'Zelenina', 1, 'Slunce', R(10, 11), [7], 'Záhon 2', '#E3ECF3'],
+      ['Kapusta kadeřavá', 'Brassica oleracea var. sabellica', 'Zelenina', 1, 'Slunce', R(4, 5), R(10, 2), 'Záhon 1', '#DCEEDD'],
+      ['Pór', 'Allium porrum', 'Zelenina', 2, 'Slunce', R(3, 5), R(9, 3), 'Záhon 3', '#E4F0D8'],
+      ['Polníček', 'Valerianella locusta', 'Zelenina', 1, 'Slunce až polostín', R(8, 9), R(10, 3), 'Skleník', '#E0EFD9'],
+      ['Rybíz červený', 'Ribes rubrum', 'Ovoce', 1, 'Slunce až polostín', [3, 10, 11], [7], 'Ovocné keře', '#F6E0E0'],
+      ['Rajče', 'Solanum lycopersicum', 'Zelenina', 2, 'Slunce', R(3, 5), R(7, 9), '', '#FBE3DA'],
+      ['Paprika', 'Capsicum annuum', 'Zelenina', 3, 'Slunce', R(2, 5), R(8, 9), '', '#FBE0E0'],
+      ['Mrkev', 'Daucus carota', 'Zelenina', 1, 'Slunce', R(3, 5), R(7, 10), '', '#FDEBD5'],
+      ['Salát hlávkový', 'Lactuca sativa', 'Zelenina', 1, 'Slunce až polostín', R(3, 8), R(5, 10), '', '#E3F1DC'],
+      ['Jahodník', 'Fragaria × ananassa', 'Ovoce', 2, 'Slunce', R(8, 9), [6], 'Jahody', '#F8DEDE'],
+      ['Fazole keříčková', 'Phaseolus vulgaris', 'Zelenina', 1, 'Slunce', R(5, 6), R(7, 9), '', '#EEE6D8'],
+      ['Bazalka', 'Ocimum basilicum', 'Bylinky', 2, 'Slunce, teplo', [4, 5], R(6, 9), '', '#E1F0E0'],
+      ['Tymián', 'Thymus vulgaris', 'Bylinky', 1, 'Slunce', R(3, 4), R(5, 9), 'Bylinky', '#E6EEE4'],
+      ['Měsíček lékařský', 'Calendula officinalis', 'Květiny', 1, 'Slunce', R(3, 5), R(6, 10), '', '#FDF0D2']
+    ];
+    const diffT = ['', 'Snadné', 'Střední', 'Náročné'];
+    const list = raw.filter(r => {
+      const q = st.q.trim().toLowerCase();
+      if (q && (r[0] + ' ' + r[1]).toLowerCase().indexOf(q) < 0) return false;
+      if (st.cat !== 'Vše' && r[2] !== st.cat) return false;
+      if (st.sow && r[5].indexOf(NOW) < 0) return false;
+      if (st.harv && r[6].indexOf(NOW) < 0) return false;
+      if (st.easy && r[3] !== 1) return false;
+      if (st.mine && !r[7]) return false;
+      return true;
+    });
+    const crops = list.map(r => {
+      const sowNow = r[5].indexOf(NOW) >= 0, harvNow = r[6].indexOf(NOW) >= 0;
+      const fav = !!st.favs[r[0]];
+      return {
+        name: r[0], latin: r[1], cat: r[2], diffText: diffT[r[3]], sun: r[4], tint: r[8], icon: I[r[2]][0], ink: I[r[2]][1],
+        inGarden: !!r[7], where: r[7],
+        badge: { has: sowNow || harvNow, text: sowNow ? 'Sázet teď' : 'Sklízet teď', fg: sowNow ? '#1F5F24' : '#7A3A0B' },
+        calText: 'výsev ' + r[5].join(', ') + ', sklizeň ' + r[6].join(', '),
+        months: Array.from({ length: 12 }, (_, i) => ({ sow: r[5].indexOf(i + 1) >= 0 ? '#9FCF9F' : '#F0F3F0', harv: r[6].indexOf(i + 1) >= 0 ? '#1F5F24' : '#F0F3F0', ring: i + 1 === NOW ? '1.5px solid #17251A' : 'none' })),
+        favPressed: fav ? 'true' : 'false', favFill: fav ? '#2E7D32' : 'none',
+        fav: () => this.setState({ favs: Object.assign({}, st.favs, { [r[0]]: !fav }) })
+      };
+    });
+    const cats = ['Vše', 'Zelenina', 'Ovoce', 'Bylinky', 'Květiny'].map(c => { const on = st.cat === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#17251A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4D40', bd: on ? '#17251A' : '#D5E2D7', pick: () => this.setState({ cat: c }) }; });
+    const tog = (k) => () => this.setState({ [k]: !st[k] });
+    return {
+      crops, cats, q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
+      total: raw.length, shown: crops.length, empty: crops.length === 0,
+      toggleSow: tog('sow'), toggleHarv: tog('harv'), toggleEasy: tog('easy'), toggleMine: tog('mine'),
+      sowPressed: st.sow ? 'true' : 'false', sowBg: st.sow ? '#FFFFFF' : 'transparent', sowFg: st.sow ? '#1F5F24' : '#FFFFFF',
+      harvPressed: st.harv ? 'true' : 'false', harvBg: st.harv ? '#FFFFFF' : 'transparent', harvFg: st.harv ? '#1F5F24' : '#FFFFFF',
+      easyPressed: st.easy ? 'true' : 'false', easyBg: st.easy ? '#EEF6EF' : '#FFFFFF', easyBd: st.easy ? '#2E7D32' : '#D5E2D7',
+      minePressed: st.mine ? 'true' : 'false', mineBg: st.mine ? '#EEF6EF' : '#FFFFFF', mineBd: st.mine ? '#2E7D32' : '#D5E2D7'
+    };
+  }
+}
+</script>
+</body>
+</html>

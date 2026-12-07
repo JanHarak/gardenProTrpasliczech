@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – zahrádkářský deník</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; padding: 28px 20px; border-right: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2E7D32"></rect><path d="M10 22c0-7 5-12 13-12 0 8-5 13-12 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 23l7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span>
+</a>
+<nav aria-label="Hlavní menu" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Přehled</a>
+<a href="A-denik.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: #EEF6EF; color: #1F5F24; font-weight: 700; font-size: 15px; text-decoration: none">Deník</a>
+<a href="A-planovac.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Plánovač zahrady</a>
+<a href="A-kalendar.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Kalendář</a>
+<a href="A-plodiny.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Plodiny</a>
+<a href="A-pocasi.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Počasí</a>
+<a href="A-tipy.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Tipy a triky</a>
+</nav>
+<a href="A-nastaveni.dc.html" aria-label="Nastavení a profil" style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E2EBE3; border-radius: 12px; text-decoration: none; color: #17251A">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none">JN</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px">Jana Nováková</span><span style="font-size: 13px; color: #5B6B5E">Zahrada Chotěboř</span></span>
+</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px clamp(16px, 3vw, 36px) 40px; background: #FAFCFA; display: flex; flex-wrap: wrap; gap: 24px; align-content: flex-start">
+
+<div style="flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #2E7D32">Neděle 29. listopadu 2026 · Svátek má Zina</p>
+<h1 style="margin: 0; font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em">Zahrádkářský deník</h1>
+</header>
+
+<section aria-labelledby="new-h" style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 12px">
+<h2 id="new-h" style="margin: 0; font-size: 16px; font-weight: 700">Nový zápis</h2>
+<label style="display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Text zápisu</span>
+<textarea value="{{ draft }}" onChange="{{ onDraft }}" rows="3" placeholder="Co se dnes na zahradě dělo? Třeba: Zakryla jsem jahodník textilií." style="font: inherit; font-size: 15px; line-height: 1.5; padding: 12px 14px; border: 1px solid #D5E2D7; border-radius: 12px; resize: vertical; color: #17251A; background: #FAFCFA; outline-color: #2E7D32"></textarea>
+</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ draftTypes }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+<label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #3D4D40">Záhon
+<select value="{{ draftBed }}" onChange="{{ onBed }}" style="min-height: 40px; padding: 0 10px; border: 1px solid #D5E2D7; border-radius: 10px; font: inherit; font-size: 13px; background: #FFFFFF; color: #17251A">
+<option value="Záhon 1">Záhon 1</option><option value="Záhon 2">Záhon 2</option><option value="Záhon 3">Záhon 3</option><option value="Jahody">Jahody</option><option value="Bylinky">Bylinky</option><option value="Skleník">Skleník</option>
+</select>
+</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 4px; border-top: 1px solid #EEF2EE">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px dashed #A9BDAC; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #3D4D40; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M9 6l1.5-2h3L15 6"></path></svg>Přidat fotku</button>
+<span style="font-size: 13px; color: #5B6B5E">Počasí 4 °C, oblačno se připojí samo</span>
+</div>
+<button type="button" onClick="{{ save }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #2E7D32; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Uložit zápis</button>
+</div>
+<sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; font-weight: 600; color: {{ msgColor }}">{{ msg }}</span></sc-if>
+</section>
+
+<div role="group" aria-label="Filtr zápisů" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ f.label }} <span style="opacity: 0.8">{{ f.count }}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 700; color: #5B6B5E; letter-spacing: 0.02em">{{ g.label }}</h3>
+<sc-for list="{{ g.entries }}" as="e" hint-placeholder-count="2">
+<article style="padding: 16px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{ e.tagBg }}; color: {{ e.tagFg }}">{{ e.type }}</span>
+<span style="font-size: 13px; font-weight: 600; color: #1F5F24">{{ e.bed }}</span>
+<span style="font-size: 13px; color: #5B6B5E">{{ e.time }} · {{ e.weather }}</span>
+</div>
+<h4 style="margin: 0; font-size: 17px; font-weight: 700">{{ e.title }}</h4>
+<sc-if value="{{ e.hasText }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3D4D40">{{ e.text }}</p></sc-if>
+<sc-if value="{{ e.fromTodo }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #1F5F24"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Splněno z doporučených úkolů</span>
+</sc-if>
+</div>
+<sc-if value="{{ e.photo }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 140px; max-width: 200px; aspect-ratio: 4 / 3; border-radius: 12px; background: #E4EFE5; border: 1px dashed #B9D3BC; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #3D5A40">Fotka ze zahrady</div>
+</sc-if>
+</article>
+</sc-for>
+</section>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px; text-align: center; border-radius: 16px; border: 1px dashed #C9DCCB; color: #5B6B5E">Pro tento filtr zatím nemáte žádné zápisy.</p></sc-if>
+</div>
+</div>
+
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="ago-h" style="padding: 18px; border-radius: 16px; background: #2E7D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<h2 id="ago-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #D7EED9">Před rokem</h2>
+<span style="font-size: 14px; font-weight: 600; color: #D7EED9">29. 11. 2025 · −2 °C</span>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">První sníh. Kapusta přežila pod 5 cm sněhu bez úhony.</p>
+</section>
+
+<section aria-labelledby="act-h" style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="act-h" style="margin: 0; font-size: 16px; font-weight: 700">Listopad</h2>
+<span style="font-size: 13px; color: #5B6B5E">{{ activeDays }} dní se zápisem</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ cal }}" as="c" hint-placeholder-count="36">
+<span style="aspect-ratio: 1; border-radius: 7px; background: {{ c.bg }}; color: {{ c.fg }}; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; outline: {{ c.ring }}">{{ c.n }}</span>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="harv-h" style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="harv-h" style="margin: 0; font-size: 16px; font-weight: 700">Sklizeň 2026</h2>
+<span style="font-size: 13px; font-weight: 700; color: #2E7D32">{{ harvestTotal }} kg</span>
+</div>
+<sc-for list="{{ harvest }}" as="h" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 80px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 14px">
+<span style="font-weight: 600">{{ h.name }}</span>
+<span style="height: 10px; border-radius: 5px; background: #EEF2EE; overflow: hidden"><span style="display: block; height: 100%; width: {{ h.w }}; background: #2E7D32; border-radius: 5px"></span></span>
+<span style="text-align: right; color: #5B6B5E">{{ h.kg }} kg</span>
+</div>
+</sc-for>
+</section>
+<a href="#" style="display: inline-flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 10px; border: 1px solid #D5E2D7; background: #FFFFFF; color: #1F5F24; font-weight: 700; font-size: 14px; text-decoration: none">Exportovat deník do PDF</a>
+<p style="margin: 0; font-size: 12px; color: #5B6B5E">Zápisy a údaje jsou ukázkové.</p>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      filter: 'Vše', draft: '', draftType: 'Péče', draftBed: 'Záhon 1', msg: '', msgOk: true,
+      entries: [
+        { day: 'Dnes · neděle 29. 11.', time: '9:40', type: 'Péče', bed: 'Jahody', weather: '2 °C, oblačno', title: 'Jahodník zakrytý netkanou textilií', text: 'Před úterním mrazem. Okraje jsem zatížila kameny, aby ji vítr neodnesl.', fromTodo: true, photo: true },
+        { day: 'Pátek 27. 11.', time: '15:10', type: 'Sklizeň', bed: 'Záhon 1', weather: '3 °C, jasno', title: 'Kapusta kadeřavá, 0,8 kg', text: 'Po prvním mrazíku je opravdu sladší. Sklízím od spodních listů.', fromTodo: false, photo: false },
+        { day: 'Pátek 27. 11.', time: '14:00', type: 'Pozorování', bed: 'Záhon 3', weather: '3 °C, jasno', title: 'Žito na zelené hnojení vzešlo', text: 'Porost je hustý, asi 5 cm vysoký.', fromTodo: false, photo: true },
+        { day: 'Středa 25. 11.', time: '10:00', type: 'Výsev', bed: 'Záhon 2', weather: '6 °C, polojasno', title: 'Zasazeno 40 stroužků česneku', text: 'Spon 25 × 10 cm, hloubka 5 cm. Přikryto vrstvou listí.', fromTodo: true, photo: false },
+        { day: 'Pondělí 23. 11.', time: '16:30', type: 'Péče', bed: 'Skleník', weather: '5 °C, déšť', title: 'Vymytý a vydezinfikovaný skleník', text: '', fromTodo: true, photo: false }
+      ]
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const tagMap = { 'Výsev': ['#DCEEDD', '#1F5F24'], 'Sklizeň': ['#FCE7D4', '#7A3A0B'], 'Péče': ['#DCE8F5', '#1D4A7A'], 'Pozorování': ['#ECE4F6', '#4E3380'] };
+    const types = ['Výsev', 'Sklizeň', 'Péče', 'Pozorování'];
+    const list = st.entries.filter(e => st.filter === 'Vše' || e.type === st.filter);
+    const groups = [];
+    list.forEach(e => {
+      let g = groups.find(x => x.label === e.day);
+      if (!g) { g = { label: e.day, entries: [] }; groups.push(g); }
+      g.entries.push(Object.assign({}, e, { tagBg: tagMap[e.type][0], tagFg: tagMap[e.type][1], hasText: !!e.text }));
+    });
+    const filters = ['Vše'].concat(types).map(f => {
+      const on = st.filter === f;
+      return { label: f, count: f === 'Vše' ? st.entries.length : st.entries.filter(e => e.type === f).length, pressed: on ? 'true' : 'false', bg: on ? '#2E7D32' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4D40', bd: on ? '#2E7D32' : '#D5E2D7', pick: () => this.setState({ filter: f }) };
+    });
+    const draftTypes = types.map(t => {
+      const on = st.draftType === t;
+      return { label: t, pressed: on ? 'true' : 'false', bg: on ? tagMap[t][0] : '#FFFFFF', fg: on ? tagMap[t][1] : '#3D4D40', bd: on ? tagMap[t][1] : '#D5E2D7', pick: () => this.setState({ draftType: t }) };
+    });
+    const activeSet = { 2: 1, 3: 1, 5: 1, 8: 1, 10: 1, 14: 1, 15: 1, 18: 1, 20: 1, 22: 1, 23: 1, 25: 1, 27: 1, 29: 1 };
+    const cal = [];
+    for (let i = 0; i < 6; i++) cal.push({ n: '', bg: 'transparent', fg: '#17251A', ring: 'none' });
+    for (let n = 1; n <= 30; n++) {
+      const a = !!activeSet[n];
+      cal.push({ n: String(n), bg: a ? '#2E7D32' : '#F2F6F2', fg: a ? '#FFFFFF' : '#5B6B5E', ring: n === 29 ? '2px solid #17251A' : 'none' });
+    }
+    const hv = [['Rajčata', 14], ['Jahody', 9], ['Mrkev', 6], ['Fazole', 3], ['Kapusta', 2]];
+    const harvest = hv.map(h => ({ name: h[0], kg: String(h[1]).replace('.', ','), w: Math.round(h[1] / 14 * 100) + '%' }));
+    return {
+      groups, filters, draftTypes, cal, harvest, empty: groups.length === 0,
+      activeDays: Object.keys(activeSet).length,
+      harvestTotal: hv.reduce((s, h) => s + h[1], 0),
+      draft: st.draft, draftBed: st.draftBed,
+      onDraft: (e) => this.setState({ draft: e.target.value, msg: '' }),
+      onBed: (e) => this.setState({ draftBed: e.target.value }),
+      hasMsg: !!st.msg, msg: st.msg, msgColor: st.msgOk ? '#1F5F24' : '#9A3412',
+      save: () => {
+        const t = st.draft.trim();
+        if (!t) { this.setState({ msg: 'Napište, co se na zahradě dělo.', msgOk: false }); return; }
+        const entry = { day: 'Dnes · neděle 29. 11.', time: 'teď', type: st.draftType, bed: st.draftBed, weather: '4 °C, oblačno', title: t.length > 60 ? t.slice(0, 60) + '…' : t, text: t.length > 60 ? t : '', fromTodo: false, photo: false };
+        this.setState({ entries: [entry].concat(st.entries), draft: '', msg: 'Zápis uložen k záhonu ' + st.draftBed + '.', msgOk: true, filter: 'Vše' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

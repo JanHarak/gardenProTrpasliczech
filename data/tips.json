@@ -1,0 +1,546 @@
+[
+  {
+    "slug": "kapusta-sklizen-od-spodnich-listu",
+    "title": "Kapustu sklízejte postupně, od spodních listů",
+    "perex": "Rostlina tak dál roste ze srdéčka a sklízet můžete až do jara. Po mrazíku jsou listy sladší.",
+    "body": "Kapusta patří k nejodolnější zelenině a na záhonu vydrží i silnější mrazy. Když necháte srdéčko nedotčené, rostlina stále obrůstá novými listy. Mráz navíc v listech přeměňuje část škrobu na cukry, takže chutnají jemněji.",
+    "steps": [
+      "Ulamujte nebo odřízněte vždy jen spodní, plně vyvinuté listy.",
+      "Srdéčko a horní růžici listů nechte na rostlině.",
+      "Zmrzlé listy nesklízejte, počkejte, až během dne povolí.",
+      "Z jedné rostliny berte najednou jen pár listů, aby nevyčerpala síly."
+    ],
+    "topic": "harvest",
+    "crops": ["Kapusta hlávková"],
+    "months": [11, 12, 1, 2],
+    "difficulty": "easy",
+    "weather_trigger": "frost",
+    "read_minutes": 1
+  },
+  {
+    "slug": "jahody-zakryti-pred-jarnim-mrazem",
+    "title": "Kvetoucí jahody před jarním mrazíkem zakryjte",
+    "perex": "Otevřené květy jahodníku zničí i krátký mrazík. Netkaná textilie přes noc stačí, aby úroda nepřišla vniveč.",
+    "body": "Jahodníky kvetou v dubnu a květnu, kdy ještě hrozí přízemní mrazíky. Poškozený květ poznáte podle černého středu a plod z něj už nebude. Lehká textilie udrží u země teplo, které půda vyzáří během noci.",
+    "steps": [
+      "Sledujte předpověď, kritické jsou jasné bezvětrné noci.",
+      "Večer přehoďte přes řádky netkanou textilii nebo staré záclony.",
+      "Okraje zatižte kameny či prkny, aby je vítr neodnesl.",
+      "Ráno po rozmrznutí textilii sundejte, aby se ke květům dostali opylovači."
+    ],
+    "topic": "protection",
+    "crops": [],
+    "months": [4, 5],
+    "difficulty": "easy",
+    "weather_trigger": "frost",
+    "read_minutes": 2
+  },
+  {
+    "slug": "cesnek-vysadba-na-podzim",
+    "title": "Česnek sázejte na podzim, ne až na jaře",
+    "perex": "Ozimý česnek vysazený v říjnu či na začátku listopadu stihne zakořenit před zimou a v létě dá velké, dobře skladovatelné hlavice.",
+    "body": "Česnek potřebuje období chladu, aby vytvořil dělené hlavice. Stroužky zasazené na podzim přes zimu zakoření a na jaře rychle vyrazí. Sázejte do kypré, nepřemokřené půdy na slunné místo, kde v posledních letech nerostla cibulovitá zelenina.",
+    "steps": [
+      "Vyberte zdravé, velké stroužky z vnějšího okraje hlavice.",
+      "Sázejte je špičkou nahoru do hloubky asi 5 cm, ve vzdálenosti 10–15 cm.",
+      "Mezi řádky nechte zhruba 25–30 cm.",
+      "Záhon po zasazení lehce urovnejte a zamulčujte listím nebo slámou."
+    ],
+    "topic": "sowing",
+    "crops": ["Česnek kuchyňský"],
+    "months": [10, 11],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "zalivka-rano-ke-koreni",
+    "title": "Zalévejte ráno a ke kořenům",
+    "perex": "Ranní zálivka připraví rostliny na horký den a listy do večera oschnou. Tím výrazně snížíte riziko plísní.",
+    "body": "Voda vylitá ráno se nestihne odpařit dřív, než ji kořeny přijmou. Večerní zálivka nechává listy i půdu vlhké přes noc, což vyhovuje plísním i slimákům. Méně častá, ale vydatná zálivka vede kořeny do hloubky, kde vlhkost vydrží déle.",
+    "steps": [
+      "Zalévejte brzy ráno, ideálně před vysokým sluncem.",
+      "Lijte vodu ke kořenům, ne na listy.",
+      "Zalévejte vydatně jednou za několik dní místo každodenního kropení.",
+      "Prstem ověřte, že je půda vlhká i několik centimetrů pod povrchem."
+    ],
+    "topic": "care",
+    "crops": ["Rajče jedlé", "Okurka setá", "Paprika roční"],
+    "months": [5, 6, 7, 8],
+    "difficulty": "easy",
+    "weather_trigger": "drought",
+    "read_minutes": 1
+  },
+  {
+    "slug": "mulcovani-proti-vysychani",
+    "title": "Mulčujte, ušetříte vodu i pletí",
+    "perex": "Vrstva posečené trávy nebo slámy drží v půdě vlhkost, brání růstu plevele a postupně krmí půdní život.",
+    "body": "Holá půda se v létě rychle přehřívá a vysychá. Mulč ji stíní, zmírňuje výkyvy teplot a chrání před slitím po prudkém dešti. Rozkládající se materiál navíc zlepšuje strukturu půdy a podporuje žížaly.",
+    "steps": [
+      "Před mulčováním záhon odplevelte a důkladně zalijte.",
+      "Rozprostřete zavadlou trávu, slámu nebo listí ve vrstvě kolem 5 cm.",
+      "Nechte kolem stonků malý volný prostor, aby nehnily.",
+      "Mulč během sezony doplňujte, jak se rozkládá."
+    ],
+    "topic": "care",
+    "crops": ["Rajče jedlé", "Cuketa", "Dýně obecná", "Okurka setá"],
+    "months": [5, 6, 7, 8],
+    "difficulty": "easy",
+    "weather_trigger": "drought",
+    "read_minutes": 2
+  },
+  {
+    "slug": "kompost-vrstveni-zelene-a-hnede",
+    "title": "Kompost vrstvěte: zelené střídejte s hnědým",
+    "perex": "Vyvážený kompost nesmrdí a rozkládá se rychle. Stačí střídat vlhký zelený materiál se suchým hnědým.",
+    "body": "Zelené zbytky jako tráva nebo slupky zeleniny dodávají dusík, hnědé jako listí, sláma či nastříhaný karton dodávají uhlík a vzdušnost. Samotná tráva hnije a zapáchá, samotné listí se rozkládá pomalu. Kompost má být vlhký asi jako vyždímaná houba.",
+    "steps": [
+      "Na dno dejte hrubší větvičky pro odvodnění a přístup vzduchu.",
+      "Střídejte tenké vrstvy zeleného a hnědého materiálu.",
+      "Občas přidejte lopatku hotového kompostu nebo zeminy jako zdroj mikroorganismů.",
+      "Při suchu kompost zvlhčete, při přemokření přidejte suchý materiál.",
+      "Jednou až dvakrát za sezonu hromadu přeházejte."
+    ],
+    "topic": "compost",
+    "crops": [],
+    "months": [3, 4, 9, 10],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 3
+  },
+  {
+    "slug": "korenova-zelenina-v-pisku",
+    "title": "Kořenovou zeleninu uložte do vlhkého písku",
+    "perex": "Mrkev, petržel i celer vydrží v bedně s pískem ve sklepě čerstvé a křupavé až do jara.",
+    "body": "Kořenová zelenina na vzduchu rychle vadne. Mírně vlhký písek jí brání ve vysychání a odděluje jednotlivé kusy, takže se případná hniloba nešíří. Ideální je chladný sklep s teplotou těsně nad nulou.",
+    "steps": [
+      "Sklízejte za suchého počasí a zeleninu nemyjte, jen oklepejte hlínu.",
+      "Natě seřízněte asi 1 cm nad kořenem.",
+      "Do bedny dávejte střídavě vrstvu mírně vlhkého písku a vrstvu zeleniny tak, aby se kusy nedotýkaly.",
+      "Bednu uložte do chladného a tmavého sklepa.",
+      "Uskladněnou zeleninu pravidelně kontrolujte."
+    ],
+    "topic": "wintering",
+    "crops": ["Mrkev obecná", "Petržel kořenová", "Celer bulvový"],
+    "months": [10, 11, 12, 1, 2],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "otuzovani-sazenic-pred-vysadbou",
+    "title": "Sazenice před výsadbou otužte",
+    "perex": "Rostliny z parapetu nejsou zvyklé na slunce ani vítr. Týden až dva postupného otužování je ochrání před spálením a šokem.",
+    "body": "Předpěstované sazenice mají měkká pletiva a přímé slunce je může spálit během jediného dne. Postupným pobytem venku zesílí stonky a listy si zvyknou na UV záření. Otužené rostliny po výsadbě rychleji ujmou.",
+    "steps": [
+      "První dny dejte sazenice ven na pár hodin do polostínu a závětří.",
+      "Pobyt venku a podíl slunce každý den prodlužujte.",
+      "Při chladných nocích je zatím vracejte dovnitř.",
+      "Po zhruba dvou týdnech mohou zůstat venku i přes noc a jsou připravené k výsadbě."
+    ],
+    "topic": "sowing",
+    "crops": ["Rajče jedlé", "Paprika roční", "Okurka setá", "Cuketa"],
+    "months": [4, 5],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "stridani-plodin-zaklady",
+    "title": "Střídejte plodiny, půda si odpočine",
+    "perex": "Pěstovat stejnou zeleninu na stejném místě rok co rok znamená více chorob a vyčerpanou půdu. Plán střídání si udělejte v zimě.",
+    "body": "Plodiny ze stejné čeledi mají společné choroby a škůdce, kteří přezimují v půdě. Navíc odebírají podobné živiny. Osvědčené je rozdělit zahradu do skupin podle nároků na živiny a každý rok je posunout o záhon dál.",
+    "steps": [
+      "Nakreslete si plánek záhonů a zapište, co kde letos rostlo.",
+      "Rozdělte zeleninu na náročnou (zelí, rajčata, dýně), středně náročnou (mrkev, cibule, salát) a nenáročnou (hrách, fazol, bylinky).",
+      "Každý rok posuňte skupiny o jeden záhon dál.",
+      "Košťáloviny vracejte na stejné místo nejdříve po třech až čtyřech letech."
+    ],
+    "topic": "compost",
+    "crops": ["Zelí hlávkové", "Brambor", "Hrách setý", "Mrkev obecná", "Rajče jedlé"],
+    "months": [1, 2, 3],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 3
+  },
+  {
+    "slug": "pivni-pasti-na-slimaky",
+    "title": "Na slimáky nastražte pivní past",
+    "perex": "Slimáky vůně piva láká a v zapuštěné nádobě se utopí. Jednoduchá a účinná ochrana salátu bez chemie.",
+    "body": "Plzáci jsou nejaktivnější za vlhkých nocí a dokážou sníst mladé sazenice během jediné noci. Pivní past je nejúčinnější na menších záhonech a v kombinaci s ručním sběrem. Okraj nádoby musí být nad úrovní země, aby se do ní nechytali užiteční střevlíci.",
+    "steps": [
+      "Zapusťte do země kelímek tak, aby okraj vyčníval asi 2 cm nad povrch.",
+      "Nalijte do něj zhruba do poloviny pivo.",
+      "Past můžete zakrýt stříškou proti dešti.",
+      "Obsah každých pár dní vylijte a pivo doplňte.",
+      "Večer nebo časně ráno slimáky navíc sbírejte ručně."
+    ],
+    "topic": "protection",
+    "crops": ["Salát hlávkový", "Salát listový", "Kedluben"],
+    "months": [5, 6, 7, 9],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "dest-voda-sber-do-sudu",
+    "title": "Zachyťte dešťovou vodu ze střechy",
+    "perex": "Dešťovka je měkká, prohřátá a zadarmo. Sud pod okapem vám v suchém létě ušetří spoustu vody z vodovodu.",
+    "body": "Studená voda z vodovodu nebo studny rostliny zbytečně stresuje, kdežto voda odstátá v sudu má teplotu okolí. Dešťová voda je navíc měkká a vyhovuje většině zeleniny. Sud je dobré zakrýt, aby se v něm nemnožili komáři a nespadly do něj děti či zvířata.",
+    "steps": [
+      "Postavte sud pod okapový svod a osaďte jej sběračem dešťové vody.",
+      "Sud zakryjte víkem nebo sítí.",
+      "Na podzim před mrazy sud vypusťte, aby nepraskl.",
+      "Ze sudu zalévejte konví přímo ke kořenům."
+    ],
+    "topic": "care",
+    "crops": [],
+    "months": [3, 4, 5, 6, 7, 8, 10],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "rajcata-vylamovani-zalistku",
+    "title": "U tyčkových rajčat vylamujte zálistky",
+    "perex": "Výhony v paždí listů berou rostlině sílu. Pravidelným vylamováním získáte větší a dříve dozrálé plody.",
+    "body": "Tyčková rajčata pěstovaná na jeden stonek tvoří v paždí listů boční výhony, tzv. zálistky. Pokud je necháte růst, rostlina zhoustne, hůř větrá a plody jsou menší. Keříčková rajčata se nevylamují, ta tvoří plody právě na bočních výhonech.",
+    "steps": [
+      "Jednou týdně projděte rostliny a hledejte výhony mezi stonkem a listem.",
+      "Malé zálistky vylomte prsty, nejlépe dopoledne za suchého počasí.",
+      "Větší zálistky odřízněte čistým nožem, aby rána byla hladká.",
+      "Koncem léta zaštípněte i vrchol rostliny, aby dozrály již nasazené plody."
+    ],
+    "topic": "care",
+    "crops": ["Rajče jedlé"],
+    "months": [6, 7, 8],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "zmrzli-muzi-vysadba-teplomilne-zeleniny",
+    "title": "Teplomilnou zeleninu sázejte až po zmrzlých mužích",
+    "perex": "Rajčata, papriky, okurky ani bazalka nesnesou mráz. Ven je vysazujte až po 15. květnu, kdy pomine riziko přízemních mrazíků.",
+    "body": "Pankrác, Servác a Bonifác (12.–14. května) připomínají, že v Česku mrazíky přicházejí až do poloviny května. Teplomilné rostliny poškodí i teploty kolem nuly a chlad jim zastaví růst na několik týdnů. Pokud už jsou venku a hlásí se mráz, chraňte je přes noc.",
+    "steps": [
+      "Do poloviny května nechte sazenice na otužování a v noci je uklízejte.",
+      "Po výsadbě sledujte předpověď nočních teplot.",
+      "Při hrozbě mrazíku zakryjte rostliny textilií, kbelíkem nebo PET lahví s uříznutým dnem.",
+      "Ráno kryty sundejte, aby se rostliny nepřehřály."
+    ],
+    "topic": "protection",
+    "crops": ["Rajče jedlé", "Paprika roční", "Okurka setá", "Cuketa", "Bazalka pravá"],
+    "months": [5],
+    "difficulty": "easy",
+    "weather_trigger": "frost",
+    "read_minutes": 2
+  },
+  {
+    "slug": "predpestovani-papriky-v-unoru",
+    "title": "Papriky předpěstujte už v únoru",
+    "perex": "Paprika roste pomalu a potřebuje dlouhou sezonu. Kdo ji vyseje v únoru, dočká se zralých plodů dřív.",
+    "body": "Paprika klíčí pomalu a vyžaduje teplo, ideálně přes 20 °C. Rajčata stačí vysévat od března. Nejčastější chybou je nedostatek světla, kvůli kterému se sazenice vytahují do délky.",
+    "steps": [
+      "Vysévejte do výsevního substrátu, semena překryjte jen tenkou vrstvou.",
+      "Misku dejte na teplé místo a udržujte substrát mírně vlhký.",
+      "Po vzejití přesuňte rostliny na nejsvětlejší okno nebo pod pěstební světlo a snižte teplotu.",
+      "Ve fázi prvních pravých listů sazenice přepíchejte do samostatných květináčků."
+    ],
+    "topic": "sowing",
+    "crops": ["Paprika roční", "Rajče jedlé"],
+    "months": [2, 3],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 3
+  },
+  {
+    "slug": "stineni-v-tropickych-dnech",
+    "title": "V tropických dnech rostliny přistiňte",
+    "perex": "Při velkých vedrech salát vybíhá do květu a rajčata shazují květy. Stínící síť v poledne pomůže.",
+    "body": "Při teplotách nad 30 °C mnoho zeleniny přestává růst a šetří vodu. Saláty a špenát rychle vybíhají do květu a hořknou. Lehké přistínění v nejteplejší části dne sníží teplotu listů i spotřebu vody.",
+    "steps": [
+      "Nad záhon natáhněte stínící síť nebo bílou textilii na kolících.",
+      "Zastínění ponechte volné po stranách, aby proudil vzduch.",
+      "Zalévejte vydatně ráno, nikdy ne v poledne na rozpálené listy.",
+      "Po skončení vln veder stínění odstraňte."
+    ],
+    "topic": "care",
+    "crops": ["Salát hlávkový", "Salát listový", "Špenát setý", "Rajče jedlé"],
+    "months": [6, 7, 8],
+    "difficulty": "easy",
+    "weather_trigger": "heat",
+    "read_minutes": 2
+  },
+  {
+    "slug": "dyne-sklizen-pred-mrazem",
+    "title": "Dýně sklízejte před prvním mrazem",
+    "perex": "Zralé dýně se dobře skladují, jen nesmí zmrznout. Nechte je po sklizni ještě pár týdnů dozrát v teple.",
+    "body": "Zralou dýni poznáte podle tvrdé slupky, do které nejde snadno zarýt nehet, a zaschlé stopky. Mráz slupku poškodí a dýně pak rychle hnije. Dozrání v teple po sklizni slupku zpevní a prodlouží skladovatelnost.",
+    "steps": [
+      "Sklízejte za suchého počasí, nejpozději před ohlášeným mrazem.",
+      "Dýni odřízněte i s několika centimetry stopky, za stopku ji nenoste.",
+      "Nechte ji jeden až dva týdny dozrát na teplém a suchém místě.",
+      "Pak ji uložte do suché místnosti s teplotou kolem 10–15 °C."
+    ],
+    "topic": "harvest",
+    "crops": ["Dýně obecná", "Dýně velkoplodá"],
+    "months": [9, 10],
+    "difficulty": "easy",
+    "weather_trigger": "frost",
+    "read_minutes": 2
+  },
+  {
+    "slug": "porek-a-ruzickova-kapusta-prezimovani-na-zahonu",
+    "title": "Pórek a růžičkovou kapustu nechte přezimovat na záhonu",
+    "perex": "Tyto mrazuvzdorné druhy nemusíte sklízet najednou. Na záhonu vydrží a čerstvé je sklízíte podle potřeby celou zimu.",
+    "body": "Pórek i růžičková kapusta snesou mrazy a růžičky po přemrznutí zjemní. Problémem je jen hodně zmrzlá půda, ze které pórek nevytáhnete. Proto ho přikryjte vrstvou listí nebo slámy.",
+    "steps": [
+      "Ke pórku na podzim přihrňte zeminu a přikryjte jej listím nebo slámou.",
+      "Růžičkovou kapustu sklízejte postupně odspodu, jakmile růžičky zpevní.",
+      "Sklízejte v době, kdy rostliny nejsou zmrzlé.",
+      "Před silnými holomrazy si část úrody předem skliďte do zásoby."
+    ],
+    "topic": "wintering",
+    "crops": ["Pórek", "Kapusta růžičková"],
+    "months": [11, 12, 1],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "zelene-hnojeni-po-sklizni",
+    "title": "Volný záhon osejte zeleným hnojením",
+    "perex": "Holá půda ztrácí živiny i strukturu. Svazenka nebo jiné zelené hnojení ji přes podzim ochrání a obohatí.",
+    "body": "Po sklizni raných plodin zůstává záhon často prázdný a půdu vymývají deště. Zelené hnojení zadrží živiny, kořeny prokypří půdu a nadzemní hmota se stane mulčem. Hořčici nevysévejte tam, kde budou příští rok košťáloviny, patří do stejné čeledi.",
+    "steps": [
+      "Po sklizni záhon odplevelte a lehce nakypřete.",
+      "Rozhoďte semena zeleného hnojení, například svazenky, a zahrabejte je.",
+      "Do vzejití udržujte půdu vlhkou.",
+      "Před zimou nebo na jaře porost posekejte a nechte na záhonu jako mulč."
+    ],
+    "topic": "compost",
+    "crops": [],
+    "months": [8, 9],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "indicke-bezce-proti-slimakum",
+    "title": "Indičtí běžci jako živá ochrana proti slimákům",
+    "perex": "Kachny indičtí běžci sbírají slimáky i jejich vajíčka. Na větší zahradě jsou to vytrvalí a spolehliví pomocníci.",
+    "body": "Indičtí běžci prohledávají trávník i okraje záhonů a slimáky žerou s chutí. Mladé sazenice je ale dobré oplotit, kachny by je mohly pošlapat nebo okousat. Potřebují přístřešek na noc, nádobu s vodou a každodenní péči, proto jde o rozhodnutí na dlouhou dobu.",
+    "steps": [
+      "Pořiďte si alespoň dvě kachny, osamocené strádají.",
+      "Připravte jim uzavíratelný přístřešek chránící před liškou a kunou.",
+      "Záhony s mladými sazenicemi oplotěte nízkým plůtkem.",
+      "Pouštějte kachny na zahradu hlavně ráno a po dešti, kdy jsou slimáci aktivní."
+    ],
+    "topic": "protection",
+    "crops": ["Salát hlávkový", "Salát listový"],
+    "months": [4, 5, 6, 7, 8, 9],
+    "difficulty": "hard",
+    "weather_trigger": null,
+    "read_minutes": 3
+  },
+  {
+    "slug": "postupny-vysev-redkvicek-a-salatu",
+    "title": "Ředkvičky a salát vysévejte postupně",
+    "perex": "Místo jednoho velkého výsevu sejte menší dávky každé dva až tři týdny. Budete sklízet průběžně a nic nepřeroste.",
+    "body": "Ředkvičky a listový salát rostou rychle a krátce po dozrání ztrácejí kvalitu. Ředkvičky dřevnatí a salát vybíhá do květu. V letních vedrech se jim nedaří, proto vysévejte hlavně na jaře a znovu od konce léta.",
+    "steps": [
+      "První výsev udělejte, jakmile půda na jaře oschne.",
+      "Vysévejte krátký řádek každé dva až tři týdny.",
+      "V červnu a červenci výsevy přerušte nebo zvolte polostín.",
+      "Od srpna ve výsevech pokračujte až do podzimu."
+    ],
+    "topic": "sowing",
+    "crops": ["Ředkvička", "Salát listový"],
+    "months": [3, 4, 5, 8, 9],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 1
+  },
+  {
+    "slug": "brambory-uskladneni-ve-tme",
+    "title": "Brambory skladujte v chladu a úplné tmě",
+    "perex": "Na světle brambory zelenají a tvoří jedovatý solanin. Ve tmě a chladu vydrží do jara.",
+    "body": "Brambory sklízejte až po zaschnutí natě, kdy má slupka pevnou strukturu. Před uskladněním je nechte krátce oschnout, ale ne na přímém slunci. Ideální je tmavý, větraný sklep s teplotou kolem 4–6 °C.",
+    "steps": [
+      "Sklízejte za suchého počasí, opatrně, abyste hlízy neporanili.",
+      "Nechte je několik hodin oschnout ve stínu.",
+      "Vytřiďte poškozené kusy a spotřebujte je přednostně.",
+      "Uložte brambory do lísek nebo prodyšných pytlů na tmavé a chladné místo."
+    ],
+    "topic": "harvest",
+    "crops": ["Brambor"],
+    "months": [8, 9, 10],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "cibule-a-cesnek-suseni-po-sklizni",
+    "title": "Cibuli a česnek po sklizni dobře vysušte",
+    "perex": "Dobře proschlé cibule a hlavice česneku vydrží uskladněné celou zimu. Nedosušené začnou plesnivět.",
+    "body": "Cibule je zralá, když nať zežloutne a polehne. Česnek sklízejte, když zežloutne zhruba polovina listů. Sušení zpevní vnější slupky, které chrání cibuli před vysycháním a hnilobou.",
+    "steps": [
+      "Sklízejte za suchého počasí a rostliny opatrně vyryjte.",
+      "Rozložte je na stinné, vzdušné místo nebo je svažte do copů a zavěste.",
+      "Po dvou až třech týdnech, až nať zcela zaschne, ji zkraťte.",
+      "Uskladněte v suchu a chladu, například v síťce nebo v copu."
+    ],
+    "topic": "harvest",
+    "crops": ["Cibule kuchyňská", "Česnek kuchyňský"],
+    "months": [7, 8],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "smisena-kultura-mrkev-a-cibule",
+    "title": "Mrkev a cibuli sejte vedle sebe",
+    "perex": "Smíšená kultura mrkve a cibule mate škůdce. Pach cibule ztěžuje mrkvové pochmurnici najít její rostliny.",
+    "body": "Pochmurnice mrkvová i květilka cibulová hledají hostitelské rostliny podle vůně. Střídáním řádků se pachy mísí a škůdci mají těžší práci. Pro jistotu můžete mrkev navíc zakrýt jemnou sítí proti hmyzu.",
+    "steps": [
+      "Na záhonu střídejte řádek mrkve a řádek cibule.",
+      "Mrkev při jednocení netrhejte zbytečně, vůně láká pochmurnici.",
+      "Vytrhané rostlinky odneste do kompostu a zakryjte je.",
+      "Při silném výskytu škůdce zakryjte mrkev jemnou sítí."
+    ],
+    "topic": "protection",
+    "crops": ["Mrkev obecná", "Cibule kuchyňská"],
+    "months": [3, 4, 5],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "kontrola-uskladnene-zeleniny",
+    "title": "Uskladněnou zeleninu pravidelně kontrolujte",
+    "perex": "Jedna nahnilá brambora nebo dýně dokáže zkazit celou zásobu. Kontrola jednou za dva týdny se vyplatí.",
+    "body": "Během zimy se ve skladu objevují nahnilé, plesnivé nebo klíčící kusy. Čím dřív je vyřadíte, tím méně se hniloba rozšíří. Zároveň zkontrolujte teplotu a vlhkost, při oteplení na konci zimy začínají brambory i cibule klíčit.",
+    "steps": [
+      "Jednou za dva týdny projděte všechny zásoby.",
+      "Vyřaďte měkké, plesnivé a nahnilé kusy.",
+      "Klíčící brambory a cibuli spotřebujte přednostně.",
+      "Za mírných dní sklep krátce vyvětrejte, v mrazech větrání omezte."
+    ],
+    "topic": "wintering",
+    "crops": ["Brambor", "Mrkev obecná", "Cibule kuchyňská", "Dýně obecná"],
+    "months": [12, 1, 2, 3],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 1
+  },
+  {
+    "slug": "cesnek-mulc-pred-holomrazy",
+    "title": "Před holomrazy přikryjte ozimý česnek",
+    "perex": "Bez sněhové pokrývky mohou silné mrazy poškodit mladé rostliny česneku. Vrstva listí nebo chvojí je spolehlivě ochrání.",
+    "body": "Sníh izoluje půdu a chrání ozimou zeleninu, kdežto holomráz pronikne hluboko. Střídání mrazu a oblevy navíc může stroužky vytahovat ze země. Lehký kryt tyto výkyvy zmírní.",
+    "steps": [
+      "Při předpovědi mrazů bez sněhu rozprostřete na záhon listí, slámu nebo chvojí.",
+      "Vrstva by měla být vzdušná, ne udusaná.",
+      "Vytažené stroužky po oblevě zatlačte zpět do půdy.",
+      "Na jaře, jakmile rostliny začnou rašit, kryt shrňte."
+    ],
+    "topic": "wintering",
+    "crops": ["Česnek kuchyňský"],
+    "months": [11, 12, 1, 2],
+    "difficulty": "easy",
+    "weather_trigger": "frost",
+    "read_minutes": 1
+  },
+  {
+    "slug": "vyvazani-rostlin-pred-bourkou",
+    "title": "Vysoké rostliny před bouřkou přivažte",
+    "perex": "Silný vítr a příval deště snadno zlomí obtěžkaná rajčata nebo polehlou kukuřici. Kontrola úvazků zabere pár minut.",
+    "body": "Letní bouřky přinášejí nárazový vítr i krupobití. Rostliny obtížené plody se lámou hlavně v místech, kde nejsou přivázané. Pevný, ale měkký úvazek a stabilní opora jsou nejlepší prevencí.",
+    "steps": [
+      "Zkontrolujte, zda jsou tyče a opory pevně zapíchnuté.",
+      "Přivažte stonky rajčat pod těžšími hrozny plodů měkkým provázkem do tvaru osmičky.",
+      "Ke kukuřici přihrňte zeminu, aby lépe odolala větru.",
+      "Po bouřce odstraňte zlomené části a polehlé rostliny opatrně narovnejte."
+    ],
+    "topic": "protection",
+    "crops": ["Rajče jedlé", "Kukuřice cukrová", "Fazol obecný"],
+    "months": [6, 7, 8],
+    "difficulty": "easy",
+    "weather_trigger": "storm",
+    "read_minutes": 1
+  },
+  {
+    "slug": "podzimni-hrube-ryti-tezke-pudy",
+    "title": "Těžkou půdu na podzim zryjte nahrubo",
+    "perex": "Hroudy přes zimu rozruší mráz a na jaře se jílovitá půda snadno urovná. Lehkou půdu raději jen zamulčujte.",
+    "body": "Na těžkých jílovitých půdách pomáhá mráz: voda v hroudách zmrzne, roztáhne se a hroudy rozpadnou. Lehké písčité půdy ale rytím zbytečně ztrácejí humus a vlhkost. Tam stačí povrch přikrýt kompostem nebo listím.",
+    "steps": [
+      "Ryjte po sklizni, kdy půda není přemokřená.",
+      "Hroudy neroztloukejte, nechte je na povrchu velké.",
+      "Při rytí můžete zapravit kompost nebo hnůj.",
+      "Na jaře povrch jen urovnejte hráběmi."
+    ],
+    "topic": "compost",
+    "crops": [],
+    "months": [10, 11],
+    "difficulty": "medium",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "hrach-vysev-brzy-na-jare",
+    "title": "Hrách vysévejte co nejdříve na jaře",
+    "perex": "Hrách má rád chlad a snese i slabé mrazíky. Brzký výsev v březnu či dubnu znamená sladké lusky ještě před letními vedry.",
+    "body": "Hrách klíčí už při nízkých teplotách a v horku přestává nasazovat lusky. Jako bobovitá rostlina obohacuje půdu o dusík, proto je dobrou předplodinou. Vyšší odrůdy potřebují oporu.",
+    "steps": [
+      "Semena můžete den předem namočit, rychleji vzejdou.",
+      "Vysévejte do hloubky 4–5 cm, jakmile půda oschne a dá se zpracovat.",
+      "K vyšším odrůdám dejte síť nebo větve jako oporu.",
+      "Po sklizni kořeny nevytrhávejte, nať odstřihněte a kořeny nechte v půdě."
+    ],
+    "topic": "sowing",
+    "crops": ["Hrách setý"],
+    "months": [3, 4],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 1
+  },
+  {
+    "slug": "test-klicivosti-starych-semen",
+    "title": "V zimě otestujte klíčivost starých semen",
+    "perex": "Než začne sezona výsevů, zjistěte, která semínka z minulých let ještě vzejdou. Stačí ubrousek a pár dní trpělivosti.",
+    "body": "Semena postupně ztrácejí klíčivost, u některých druhů, například pastináku či pórku, rychleji. Test vám ušetří zklamání z prázdného záhonu i zbytečné nákupy. Podle výsledku můžete vysévat hustěji, nebo semena vyřadit.",
+    "steps": [
+      "Na vlhký papírový ubrousek rozložte deset semen.",
+      "Ubrousek přeložte a vložte do sáčku nebo krabičky na teplé místo.",
+      "Udržujte jej vlhký a po několika dnech až dvou týdnech spočítejte vyklíčená semena.",
+      "Pokud vyklíčila méně než polovina, vysévejte hustěji nebo pořiďte nová."
+    ],
+    "topic": "sowing",
+    "crops": ["Pórek", "Mrkev obecná", "Petržel kořenová", "Cibule kuchyňská"],
+    "months": [1, 2],
+    "difficulty": "easy",
+    "weather_trigger": null,
+    "read_minutes": 2
+  },
+  {
+    "slug": "vlastni-semena-rajcat-fermentaci",
+    "title": "Vlastní semena rajčat získáte fermentací",
+    "perex": "Ze zralých plodů nehybridních odrůd si můžete zajistit osivo na příští rok. Krátká fermentace zbaví semena slizu a zlepší klíčivost.",
+    "body": "Semena rajčat obaluje rosolovitý obal, který brzdí klíčení. Při několikadenním kvašení se rozloží a semena se snadno vyčistí. Semena berte jen z odrůd, které nejsou označené jako F1 hybridy, jinak potomstvo nebude mít vlastnosti rodičů.",
+    "steps": [
+      "Vyberte zcela zralý, zdravý plod z nejlepší rostliny.",
+      "Vymačkejte semena i se šťávou do sklenice a přidejte trochu vody.",
+      "Nechte 2–4 dny stát v teple, dokud se na povrchu neobjeví plíseň.",
+      "Semena propláchněte na sítku, ponechte ta, která klesla ke dnu.",
+      "Rozprostřete je na talíř, nechte důkladně vyschnout a uložte do papírového sáčku s popiskem."
+    ],
+    "topic": "harvest",
+    "crops": ["Rajče jedlé"],
+    "months": [8, 9],
+    "difficulty": "hard",
+    "weather_trigger": null,
+    "read_minutes": 4
+  }
+]

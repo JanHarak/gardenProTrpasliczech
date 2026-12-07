@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, přihlášení</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 10px 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E2EBE3">
+<a href="A-uvod-mobil.dc.html" aria-label="Zpět na úvod" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span>
+</header>
+<div style="flex: 1; overflow: auto; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{ title }}</h1>
+<p style="margin: 0; font-size: 16px; color: #5B6B5E">{{ subtitle }}</p>
+</div>
+
+<div role="tablist" aria-label="Přihlášení nebo registrace" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 12px; background: #F2F6F2">
+<button type="button" role="tab" onClick="{{ toLogin }}" aria-selected="{{ loginSel }}" style="min-height: 42px; border: 0; border-radius: 9px; background: {{ loginBg }}; box-shadow: {{ loginSh }}; font: inherit; font-size: 15px; font-weight: 700; color: #17251A; cursor: pointer">Přihlásit se</button>
+<button type="button" role="tab" onClick="{{ toRegister }}" aria-selected="{{ regSel }}" style="min-height: 42px; border: 0; border-radius: 9px; background: {{ regBg }}; box-shadow: {{ regSh }}; font: inherit; font-size: 15px; font-weight: 700; color: #17251A; cursor: pointer">Registrovat</button>
+</div>
+
+<a href="{{ googleHref }}" style="display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; border-radius: 12px; border: 1px solid #C9D6CB; background: #FFFFFF; color: #17251A; font-weight: 700; font-size: 16px; text-decoration: none">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 1.5px dashed #9AAE9D; box-sizing: border-box"></span>{{ googleLabel }}</a>
+
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5B6B5E"><span style="flex: 1; height: 1px; background: #E2EBE3"></span>nebo e-mailem<span style="flex: 1; height: 1px; background: #E2EBE3"></span></div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Jméno
+<input type="text" autocomplete="given-name" value="{{ name }}" onChange="{{ onName }}" placeholder="Jana" style="min-height: 48px; padding: 0 14px; border: 1px solid {{ nameBd }}; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 400; color: #17251A; outline-color: #2E7D32">
+<sc-if value="{{ err.name.has }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #9A3412">{{ err.name.text }}</span></sc-if>
+</label>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail
+<input type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="jana@email.cz" style="min-height: 48px; padding: 0 14px; border: 1px solid {{ emailBd }}; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 400; color: #17251A; outline-color: #2E7D32">
+<sc-if value="{{ err.email.has }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #9A3412">{{ err.email.text }}</span></sc-if>
+</label>
+<sc-if value="{{ showPass }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<label for="pw" style="font-size: 14px; font-weight: 600">Heslo</label>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toReset }}" style="border: 0; background: transparent; padding: 6px 0; font: inherit; font-size: 14px; font-weight: 600; color: #2E7D32; cursor: pointer">Zapomenuté heslo?</button></sc-if>
+</div>
+<div style="display: flex; align-items: center; min-height: 48px; border: 1px solid {{ passBd }}; border-radius: 12px; padding-left: 14px">
+<input id="pw" type="{{ passType }}" autocomplete="{{ passAuto }}" value="{{ pass }}" onChange="{{ onPass }}" placeholder="{{ passPh }}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; color: #17251A; background: transparent; min-height: 46px">
+<button type="button" onClick="{{ togglePass }}" aria-label="{{ eyeLabel }}" style="width: 48px; height: 46px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</div>
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px"><sc-for list="{{ strength }}" as="s" hint-placeholder-count="4"><span style="height: 5px; border-radius: 3px; background: {{ s }}"></span></sc-for></div>
+<span style="font-size: 13px; color: #5B6B5E">{{ strengthText }}</span>
+</sc-if>
+<sc-if value="{{ err.pass.has }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #9A3412">{{ err.pass.text }}</span></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3D4D40; cursor: pointer">
+<input type="checkbox" checked="{{ agree }}" onChange="{{ onAgree }}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #2E7D32; flex: none">
+<span>Souhlasím s <a href="#">podmínkami užívání</a> a <a href="#">zpracováním osobních údajů</a>.</span>
+</label>
+<sc-if value="{{ err.agree.has }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #9A3412">{{ err.agree.text }}</span></sc-if>
+</sc-if>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #3D4D40; cursor: pointer"><input type="checkbox" checked="{{ remember }}" onChange="{{ onRemember }}" style="width: 20px; height: 20px; margin: 0; accent-color: #2E7D32">Zůstat přihlášen</label>
+</sc-if>
+
+<button type="button" onClick="{{ submit }}" style="min-height: 52px; border: 0; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{ submitLabel }}</button>
+<sc-if value="{{ isReset }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toLogin }}" style="min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2E7D32; cursor: pointer">Zpět na přihlášení</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #EEF6EF; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{ doneTitle }}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4D40">{{ doneText }}</p>
+<a href="{{ doneHref }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">{{ doneCta }}</a>
+<button type="button" onClick="{{ toLogin }}" style="min-height: 44px; border: 0; background: transparent; padding: 0; font: inherit; font-size: 15px; font-weight: 600; color: #2E7D32; cursor: pointer">Zpět na přihlášení</button>
+</div>
+</sc-if>
+</div>
+
+<p style="margin: 0; font-size: 12px; color: #5B6B5E; text-align: center">Přihlášením přes Google sdílíte jen jméno, e-mail a profilovou fotku.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'login', name: '', email: '', pass: '', showPw: false, agree: false, remember: true, tried: false };
+  }
+  renderVals() {
+    const st = this.state; const v = st.view;
+    const isLogin = v === 'login', isRegister = v === 'register', isReset = v === 'reset';
+    const isDone = v === 'loggedIn' || v === 'registered' || v === 'resetSent';
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim());
+    const p = st.pass; let score = 0;
+    if (p.length >= 8) score++; if (/[A-ZÁ-Ž]/.test(p) && /[a-zá-ž]/.test(p)) score++; if (/\d/.test(p)) score++; if (/[^A-Za-z0-9]/.test(p) || p.length >= 12) score++;
+    const errs = {
+      name: isRegister && !st.name.trim() ? 'Napište, jak vám máme říkat.' : '',
+      email: !st.email.trim() ? 'Vyplňte e-mail.' : (!emailOk ? 'E-mail nevypadá správně, zkontrolujte zavináč a tečku.' : ''),
+      pass: isReset ? '' : (!p ? 'Vyplňte heslo.' : (isRegister && p.length < 8 ? 'Heslo musí mít aspoň 8 znaků.' : '')),
+      agree: isRegister && !st.agree ? 'Pro vytvoření účtu je potřeba souhlas.' : ''
+    };
+    const show = (k) => ({ has: st.tried && !!errs[k], text: errs[k] });
+    const bd = (k) => st.tried && errs[k] ? '#C2410C' : '#D5E2D7';
+    const tabOn = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(23,37,26,0.12)' : 'none' });
+    const lt = tabOn(isLogin || isReset), rt = tabOn(isRegister);
+    const strengthColors = ['#C2410C', '#D97706', '#65A30D', '#2E7D32'];
+    const strength = [0, 1, 2, 3].map(i => i < score ? strengthColors[Math.max(0, score - 1)] : '#E2EBE3');
+    const sTexts = ['Použijte aspoň 8 znaků, velká písmena a číslici.', 'Slabé heslo', 'Ujde to', 'Dobré heslo', 'Silné heslo'];
+    const go = (view) => () => this.setState({ view, tried: false });
+    const done = {
+      loggedIn: ['Vítejte zpět', 'Přihlášení proběhlo. Na zahradě dnes čekají 4 doporučené úkoly.', 'Pokračovat na přehled', 'A-mobil.dc.html'],
+      registered: ['Účet je připravený, ' + (st.name.trim() || 'zahrádkáři'), 'Teď ve čtyřech krocích nastavíme vaši zahradu: polohu pro počasí, typ zahrady a co pěstujete.', 'Nastavit zahradu', 'A-pruvodce-mobil.dc.html'],
+      resetSent: ['Zkontrolujte e-mail', 'Na adresu ' + st.email.trim() + ' jsme poslali odkaz pro nastavení nového hesla.', 'Otevřít úvod', 'A-uvod-mobil.dc.html']
+    }[v] || ['', '', '', '#'];
+    return {
+      isForm: !isDone, isDone, isLogin, isRegister, isReset, showPass: !isReset,
+      title: isRegister ? 'Vytvořte si účet' : (isReset ? 'Obnova hesla' : 'Vítejte zpět'),
+      subtitle: isRegister ? 'Váš zahrádkářský deník začíná tady.' : (isReset ? 'Pošleme vám odkaz pro nastavení nového hesla.' : 'Přihlaste se ke své zahradě.'),
+      googleHref: isRegister ? 'A-pruvodce-mobil.dc.html' : 'A-mobil.dc.html',
+      googleLabel: isRegister ? 'Registrovat přes Google' : 'Přihlásit přes Google',
+      submitLabel: isRegister ? 'Vytvořit účet' : (isReset ? 'Poslat odkaz' : 'Přihlásit se'),
+      loginSel: isLogin || isReset ? 'true' : 'false', regSel: isRegister ? 'true' : 'false',
+      loginBg: lt.bg, loginSh: lt.sh, regBg: rt.bg, regSh: rt.sh,
+      toLogin: go('login'), toRegister: go('register'), toReset: go('reset'),
+      name: st.name, email: st.email, pass: st.pass, agree: st.agree, remember: st.remember,
+      onName: (e) => this.setState({ name: e.target.value }), onEmail: (e) => this.setState({ email: e.target.value }),
+      onPass: (e) => this.setState({ pass: e.target.value }), onAgree: (e) => this.setState({ agree: e.target.checked }),
+      onRemember: (e) => this.setState({ remember: e.target.checked }),
+      passType: st.showPw ? 'text' : 'password', eyeLabel: st.showPw ? 'Skrýt heslo' : 'Zobrazit heslo',
+      togglePass: () => this.setState({ showPw: !st.showPw }),
+      passAuto: isRegister ? 'new-password' : 'current-password', passPh: isRegister ? 'Aspoň 8 znaků' : 'Vaše heslo',
+      strength, strengthText: sTexts[p ? score : 0],
+      err: { name: show('name'), email: show('email'), pass: show('pass'), agree: show('agree') },
+      nameBd: bd('name'), emailBd: bd('email'), passBd: bd('pass'),
+      submit: () => {
+        const keys = isRegister ? ['name', 'email', 'pass', 'agree'] : (isReset ? ['email'] : ['email', 'pass']);
+        if (keys.some(k => errs[k])) { this.setState({ tried: true }); return; }
+        this.setState({ view: isRegister ? 'registered' : (isReset ? 'resetSent' : 'loggedIn'), tried: false });
+      },
+      doneTitle: done[0], doneText: done[1], doneCta: done[2], doneHref: done[3]
+    };
+  }
+}
+</script>
+</body>
+</html>

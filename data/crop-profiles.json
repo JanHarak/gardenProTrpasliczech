@@ -1,0 +1,6702 @@
+[
+  {
+    "crop_pk": 11,
+    "slug": "baklazan-lilek",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Teplomilný lilek pro skleník nebo nejteplejší polohy; předpěstování od února, sklizeň v srpnu a září.",
+    "icon": "pepper",
+    "sow_months": [
+      2,
+      3,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 50,
+    "row_spacing_cm": 70,
+    "depth_cm": 1,
+    "frost_hardiness": "Velmi citlivý na chlad, ven až po 15. květnu, nejlépe do skleníku",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–březen",
+        "text": "Vysévejte při 25 °C, sazenice potřebují hodně světla a tepla."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte do skleníku nebo na chráněné slunné místo 50 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte pravidelně vlažnou vodou a přihnojujte; vysoké rostliny vyvažte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–září",
+        "text": "Sklízejte lesklé, ještě pevné plody; matná slupka znamená přezrálost."
+      }
+    ],
+    "tips": [
+      "Na rostlině nechte jen 4–6 plodů, dozrají spolehlivěji.",
+      "Mandelinka lilek miluje – kontrolujte listy."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 14
+      },
+      {
+        "name": "Sazenice",
+        "days": 75
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 45
+      },
+      {
+        "name": "Plodnost",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      20,
+      77,
+      242
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 20,
+    "slug": "bazalka-prava",
+    "app_category": "herb",
+    "difficulty": "medium",
+    "short_description": "Teplomilná aromatická bylinka k rajčatům; předpěstovat v březnu, ven až po zmrzlých mužích.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Velmi citlivá na chlad, ven až po 15. květnu",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte na povrch substrátu, lehce zatlačte; klíčí na světle při 20 °C."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte 25 cm od sebe na slunné a závětrné místo nebo do truhlíku."
+      },
+      {
+        "title": "Zaštipování",
+        "when": "červen–srpen",
+        "text": "Pravidelně zaštipujte vrcholy, rostlina zhoustne a později kvete."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–září",
+        "text": "Stříhejte celé výhony nad párem listů; na sušení před kvetením."
+      }
+    ],
+    "tips": [
+      "Zalévejte ráno, ne večer – chladná mokrá noc bazalce škodí.",
+      "Vedle rajčat odpuzuje molice."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Sazenice",
+        "days": 40
+      },
+      {
+        "name": "Růst",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 90
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      11,
+      97,
+      242,
+      278
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 24,
+    "slug": "bob-obecny",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Otužilá luskovina pro velmi časný výsev; velká zrna se sklízí v červnu.",
+    "icon": "bean",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      6,
+      7
+    ],
+    "care_months": [
+      4,
+      5,
+      6
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 15,
+    "row_spacing_cm": 45,
+    "depth_cm": 6,
+    "frost_hardiness": "Mrazuvzdorný, snese mrazíky do –5 °C",
+    "rotation_group": "legume",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte 5–6 cm hluboko po 15 cm, jakmile lze půdu zpracovat."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červen",
+        "text": "Přihrňte, plejte a vysoké rostliny opřete o provázek."
+      },
+      {
+        "title": "Zaštípnutí",
+        "when": "červen",
+        "text": "Po nasazení lusků zaštípněte vrcholy proti mšici makovou."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–červenec",
+        "text": "Sklízejte lusky s nabobtnalými zrny, nebo nechte uschnout."
+      }
+    ],
+    "tips": [
+      "Čím dřív zasejete, tím méně mšic.",
+      "Bob je skvělé zelené hnojení před zelím."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 20
+      },
+      {
+        "name": "Tvorba lusků",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      25,
+      146,
+      299,
+      304,
+      334
+    ],
+    "neighbors_bad": [
+      33,
+      35,
+      51,
+      80,
+      244,
+      267,
+      324
+    ]
+  },
+  {
+    "crop_pk": 25,
+    "slug": "brambor",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Rané i pozdní brambory z certifikované sadby; rané sklizeň v červnu, skladovací v září.",
+    "icon": "potato",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 35,
+    "row_spacing_cm": 65,
+    "depth_cm": 10,
+    "frost_hardiness": "Citlivý na mráz, natě poškodí i slabý mrazík",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předklíčení",
+        "when": "březen",
+        "text": "Sadbu rozložte na světlo při 10–15 °C, vytvoří krátké tmavé klíčky."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–začátek května",
+        "text": "Sázejte 10 cm hluboko, 35 cm od sebe v řádcích 65 cm."
+      },
+      {
+        "title": "Přihrnování",
+        "when": "květen–červen",
+        "text": "Dvakrát až třikrát přihrňte, chráníte hlízy i před pozdním mrazem."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Sbírejte mandelinky a sledujte plíseň bramborovou."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–září",
+        "text": "Rané sklízejte po odkvětu, skladovací po zaschnutí natě."
+      }
+    ],
+    "tips": [
+      "Nesázejte je vedle rajčat – sdílí plíseň.",
+      "Ke skladování vybírejte jen zdravé, oschlé hlízy."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 20
+      },
+      {
+        "name": "Růst natě",
+        "days": 35
+      },
+      {
+        "name": "Kvetení a násada",
+        "days": 20
+      },
+      {
+        "name": "Dozrávání",
+        "days": 40
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      24,
+      51,
+      77,
+      127,
+      143,
+      146,
+      169,
+      213,
+      380
+    ],
+    "neighbors_bad": [
+      11,
+      30,
+      37,
+      73,
+      74,
+      75,
+      202,
+      203,
+      224,
+      230,
+      278,
+      317,
+      349
+    ]
+  },
+  {
+    "crop_pk": 26,
+    "slug": "brokolice",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Rychlejší košťálovina se zelenými růžicemi; po hlavní růžici dorůstají postranní.",
+    "icon": "cabbage",
+    "sow_months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 45,
+    "row_spacing_cm": 50,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazíky, sazenice ven od dubna",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–květen",
+        "text": "Vysévejte do misek ve 2–3 termínech pro postupnou sklizeň."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–červen",
+        "text": "Sázejte 45 × 50 cm do výživné půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–září",
+        "text": "Zalévejte pravidelně, v horku brokolice rychle vykvétá."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–říjen",
+        "text": "Sklízejte uzavřenou růžici, poté sklízejte i postranní výhony."
+      }
+    ],
+    "tips": [
+      "Podzimní brokolice bývá kvalitnější než letní.",
+      "Pod síťovinou se vyhnete housenkám běláska."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 30
+      },
+      {
+        "name": "Růst listů",
+        "days": 35
+      },
+      {
+        "name": "Tvorba růžice",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 29,
+    "slug": "brutnak-lekarsky",
+    "app_category": "flower",
+    "difficulty": "easy",
+    "short_description": "Jednoletá včelařská rostlina s jedlými modrými květy a okurkovou chutí listů.",
+    "icon": "flower",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": 2,
+    "frost_hardiness": "Snese slabé mrazíky, vysévá se od dubna",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–červen",
+        "text": "Vysévejte 2 cm hluboko přímo na místo, nesnáší přesazování."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen–červen",
+        "text": "Ponechte rostliny 40 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Snese sucho, vysoké rostliny případně opřete."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–září",
+        "text": "Trhejte mladé listy a modré květy do salátu nebo limonády."
+      }
+    ],
+    "tips": [
+      "Výrazně zvyšuje opylování okurek a dýní.",
+      "Vysemení se a příští rok vzejde sám."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 70
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      37,
+      73,
+      74,
+      75,
+      230,
+      278
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 30,
+    "slug": "celer-bulvovy",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Bulvový celer s dlouhou vegetací – předpěstování v únoru, výsadba v květnu, sklizeň na podzim.",
+    "icon": "carrot",
+    "sow_months": [
+      2,
+      3,
+      5
+    ],
+    "harvest_months": [
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": 0,
+    "frost_hardiness": "Sazenice citlivé na chlad (vybíhají), ven až po polovině května",
+    "rotation_group": "root",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–březen",
+        "text": "Vysévejte na povrch substrátu (světlo klíčí) při 18–20 °C."
+      },
+      {
+        "title": "Přepichování",
+        "when": "duben",
+        "text": "Sazenice přepíchejte a pěstujte nad 12 °C, aby nevybíhaly."
+      },
+      {
+        "title": "Výsadba",
+        "when": "polovina května",
+        "text": "Sázejte mělce, srdíčko nad zemí, 40 × 50 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Vydatně zalévejte a přihnojujte; v srpnu odstraňte boční kořeny a spodní listy."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–listopad",
+        "text": "Sklízejte před silnými mrazy a uložte do písku."
+      }
+    ],
+    "tips": [
+      "Hluboko sázený celer tvoří malé bulvy.",
+      "Celer je klasický soused zelí – odpuzuje běláska."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 18
+      },
+      {
+        "name": "Sazenice",
+        "days": 70
+      },
+      {
+        "name": "Růst listů",
+        "days": 60
+      },
+      {
+        "name": "Tvorba bulvy",
+        "days": 70
+      }
+    ],
+    "yield_kg_per_m2": 3.5,
+    "neighbors_good": [
+      26,
+      77,
+      115,
+      120,
+      121,
+      127,
+      148,
+      230,
+      246,
+      267,
+      278,
+      380
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 32,
+    "slug": "celer-rapikaty",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Řapíkatý celer pro šťavnaté stonky; potřebuje hodně vody a výživy.",
+    "icon": "leek",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "depth_cm": 0,
+    "frost_hardiness": "Citlivý na chlad, ven až po polovině května",
+    "rotation_group": "root",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte na povrch substrátu při 18 °C."
+      },
+      {
+        "title": "Výsadba",
+        "when": "polovina května",
+        "text": "Sázejte 30 cm od sebe do vlhké, humózní půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Hodně zalévejte, mulčujte; řapíky lze vybělit obalením papírem."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–říjen",
+        "text": "Sklízejte celé rostliny nebo jednotlivé vnější řapíky."
+      }
+    ],
+    "tips": [
+      "Samobělicí odrůdy ušetří práci.",
+      "Při nedostatku vody jsou řapíky vláknité."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 18
+      },
+      {
+        "name": "Sazenice",
+        "days": 55
+      },
+      {
+        "name": "Růst",
+        "days": 60
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      77,
+      267,
+      278,
+      380
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 33,
+    "slug": "cibule-kuchynska",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Cibule ze sazečky nebo semene, sklízená v létě a sušená na zimní uskladnění.",
+    "icon": "onion",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      7,
+      8
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      8,
+      9
+    ],
+    "spacing_cm": 8,
+    "row_spacing_cm": 25,
+    "depth_cm": 2,
+    "frost_hardiness": "Snese slabé jarní mrazíky, sazečka se sází od března",
+    "rotation_group": "allium",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Příprava půdy",
+        "when": "březen",
+        "text": "Kyprý, slunný záhon bez čerstvého hnoje; půdu urovnejte a nechte slehnout."
+      },
+      {
+        "title": "Sázení sazečky",
+        "when": "březen–duben",
+        "text": "Sazečku zatlačte tak, aby krček koukal nad zem, 8 cm od sebe v řádcích 25 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červen",
+        "text": "Pravidelně plejte, cibule špatně snáší konkurenci plevele; v suchu zalévejte."
+      },
+      {
+        "title": "Ukončení zálivky",
+        "when": "červenec",
+        "text": "Jakmile nať začne poléhat, přestaňte zalévat, aby cibule dozrála."
+      },
+      {
+        "title": "Sklizeň a sušení",
+        "when": "srpen",
+        "text": "Vytáhněte ji za suchého počasí a nechte 2–3 týdny proschnout, pak ořežte nať."
+      }
+    ],
+    "tips": [
+      "Výsev ze semene volte v březnu, sazečka je jistější pro začátečníky.",
+      "Cibule mezi mrkví snižuje napadení mrkvovou pochmurnatkou."
+    ],
+    "growth_stages": [
+      {
+        "name": "Zakořenění",
+        "days": 14
+      },
+      {
+        "name": "Růst natě",
+        "days": 50
+      },
+      {
+        "name": "Tvorba cibule",
+        "days": 40
+      },
+      {
+        "name": "Dozrávání",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      45,
+      82,
+      134,
+      189,
+      228,
+      230,
+      242,
+      243,
+      256,
+      265,
+      299,
+      300,
+      304
+    ],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89,
+      97
+    ]
+  },
+  {
+    "crop_pk": 35,
+    "slug": "cibule-zimni",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá sečka – zelené listy od brzkého jara do podzimu, trsy se dělí každé 3 roky.",
+    "icon": "onion",
+    "sow_months": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "harvest_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 20,
+    "row_spacing_cm": 30,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev nebo dělení",
+        "when": "březen–duben",
+        "text": "Vysévejte 1 cm hluboko nebo sázejte rozdělené trsy 20 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–srpen",
+        "text": "Plejte a v suchu zalévejte, po sklizni přihnojte kompostem."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "březen–říjen",
+        "text": "Stříhejte nať podle potřeby, trs obrůstá."
+      },
+      {
+        "title": "Letní výsev",
+        "when": "červenec–srpen",
+        "text": "Druhý výsev založí trsy pro sklizeň příštího jara."
+      }
+    ],
+    "tips": [
+      "Je to nejranější zelená nať na zahradě.",
+      "Každé 3–4 roky trsy rozdělte a přesaďte."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Růst",
+        "days": 50
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 180
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89
+    ]
+  },
+  {
+    "crop_pk": 37,
+    "slug": "cuketa",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Velmi úrodná a nenáročná plodová zelenina; dvě rostliny stačí pro celou rodinu.",
+    "icon": "cucumber",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 80,
+    "row_spacing_cm": 100,
+    "depth_cm": 3,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Semena vysévejte po jednom na hranu do květináčků v teple."
+      },
+      {
+        "title": "Výsev a výsadba",
+        "when": "polovina května–červen",
+        "text": "Sázejte 80 cm od sebe do půdy bohaté na kompost, venku vysévejte 3 cm hluboko."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte vydatně ke kořenům a mulčujte; staré listy s padlím odstraňujte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–září",
+        "text": "Sklízejte plody dlouhé 15–25 cm, nejlépe každé 2–3 dny."
+      }
+    ],
+    "tips": [
+      "Přerostlé cukety brzdí další násadu – sklízejte pravidelně.",
+      "Velké květy lze plnit a smažit."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Růst",
+        "days": 30
+      },
+      {
+        "name": "Kvetení",
+        "days": 10
+      },
+      {
+        "name": "Plodnost",
+        "days": 70
+      }
+    ],
+    "yield_kg_per_m2": 6,
+    "neighbors_good": [
+      29,
+      77,
+      79,
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 41,
+    "slug": "cekanka-salatova",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Radicchio a cukrová čekanka na podzimní saláty s jemně hořkou chutí; puková se rychlí v zimě.",
+    "icon": "leaf",
+    "sow_months": [
+      5,
+      6,
+      7
+    ],
+    "harvest_months": [
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazy, radicchio vydrží do listopadu",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "květen–červenec",
+        "text": "Vysévejte 1 cm hluboko, radicchio až od června, aby nevybíhalo."
+      },
+      {
+        "title": "Jednocení",
+        "when": "červenec",
+        "text": "Protrhejte na 25 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červenec–září",
+        "text": "Zalévejte a plejte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–listopad",
+        "text": "Sklízejte pevné hlávky; pukovou čekanku vyryjte a rychlete ve tmě."
+      }
+    ],
+    "tips": [
+      "Hořkost zmírní namočení listů do vlažné vody.",
+      "Chlad podzimu prohloubí barvu radicchia."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Růst listů",
+        "days": 50
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 40
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      299
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 45,
+    "slug": "cervena-repa",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Salátová řepa pro přímý výsev od dubna; bulvy se skladují, mladé listy se jedí.",
+    "icon": "carrot",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 10,
+    "row_spacing_cm": 30,
+    "depth_cm": 2.5,
+    "frost_hardiness": "Snese slabé mrazíky, ale časné výsevy mohou vybíhat",
+    "rotation_group": "root",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–květen",
+        "text": "Vysévejte 2–3 cm hluboko do řádků 30 cm; semeno je klubíčko více semen."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen–červen",
+        "text": "Protrhejte na 8–10 cm, mladé rostlinky lze sníst."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Plejte a zalévejte rovnoměrně, kypřete půdu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–říjen",
+        "text": "Sklízejte bulvy velké 5–8 cm, skladovací před mrazy."
+      }
+    ],
+    "tips": [
+      "Červnový výsev dává drobné bulvy na zavařování.",
+      "Řepa potřebuje dostatek bóru."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst listů",
+        "days": 35
+      },
+      {
+        "name": "Tvorba bulvy",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 4,
+    "neighbors_good": [
+      26,
+      33,
+      51,
+      77,
+      115,
+      120,
+      121,
+      127,
+      148,
+      246,
+      299,
+      380
+    ],
+    "neighbors_bad": [
+      79,
+      146,
+      189,
+      334
+    ]
+  },
+  {
+    "crop_pk": 51,
+    "slug": "cesnek-kuchynsky",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Ozimý česnek sázený na podzim, v létě sklízený a sušený – nenáročný základ každé české zahrady.",
+    "icon": "garlic",
+    "sow_months": [
+      10,
+      11
+    ],
+    "harvest_months": [
+      6,
+      7
+    ],
+    "care_months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 12,
+    "row_spacing_cm": 25,
+    "depth_cm": 5,
+    "frost_hardiness": "Mrazuvzdorný, stroužky přezimují ve volné půdě",
+    "rotation_group": "allium",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Příprava půdy",
+        "when": "září",
+        "text": "Záhon zryjte a odstraňte plevel; čerstvý hnůj nepoužívejte, stačí vyzrálý kompost."
+      },
+      {
+        "title": "Sázení stroužků",
+        "when": "říjen–listopad",
+        "text": "Zdravé stroužky sázejte špičkou nahoru 5 cm hluboko, 12 cm od sebe v řádcích 25 cm."
+      },
+      {
+        "title": "Jarní péče",
+        "when": "březen–květen",
+        "text": "Pravidelně plejte a kypřete; v suchém jaru zalijte, od června už nezalévejte."
+      },
+      {
+        "title": "Vylamování stvolů",
+        "when": "červen",
+        "text": "Květní stvoly (pacibulky) vylomte, aby rostlina sílila do palice."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "konec června–červenec",
+        "text": "Sklízejte, když spodní třetina listů zežloutne; palice opatrně vyryjte rycími vidlemi."
+      },
+      {
+        "title": "Sušení",
+        "when": "červenec–srpen",
+        "text": "Svažte do svazků a suště 2–3 týdny ve stínu na vzdušném místě, pak zkraťte kořeny."
+      }
+    ],
+    "tips": [
+      "Na sadbu vybírejte největší stroužky z nejhezčích palic.",
+      "Česnek nesázejte po cibulovinách dříve než za 4 roky.",
+      "Paličák se pozná podle tuhého stvolu – ten se nevylamuje příliš brzy."
+    ],
+    "growth_stages": [
+      {
+        "name": "Zakořenění",
+        "days": 30
+      },
+      {
+        "name": "Zimní klid",
+        "days": 120
+      },
+      {
+        "name": "Růst listů",
+        "days": 60
+      },
+      {
+        "name": "Tvorba palice",
+        "days": 45
+      },
+      {
+        "name": "Dozrávání",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 1,
+    "neighbors_good": [
+      25,
+      45,
+      228,
+      278,
+      299
+    ],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89,
+      97
+    ]
+  },
+  {
+    "crop_pk": 53,
+    "slug": "cesnek-medvedi",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá jarní bylina do vlhkého stínu pod stromy; listy se sbírají v březnu a dubnu.",
+    "icon": "garlic",
+    "sow_months": [
+      9,
+      10,
+      3
+    ],
+    "harvest_months": [
+      3,
+      4,
+      5
+    ],
+    "care_months": [
+      3,
+      4
+    ],
+    "drying_months": [],
+    "spacing_cm": 15,
+    "row_spacing_cm": 20,
+    "depth_cm": 3,
+    "frost_hardiness": "Zcela mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "září–říjen",
+        "text": "Sázejte cibulky nebo trsy 3 cm hluboko do humózní vlhké půdy ve stínu."
+      },
+      {
+        "title": "Výsev",
+        "when": "podzim",
+        "text": "Semena potřebují mráz ke klíčení, vysévejte je na podzim čerstvá."
+      },
+      {
+        "title": "Péče",
+        "when": "březen–duben",
+        "text": "Mulčujte listím, v suchém jaru zalijte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "březen–květen",
+        "text": "Sbírejte listy před kvetením, z každé rostliny jen část."
+      }
+    ],
+    "tips": [
+      "Nezaměňte s jedovatou konvalinkou nebo ocúnem – medvědí česnek voní po česneku.",
+      "Porost se rozroste sám, jen ho nechte vysemenit."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 20
+      },
+      {
+        "name": "Zatahování",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 70,
+    "slug": "dobromysl-obecna",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Oregano – vytrvalá aromatická bylina na pizzu a omáčky; kvete a láká opylovače.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 30,
+    "row_spacing_cm": 30,
+    "depth_cm": 0,
+    "frost_hardiness": "Mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–květen",
+        "text": "Vysévejte na povrch v pařeništi, nebo přímo na záhon od dubna."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen–červen",
+        "text": "Sázejte 30 × 30 cm na slunce."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte mírně, po sklizni zastřihněte."
+      },
+      {
+        "title": "Sklizeň a sušení",
+        "when": "červenec–srpen",
+        "text": "Stříhejte kvetoucí nať a suště ve svazcích."
+      }
+    ],
+    "tips": [
+      "Nejaromatičtější je oregano z chudé, suché půdy.",
+      "Trs dělte každé 3–4 roky."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 73,
+    "slug": "dyne-muskatova",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Máslová dýně (butternut) – nejteplomilnější z tykví, potřebuje dlouhé léto a slunné stanoviště.",
+    "icon": "pumpkin",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 100,
+    "row_spacing_cm": 150,
+    "depth_cm": 3,
+    "frost_hardiness": "Velmi citlivá na chlad, ven až po 15. květnu na teplé místo",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Vysévejte v teple do květináčů, sazenice potřebují 3–4 týdny."
+      },
+      {
+        "title": "Výsadba",
+        "when": "konec května",
+        "text": "Sázejte na nejteplejší místo zahrady 1 m od sebe, můžete zakrýt textilií."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte a přihnojujte, v srpnu zaštípněte vrcholy šlahounů."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–říjen",
+        "text": "Sklízejte béžové plody před mrazem a nechte dozrát v teple."
+      }
+    ],
+    "tips": [
+      "V chladnějších polohách volte rané odrůdy.",
+      "Dobře vyzrálá muškátová dýně vydrží až do jara."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení a násada",
+        "days": 30
+      },
+      {
+        "name": "Dozrávání",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      29,
+      77,
+      79,
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 74,
+    "slug": "dyne-obecna",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Tykev obecná pro zralé plody a semena – výsev v květnu, sklizeň v září před mrazy.",
+    "icon": "pumpkin",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 100,
+    "row_spacing_cm": 150,
+    "depth_cm": 3,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Vysévejte do větších květináčů v teple, sazenice nepřesazujte pozdě."
+      },
+      {
+        "title": "Výsev a výsadba",
+        "when": "polovina května–začátek června",
+        "text": "Sázejte po 1 m do jamek s kompostem, nejlépe vedle kompostu."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte vydatně, mulčujte a nechte šlahouny volně růst."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–říjen",
+        "text": "Sklízejte vyzrálé plody s tvrdou slupkou a zaschlou stopkou, vždy před mrazem."
+      }
+    ],
+    "tips": [
+      "Plody podložte prkénkem nebo slámou, nebudou hnít.",
+      "Uložené v suchu při 10–15 °C vydrží měsíce."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení a násada",
+        "days": 30
+      },
+      {
+        "name": "Dozrávání",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": 4,
+    "neighbors_good": [
+      29,
+      77,
+      79,
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 75,
+    "slug": "dyne-velkoploda",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Hokkaido a obří tykve – teplomilné, ale nenáročné; sklizeň před prvním mrazem a dlouhé skladování.",
+    "icon": "pumpkin",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 120,
+    "row_spacing_cm": 150,
+    "depth_cm": 3,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Vysévejte po jednom semenu do květináčů v teple."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte 1–1,5 m od sebe do bohaté půdy na slunci."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Pravidelně zalévejte, přihnojujte kompostem; u obřích odrůd nechte jen 1–2 plody."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–říjen",
+        "text": "Sklízejte se stopkou, když zní slupka dutě a nejde prorazit nehtem."
+      },
+      {
+        "title": "Dozrání",
+        "when": "říjen",
+        "text": "Nechte dva týdny dozrát v teple, pak uložte do chladné suché místnosti."
+      }
+    ],
+    "tips": [
+      "Hokkaido se nemusí loupat a skladuje se do jara.",
+      "Dýně je ideální pro první rok na novém záhonu."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení a násada",
+        "days": 30
+      },
+      {
+        "name": "Dozrávání",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": 4,
+    "neighbors_good": [
+      29,
+      77,
+      79,
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 77,
+    "slug": "fazol-obecny",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Keříčkové fazolky i suchá zrna – výsev po 15. květnu, sklizeň lusků od července.",
+    "icon": "bean",
+    "sow_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      8,
+      9
+    ],
+    "spacing_cm": 8,
+    "row_spacing_cm": 40,
+    "depth_cm": 4,
+    "frost_hardiness": "Citlivý na mráz, vysévá se od poloviny května do teplé půdy",
+    "rotation_group": "legume",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "polovina května–červen",
+        "text": "Vysévejte 3–4 cm hluboko po 8 cm do půdy prohřáté nad 10 °C."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–červenec",
+        "text": "Kypřete, lehce přihrňte a zalévejte během kvetení."
+      },
+      {
+        "title": "Sklizeň lusků",
+        "when": "červenec–srpen",
+        "text": "Mladé lusky sklízejte každých pár dní, dokud jsou křehké."
+      },
+      {
+        "title": "Sklizeň zrna",
+        "when": "srpen–září",
+        "text": "Na suché zrno nechte lusky zaschnout na rostlině a pak dosušte."
+      }
+    ],
+    "tips": [
+      "Do chladné půdy fazole hnije – nespěchejte.",
+      "Saturejka vedle fazolí odpuzuje mšice a zlepšuje chuť."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Růst",
+        "days": 30
+      },
+      {
+        "name": "Kvetení",
+        "days": 15
+      },
+      {
+        "name": "Tvorba lusků",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      11,
+      25,
+      26,
+      30,
+      32,
+      37,
+      45,
+      73,
+      74,
+      75,
+      115,
+      120,
+      121,
+      127,
+      146,
+      148,
+      189,
+      230,
+      246,
+      283,
+      289,
+      299,
+      304,
+      334,
+      380
+    ],
+    "neighbors_bad": [
+      33,
+      35,
+      51,
+      80,
+      89,
+      244,
+      267,
+      324
+    ]
+  },
+  {
+    "crop_pk": 79,
+    "slug": "fazol-sarlatovy",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Pnoucí fazol s ozdobnými červenými květy; dává lusky i velká zrna, potřebuje oporu 2 m.",
+    "icon": "bean",
+    "sow_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [
+      9,
+      10
+    ],
+    "spacing_cm": 20,
+    "row_spacing_cm": 80,
+    "depth_cm": 4,
+    "frost_hardiness": "Citlivý na mráz, ven až po 15. květnu",
+    "rotation_group": "legume",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Opora",
+        "when": "začátek května",
+        "text": "Připravte tyče nebo síť vysokou 2 m."
+      },
+      {
+        "title": "Výsev",
+        "when": "polovina května–začátek června",
+        "text": "Vysévejte 4 cm hluboko po 2 semenech k tyči."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte, mulčujte a vyvádějte výhony k opoře."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–říjen",
+        "text": "Sklízejte mladé lusky nebo nechte dozrát na zrno."
+      }
+    ],
+    "tips": [
+      "Kvete i dekorativně – hodí se na plot nebo pergolu.",
+      "Zrna nikdy nejezte syrová."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 20
+      },
+      {
+        "name": "Tvorba lusků",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      37,
+      73,
+      74,
+      75,
+      146,
+      304
+    ],
+    "neighbors_bad": [
+      33,
+      35,
+      45,
+      51,
+      80,
+      244,
+      267,
+      324
+    ]
+  },
+  {
+    "crop_pk": 80,
+    "slug": "fenykl-bulvovy",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Sladký anýzový fenykl – letní výsev, aby nevybíhal, sklizeň bulev na podzim.",
+    "icon": "leek",
+    "sow_months": [
+      6,
+      7,
+      8
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 35,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Snese slabé mrazíky, sklizeň do konce října",
+    "rotation_group": "other",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "konec června–polovina srpna",
+        "text": "Vysévejte 1,5 cm hluboko do řádků 35 cm."
+      },
+      {
+        "title": "Jednocení",
+        "when": "červenec–srpen",
+        "text": "Protrhejte na 20–25 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "srpen–září",
+        "text": "Zalévejte rovnoměrně, bulvy lze přihrnout pro bělení."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–říjen",
+        "text": "Sklízejte bulvy velikosti pěsti nad zemí."
+      }
+    ],
+    "tips": [
+      "Jarní výsevy kvůli dlouhému dni vybíhají.",
+      "Fenykl brzdí mnoho sousedů – pěstujte jej stranou."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst listů",
+        "days": 30
+      },
+      {
+        "name": "Tvorba bulvy",
+        "days": 35
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      119,
+      127,
+      134,
+      230,
+      278
+    ]
+  },
+  {
+    "crop_pk": 82,
+    "slug": "hermanek-pravy",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Jednoletá léčivá bylina na čaj; vysévá se na povrch půdy a sklízí se v plném květu.",
+    "icon": "flower",
+    "sow_months": [
+      3,
+      4,
+      9
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8
+    ],
+    "care_months": [
+      4,
+      5,
+      6
+    ],
+    "drying_months": [
+      6,
+      7,
+      8
+    ],
+    "spacing_cm": 15,
+    "row_spacing_cm": 25,
+    "depth_cm": 0,
+    "frost_hardiness": "Mrazuvzdorný, podzimní výsevy přezimují",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–duben nebo září",
+        "text": "Semena rozsejte na povrch a jen přitlačte, klíčí na světle."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červen",
+        "text": "Udržujte vlhko do vzejití, pak stačí plít."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–srpen",
+        "text": "Trhejte rozkvetlé úbory za suchého počasí."
+      },
+      {
+        "title": "Sušení",
+        "when": "červen–srpen",
+        "text": "Suště ve stínu v tenké vrstvě do 35 °C."
+      }
+    ],
+    "tips": [
+      "Pravý heřmánek má duté lůžko úboru.",
+      "Podzimní výsev dává silnější rostliny."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      26,
+      33,
+      115,
+      120,
+      121,
+      127,
+      148,
+      246,
+      380
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 89,
+    "slug": "hrach-sety",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Dřeňový i cukrový hrách – brzký výsev, sklizeň v červnu, po něm lze sít další zeleninu.",
+    "icon": "bean",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      6,
+      7
+    ],
+    "care_months": [
+      4,
+      5,
+      6
+    ],
+    "drying_months": [
+      7
+    ],
+    "spacing_cm": 5,
+    "row_spacing_cm": 30,
+    "depth_cm": 5,
+    "frost_hardiness": "Snese slabé mrazíky, vysévá se od konce března",
+    "rotation_group": "legume",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "konec března–duben",
+        "text": "Vysévejte 4–5 cm hluboko po 5 cm do řádků 30 cm."
+      },
+      {
+        "title": "Opora",
+        "when": "duben–květen",
+        "text": "Vyšším odrůdám dejte síť nebo chrastí."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–červen",
+        "text": "Plejte, kypřete a zalévejte během kvetení a nasazování lusků."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–červenec",
+        "text": "Sklízejte plné, ale ještě zelené lusky každé 2–3 dny."
+      }
+    ],
+    "tips": [
+      "Kořeny po sklizni nechte v půdě – obohacují ji dusíkem.",
+      "Po hrachu se dobře daří pekingskému zelí nebo kadeřávku."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 35
+      },
+      {
+        "name": "Kvetení",
+        "days": 15
+      },
+      {
+        "name": "Tvorba lusků",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 1,
+    "neighbors_good": [
+      127,
+      146,
+      228,
+      230,
+      289,
+      300,
+      334,
+      380
+    ],
+    "neighbors_bad": [
+      33,
+      35,
+      51,
+      77,
+      244,
+      267,
+      324
+    ]
+  },
+  {
+    "crop_pk": 97,
+    "slug": "chrest-lekarsky",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Vytrvalá zelenina na 15 let – výsadba korunek na jaře, sklizeň výhonků od 3. roku.",
+    "icon": "sprout",
+    "sow_months": [
+      4
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 120,
+    "depth_cm": 20,
+    "frost_hardiness": "Zcela mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Příprava půdy",
+        "when": "podzim",
+        "text": "Připravte hluboce zkypřený, propustný a dobře vyhnojený záhon bez vytrvalých plevelů."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben",
+        "text": "Korunky sázejte do rýh 20 cm hluboko, 40 cm od sebe, a postupně zahrnujte."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–září",
+        "text": "Plejte, zalévejte a nať nechte růst – vyživuje kořeny."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–červen",
+        "text": "Od 3. roku sklízejte výhony 6–8 týdnů, do poloviny června."
+      },
+      {
+        "title": "Podzimní úklid",
+        "when": "říjen–listopad",
+        "text": "Zaschlou nať ostříhejte a záhon pohnojte kompostem."
+      }
+    ],
+    "tips": [
+      "První dva roky nesklízejte, jinak rostlina zeslábne.",
+      "Zelený chřest se nepřihrnuje, bílý ano."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 50
+      },
+      {
+        "name": "Růst natě",
+        "days": 120
+      },
+      {
+        "name": "Dozrávání",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 0.5,
+    "neighbors_good": [
+      20,
+      257,
+      278
+    ],
+    "neighbors_bad": [
+      33,
+      51,
+      267,
+      324
+    ]
+  },
+  {
+    "crop_pk": 115,
+    "slug": "kaderavek",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Kadeřavá listová kapusta (kale) – sklizeň listů od podzimu přes celou zimu, mráz zlepšuje chuť.",
+    "icon": "cabbage",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2
+    ],
+    "care_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 50,
+    "row_spacing_cm": 60,
+    "depth_cm": 1,
+    "frost_hardiness": "Velmi mrazuvzdorný, sklízí se celou zimu",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–červen",
+        "text": "Vysévejte na výsevní záhon nebo přímo 1 cm hluboko."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen–červenec",
+        "text": "Sázejte 50 × 60 cm po sklizni rané zeleniny."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Zalévejte, přihrnujte a chraňte před housenkami."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–únor",
+        "text": "Otrhávejte spodní listy, vrchol nechte růst."
+      }
+    ],
+    "tips": [
+      "Listy po mrazu zesládnou.",
+      "Kadeřávek je skvělý na chipsy i do smoothie."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 30
+      },
+      {
+        "name": "Růst listů",
+        "days": 60
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 119,
+    "slug": "koriandr-sety",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Jednoletá bylinka – listy do asijské kuchyně, semena do pečiva a nakládání.",
+    "icon": "herb",
+    "sow_months": [
+      4,
+      5,
+      8
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      8
+    ],
+    "spacing_cm": 10,
+    "row_spacing_cm": 25,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Snese slabé mrazíky, vysévá se od dubna",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–květen",
+        "text": "Vysévejte 1–1,5 cm hluboko na místo, nesnáší přesazování."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–červenec",
+        "text": "Udržujte vlhko, v horku a suchu rychle vybíhá."
+      },
+      {
+        "title": "Sklizeň listů",
+        "when": "červen–červenec",
+        "text": "Stříhejte listy, dokud se netvoří květní stvol."
+      },
+      {
+        "title": "Sklizeň semen",
+        "when": "srpen",
+        "text": "Hnědnoucí okolíky odstřihněte a nechte dosušit v papírovém sáčku."
+      }
+    ],
+    "tips": [
+      "Na listy vysévejte každé 3 týdny a dávejte do polostínu.",
+      "Letní výsev v srpnu dá podzimní nať."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 14
+      },
+      {
+        "name": "Růst listů",
+        "days": 35
+      },
+      {
+        "name": "Kvetení",
+        "days": 20
+      },
+      {
+        "name": "Tvorba semen",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": [
+      80
+    ]
+  },
+  {
+    "crop_pk": 120,
+    "slug": "kapusta-hlavkova",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Kadeřavá hlávková kapusta – rané odrůdy v létě, pozdní na podzim a do zimy.",
+    "icon": "cabbage",
+    "sow_months": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 45,
+    "row_spacing_cm": 50,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, pozdní odrůdy snesou mráz a mrazem zesládnou",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–duben",
+        "text": "Rané odrůdy vysévejte v únoru až březnu, pozdní v dubnu a květnu."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–červen",
+        "text": "Sázejte 45 × 50 cm do půdy s kompostem."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–září",
+        "text": "Přihrnujte, zalévejte a kontrolujte bělásky."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–listopad",
+        "text": "Sklízejte pevné hlávky; pozdní odrůdy chutnají lépe po prvních mrazících."
+      }
+    ],
+    "tips": [
+      "Kapusta snese polostín lépe než zelí.",
+      "Pod síťovinou se vyhnete housenkám."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 35
+      },
+      {
+        "name": "Růst listů",
+        "days": 40
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 121,
+    "slug": "kapusta-ruzickova",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Růžičky sklízené od října do zimy; dlouhá vegetace, ale mráz jim dodá sladkost.",
+    "icon": "cabbage",
+    "sow_months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      10,
+      11,
+      12
+    ],
+    "care_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "drying_months": [],
+    "spacing_cm": 60,
+    "row_spacing_cm": 60,
+    "depth_cm": 1,
+    "frost_hardiness": "Velmi mrazuvzdorná, sklízí se i v zimě",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte do misek nebo na výsevní záhon."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen–polovina června",
+        "text": "Sázejte 60 × 60 cm, pevně utužte půdu kolem kořene."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Přihrnujte, vysoké rostliny opřete o kůl, přihnojte v červenci."
+      },
+      {
+        "title": "Zaštípnutí",
+        "when": "září",
+        "text": "Zaštípněte vrchol, růžičky pak rovnoměrně dorostou."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "říjen–prosinec",
+        "text": "Sklízejte růžičky postupně odspodu, nejlépe po mrazíku."
+      }
+    ],
+    "tips": [
+      "Pevně utužená půda zabraňuje rozvolněným růžičkám.",
+      "Nehnojte pozdě v sezoně dusíkem."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Sazenice",
+        "days": 40
+      },
+      {
+        "name": "Růst stonku",
+        "days": 80
+      },
+      {
+        "name": "Tvorba růžiček",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 127,
+    "slug": "kedluben",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Rychlá košťálovina pro jaro i podzim; předpěstované sazenice ven už v dubnu.",
+    "icon": "cabbage",
+    "sow_months": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 25,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazíky, sazenice ven od dubna",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–březen",
+        "text": "Vysévejte do misek, sazenice pěstujte chladněji (15 °C)."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben",
+        "text": "Sázejte mělce 25 × 25 cm, hlouběji zasazený kedluben netvoří bulvu."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červen",
+        "text": "Zalévejte rovnoměrně – výkyvy vláhy způsobují praskání."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–červen",
+        "text": "Sklízejte bulvy velikosti tenisáku, dokud jsou křehké."
+      },
+      {
+        "title": "Letní výsev",
+        "when": "červenec",
+        "text": "Výsev v červenci dává podzimní sklizeň."
+      }
+    ],
+    "tips": [
+      "Modré odrůdy jsou odolnější vůči chladu.",
+      "Kedluben je ideální meziplodina mezi pozdní zeleninou."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 30
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Tvorba bulvy",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 2.5,
+    "neighbors_good": [
+      25,
+      30,
+      45,
+      77,
+      82,
+      89,
+      134,
+      193,
+      299,
+      300,
+      302,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": [
+      80
+    ]
+  },
+  {
+    "crop_pk": 134,
+    "slug": "kopr-vonny",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Jednoletá bylinka k okurkám a omáčkám; přímý výsev postupně od dubna do července.",
+    "icon": "herb",
+    "sow_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 10,
+    "row_spacing_cm": 25,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazíky, vysévá se od dubna",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–červenec",
+        "text": "Vysévejte 1 cm hluboko na místo, kopr nesnáší přesazování."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Udržujte vlhko a protrhejte na 10 cm."
+      },
+      {
+        "title": "Sklizeň natě",
+        "when": "červen–září",
+        "text": "Stříhejte mladou nať před kvetením."
+      },
+      {
+        "title": "Sklizeň okolíků",
+        "when": "červenec–srpen",
+        "text": "Okolíky se semeny sklízejte do nálevu nebo usušte."
+      }
+    ],
+    "tips": [
+      "Vysévejte každé 3 týdny, aby byla nať stále čerstvá.",
+      "Necháte-li ho vysemenit, příští rok vzejde sám."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Růst natě",
+        "days": 35
+      },
+      {
+        "name": "Kvetení",
+        "days": 20
+      },
+      {
+        "name": "Tvorba semen",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      26,
+      33,
+      115,
+      120,
+      121,
+      127,
+      148,
+      230,
+      246,
+      283,
+      299,
+      380
+    ],
+    "neighbors_bad": [
+      80
+    ]
+  },
+  {
+    "crop_pk": 143,
+    "slug": "kren-selsky",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá ostrá kořenová zelenina; sází se z řízků a pěstuje na okraji zahrady, protože se šíří.",
+    "icon": "carrot",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      10,
+      11,
+      3
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 60,
+    "depth_cm": 5,
+    "frost_hardiness": "Zcela mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "březen–duben",
+        "text": "Kořenové řízky sázejte šikmo 5 cm pod povrch, 40 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Plejte a zalévejte, v červenci lze odhrnout a obrousit boční kořínky."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "říjen–listopad",
+        "text": "Kořeny vyryjte, nejsilnější použijte, tenké schovejte jako sadbu."
+      },
+      {
+        "title": "Omezení šíření",
+        "when": "kdykoliv",
+        "text": "Pěstujte v zapuštěném kbelíku nebo na okraji záhonu."
+      }
+    ],
+    "tips": [
+      "Každý zbytek kořene znovu obraší – sázejte uváženě.",
+      "Křen vedle brambor je tradiční ochrana."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst listů",
+        "days": 90
+      },
+      {
+        "name": "Tvorba kořene",
+        "days": 80
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      25
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 146,
+    "slug": "kukurice-cukrova",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Sladká kukuřice pro vaření i grilování; sejte do bloků, aby se dobře opylila.",
+    "icon": "sprout",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "care_months": [
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 70,
+    "depth_cm": 4,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "other",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Vysévejte po jednom zrnu do květináčů, kořeny nesnášejí poškození."
+      },
+      {
+        "title": "Výsev a výsadba",
+        "when": "polovina května",
+        "text": "Sázejte do bloku alespoň 4 × 4 rostliny, 30 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Přihrňte, zalévejte při kvetení a tvorbě palic."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–září",
+        "text": "Sklízejte, když bliznové vlásky zhnědnou a zrno pouští mléčnou šťávu."
+      }
+    ],
+    "tips": [
+      "Sejte do bloku, ne do jedné řady – kukuřice se opyluje větrem.",
+      "Po sklizni rychle zpracujte, cukr se mění na škrob."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 45
+      },
+      {
+        "name": "Kvetení",
+        "days": 15
+      },
+      {
+        "name": "Dozrávání palic",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      24,
+      25,
+      37,
+      73,
+      74,
+      75,
+      77,
+      79,
+      89,
+      202,
+      203,
+      230
+    ],
+    "neighbors_bad": [
+      45
+    ]
+  },
+  {
+    "crop_pk": 148,
+    "slug": "kvetak",
+    "app_category": "vegetable",
+    "difficulty": "hard",
+    "short_description": "Náročnější košťálovina na výživu a rovnoměrnou zálivku; bílá růžice se chrání listy.",
+    "icon": "cabbage",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 50,
+    "row_spacing_cm": 60,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazíky, ale špatně snáší výkyvy teplot",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–květen",
+        "text": "Vysévejte do misek, sazenice nesmí zastavit růst."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–červen",
+        "text": "Sázejte 50 × 60 cm do hluboké, výživné a vápnité půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Pravidelně zalévejte a přihnojujte, sucho vede k drobným růžicím."
+      },
+      {
+        "title": "Zastínění růžice",
+        "when": "červenec–září",
+        "text": "Nalomené listy přeložte přes růžici, aby zůstala bílá."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–říjen",
+        "text": "Sklízejte pevnou, uzavřenou růžici s několika listy."
+      }
+    ],
+    "tips": [
+      "Sazenice nesmí přerůst – jinak se tvoří předčasné drobné růžice.",
+      "Květák potřebuje dostatek bóru a molybdenu."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 35
+      },
+      {
+        "name": "Růst listů",
+        "days": 40
+      },
+      {
+        "name": "Tvorba růžice",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 166,
+    "slug": "levandule-lekarska",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalý voňavý polokeř na suchá slunná místa; květy na sušení, do sáčků i do kuchyně.",
+    "icon": "flower",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": null,
+    "frost_hardiness": "Mrazuvzdorná, na propustném stanovišti přezimuje",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sázejte sazenice 40 cm od sebe do propustné, spíše vápnité půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "První rok pravidelně zalévejte, později jen v dlouhém suchu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–srpen",
+        "text": "Stříhejte květenství, když se otvírá první třetina kvítků."
+      },
+      {
+        "title": "Řez",
+        "when": "duben a po odkvětu",
+        "text": "Na jaře a po sklizni zkraťte keřík, nikdy do starého dřeva."
+      }
+    ],
+    "tips": [
+      "Pravidelný řez udrží levanduli kompaktní mnoho let.",
+      "Květy suště ve svazcích hlavou dolů."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 30
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 45
+      },
+      {
+        "name": "Regenerace",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 167,
+    "slug": "libecek-lekarsky",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalé „maggi koření“ – mohutná bylina do polévek; jedna rostlina stačí celé rodině.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      9
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      6,
+      7
+    ],
+    "spacing_cm": 60,
+    "row_spacing_cm": 60,
+    "depth_cm": 1,
+    "frost_hardiness": "Zcela mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsev nebo výsadba",
+        "when": "březen–duben",
+        "text": "Vysévejte 1 cm hluboko, nebo sázejte díl trsu do hluboké vlhké půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte, každé jaro přihnojte kompostem."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–září",
+        "text": "Stříhejte mladé listy, starší lodyhy odstraňujte."
+      },
+      {
+        "title": "Sušení",
+        "when": "červen–červenec",
+        "text": "Nať suště ve stínu, nebo nasekanou zamrazte."
+      }
+    ],
+    "tips": [
+      "Dorůstá až 2 m – sázejte na okraj záhonu.",
+      "Trs vydrží na jednom místě 10 let."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 50
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 169,
+    "slug": "lichorerisnice-vetsi",
+    "app_category": "flower",
+    "difficulty": "easy",
+    "short_description": "Jedlé květy a pikantní listy; láká mšice pryč od zeleniny a pne se po plotě.",
+    "icon": "flower",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "depth_cm": 2,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte po 2 semenech do květináčků."
+      },
+      {
+        "title": "Výsev a výsadba",
+        "when": "květen",
+        "text": "Přímý výsev 2 cm hluboko nebo výsadba po zmrzlých mužích."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Nehnojte – v bohaté půdě má hodně listů a málo květů."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–říjen",
+        "text": "Trhejte květy a mladé listy do salátu průběžně."
+      }
+    ],
+    "tips": [
+      "Je to lapací rostlina na mšice – kontrolujte ji.",
+      "Nezralá semena lze naložit jako „kapary“."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 35
+      },
+      {
+        "name": "Kvetení",
+        "days": 110
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      25,
+      37,
+      73,
+      74,
+      75,
+      202,
+      203,
+      230,
+      278,
+      289
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 187,
+    "slug": "majoranka-zahradni",
+    "app_category": "herb",
+    "difficulty": "medium",
+    "short_description": "Aromatická koření do bramboračky a jitrnic; v Česku se pěstuje jako jednoletka a suší se.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      7,
+      8,
+      9
+    ],
+    "spacing_cm": 20,
+    "row_spacing_cm": 25,
+    "depth_cm": 0,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Drobná semena vysévejte na povrch, klíčí na světle."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte trsy po několika rostlinkách 20 cm od sebe na slunce."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Plejte a zalévejte jen mírně."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–září",
+        "text": "Stříhejte nať na začátku kvetení, pak se obnoví druhá seč."
+      },
+      {
+        "title": "Sušení",
+        "when": "červenec–září",
+        "text": "Suště ve svazcích ve stínu, pak drťte a uložte do skla."
+      }
+    ],
+    "tips": [
+      "Nejvíce vonná je nať sklizená v době květu.",
+      "Na slunném a suchém místě má nejvíc silic."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Sazenice",
+        "days": 50
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      242
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 189,
+    "slug": "mangold",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Listová řepa s barevnými řapíky – sklizeň listů od června až do mrazů.",
+    "icon": "leaf",
+    "sow_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "depth_cm": 2.5,
+    "frost_hardiness": "Snese slabé mrazy, při zakrytí přezimuje",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–květen",
+        "text": "Vysévejte 2–3 cm hluboko po klubíčkách do řádků 40 cm."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen–červen",
+        "text": "Ponechte rostliny 30 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Zalévejte a přihnojte kompostem."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–listopad",
+        "text": "Odlamujte vnější listy u báze, srdce nechte růst."
+      }
+    ],
+    "tips": [
+      "Barevné odrůdy zdobí i okrasné záhony.",
+      "Řapíky se připravují jako chřest, listy jako špenát."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst listů",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      33,
+      77,
+      289,
+      299
+    ],
+    "neighbors_bad": [
+      45,
+      334
+    ]
+  },
+  {
+    "crop_pk": 193,
+    "slug": "mata-peprna",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá bylinka na čaj a limonády; rychle se šíří oddenky, proto ji pěstujte v nádobě.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      9
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      6,
+      7,
+      8
+    ],
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "depth_cm": 5,
+    "frost_hardiness": "Zcela mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "březen–duben",
+        "text": "Sázejte oddenky nebo sazenice do zapuštěného kbelíku bez dna."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte, máta má ráda vlhčí půdu a polostín."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–září",
+        "text": "Stříhejte výhony před kvetením, sklizeň lze opakovat 2–3×."
+      },
+      {
+        "title": "Sušení",
+        "when": "červen–srpen",
+        "text": "Suště ve svazcích ve stínu a uložte do dózy."
+      }
+    ],
+    "tips": [
+      "Máta peprná se množí jen vegetativně – ze semen nevyroste.",
+      "Každé 3 roky trs přesaďte, jinak vyholí."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 110
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      26,
+      115,
+      120,
+      121,
+      127,
+      148,
+      246,
+      380
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 200,
+    "slug": "medunka-lekarska",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá bylinka s citronovou vůní na uklidňující čaj; láká včely.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5,
+      9
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      6,
+      7,
+      8
+    ],
+    "spacing_cm": 35,
+    "row_spacing_cm": 40,
+    "depth_cm": 0,
+    "frost_hardiness": "Mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsev nebo výsadba",
+        "when": "březen–květen",
+        "text": "Vysévejte na povrch, nebo sázejte trsy 35 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte v suchu, snese i polostín."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–září",
+        "text": "Stříhejte nať před kvetením, nejvíc vůně má ráno."
+      },
+      {
+        "title": "Sušení",
+        "when": "červen–srpen",
+        "text": "Suště rychle ve stínu, jinak zhnědne a ztratí vůni."
+      }
+    ],
+    "tips": [
+      "Po první seči rostlina obroste a dá druhou sklizeň.",
+      "Snadno se vysévá sama – odkvetlé lodyhy odstraňujte."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 110
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 202,
+    "slug": "meloun-cukrovy",
+    "app_category": "fruit",
+    "difficulty": "hard",
+    "short_description": "Cukrový meloun pro teplé polohy, fóliovník nebo skleník; předpěstování v dubnu.",
+    "icon": "pumpkin",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 80,
+    "row_spacing_cm": 120,
+    "depth_cm": 2,
+    "frost_hardiness": "Velmi citlivý na chlad, ven až koncem května nebo do skleníku",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "duben",
+        "text": "Vysévejte při 25 °C do květináčů, kořeny nepoškozujte."
+      },
+      {
+        "title": "Výsadba",
+        "when": "konec května",
+        "text": "Sázejte na nejteplejší místo, ideálně do černé fólie nebo pod kryt."
+      },
+      {
+        "title": "Zaštipování",
+        "when": "červen–červenec",
+        "text": "Zaštípněte hlavní výhon po 5. listu a nechte 3–4 plody."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte ke kořenům, při zrání plodů méně."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–září",
+        "text": "Zralý meloun voní a stopka se snadno odděluje."
+      }
+    ],
+    "tips": [
+      "Plody podložte prkénkem, nebudou hnít.",
+      "Rané odrůdy jsou v ČR jistější."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Sazenice",
+        "days": 30
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 35
+      },
+      {
+        "name": "Dozrávání",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 203,
+    "slug": "meloun-vodni",
+    "app_category": "fruit",
+    "difficulty": "hard",
+    "short_description": "Vodní meloun pro jižní Moravu a teplé zahrady; menší odrůdy dozrávají spolehlivěji.",
+    "icon": "pumpkin",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 100,
+    "row_spacing_cm": 150,
+    "depth_cm": 2,
+    "frost_hardiness": "Velmi citlivý na chlad, ven až koncem května na teplé místo",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "duben",
+        "text": "Vysévejte při 25–30 °C do větších květináčů."
+      },
+      {
+        "title": "Výsadba",
+        "when": "konec května",
+        "text": "Sázejte do teplé, propustné půdy, mulčujte černou fólií."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte během růstu, při zrání omezte zálivku pro sladkost."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–září",
+        "text": "Zralý meloun zní dutě a úponek u plodu zasychá."
+      }
+    ],
+    "tips": [
+      "Volte rané a menší odrůdy typu Sugar Baby.",
+      "Netkaná textilie po výsadbě urychlí růst."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Sazenice",
+        "days": 30
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 35
+      },
+      {
+        "name": "Dozrávání",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      146,
+      169
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 213,
+    "slug": "mesicek-lekarsky",
+    "app_category": "flower",
+    "difficulty": "easy",
+    "short_description": "Jedlý a léčivý letní květ, který láká užitečný hmyz a zdobí zeleninové záhony.",
+    "icon": "flower",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Snese slabé mrazíky, kvete až do mrazů",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–květen",
+        "text": "Vysévejte 1–2 cm hluboko přímo na záhon."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen–červen",
+        "text": "Ponechte rostliny 25 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Odkvetlé úbory odstraňujte, rostlina pak kvete déle."
+      },
+      {
+        "title": "Sklizeň a sušení",
+        "when": "červen–říjen",
+        "text": "Trhejte rozkvetlé úbory za slunečného dopoledne a suště."
+      }
+    ],
+    "tips": [
+      "Měsíček se rád vysévá sám.",
+      "Okvětní lístky dávají barvu rýži a salátům."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 100
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      25,
+      278
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 224,
+    "slug": "mochyne-peruanska",
+    "app_category": "fruit",
+    "difficulty": "medium",
+    "short_description": "Physalis s oranžovými bobulemi v lampionech; pěstuje se podobně jako rajče.",
+    "icon": "tomato",
+    "sow_months": [
+      3,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 80,
+    "row_spacing_cm": 100,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Citlivá na mráz, ven až po 15. květnu",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen",
+        "text": "Vysévejte mělce při 20–25 °C, sazenice pěstujte na světle."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte 80 cm od sebe na slunné místo."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte a příliš nehnojte dusíkem, rostliny vyvažte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–říjen",
+        "text": "Sklízejte plody, když je lampion suchý a světle hnědý."
+      }
+    ],
+    "tips": [
+      "Plody v lampionech vydrží týdny.",
+      "Mochyně jsou příbuzné bramborám – nesázejte je vedle sebe."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Sazenice",
+        "days": 60
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 40
+      },
+      {
+        "name": "Plodnost",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 228,
+    "slug": "mrkev-obecna",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Kořenová zelenina pro přímý výsev od března, sklizeň od léta do podzimu, dobře se skladuje.",
+    "icon": "carrot",
+    "sow_months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 4,
+    "row_spacing_cm": 25,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Snese mírné mrazy, semeno klíčí už od 4 °C",
+    "rotation_group": "root",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Příprava půdy",
+        "when": "březen",
+        "text": "Hluboce zkypřená půda bez kamenů a čerstvého hnoje, jinak se kořeny větví."
+      },
+      {
+        "title": "Výsev",
+        "when": "březen–červen",
+        "text": "Vysévejte řídce 1–1,5 cm hluboko do řádků 25 cm; pozdní odrůdy do konce dubna."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen–červen",
+        "text": "Po vzejití protrhejte na 3–5 cm, vytržené rostlinky odneste kvůli pochmurnatce."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Pravidelně plejte a zalévejte vydatně, ale méně často, aby kořeny nepraskaly."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–říjen",
+        "text": "Raná mrkev od července, skladovací vyrývejte v říjnu před silnými mrazy."
+      }
+    ],
+    "tips": [
+      "Do řádku přimíchejte ředkvičky – vzejdou rychle a označí řádek.",
+      "Proti mrkvové pochmurnatce pomáhá netkaná textilie nebo sousedství cibule."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 18
+      },
+      {
+        "name": "Růst natě",
+        "days": 40
+      },
+      {
+        "name": "Tvorba kořene",
+        "days": 60
+      },
+      {
+        "name": "Dozrávání",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 4,
+    "neighbors_good": [
+      33,
+      51,
+      89,
+      242,
+      244,
+      267,
+      278,
+      284,
+      288,
+      289,
+      299,
+      300,
+      302,
+      324,
+      327
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 230,
+    "slug": "okurka-seta",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Nakládačky i salátovky – přímý výsev po 15. květnu nebo předpěstované sazenice, sklizeň v létě.",
+    "icon": "cucumber",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 100,
+    "depth_cm": 2,
+    "frost_hardiness": "Citlivá na mráz i chladné noci, výsev ven od poloviny května",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Příprava záhonu",
+        "when": "duben",
+        "text": "Okurky milují kompostem obohacenou, teplou a vlhkou půdu."
+      },
+      {
+        "title": "Předpěstování",
+        "when": "konec dubna",
+        "text": "Vysévejte po 2 semenech do květináčků v teple, sazenice nepřerůstají."
+      },
+      {
+        "title": "Výsev a výsadba",
+        "when": "polovina května–červen",
+        "text": "Venku vysévejte 2 cm hluboko po 30 cm, sazenice sázejte po zmrzlých mužích."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte vlažnou vodou ke kořenům, mulčujte; pnoucí odrůdy veďte po síti."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–září",
+        "text": "Sklízejte často a mladé, rostlina pak nasazuje další plody."
+      }
+    ],
+    "tips": [
+      "Kopr mezi okurkami láká opylovače a hodí se pak do nálevu.",
+      "Nezalévejte studenou vodou ze studny – okurky hořknou."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 7
+      },
+      {
+        "name": "Růst",
+        "days": 30
+      },
+      {
+        "name": "Kvetení",
+        "days": 15
+      },
+      {
+        "name": "Plodnost",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": 4,
+    "neighbors_good": [
+      29,
+      30,
+      33,
+      77,
+      89,
+      134,
+      146,
+      169,
+      299,
+      317,
+      380
+    ],
+    "neighbors_bad": [
+      25,
+      80
+    ]
+  },
+  {
+    "crop_pk": 242,
+    "slug": "paprika-rocni",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Teplomilná plodová zelenina – předpěstování v únoru a březnu, výsadba po zmrzlých mužích na slunné místo.",
+    "icon": "pepper",
+    "sow_months": [
+      2,
+      3,
+      5
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": 1,
+    "frost_hardiness": "Velmi citlivá na chlad, ven až po 15. květnu, nejlépe do krytu",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–březen",
+        "text": "Vysévejte při 22–28 °C, klíčí pomalu; sazenice pěstujte na světlém a teplém místě."
+      },
+      {
+        "title": "Přesazení",
+        "when": "duben",
+        "text": "Sazenice přesaďte do větších květináčů a začněte otužovat."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte 40 cm od sebe na nejteplejší místo nebo do fóliovníku."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte pravidelně, přihnojujte draslíkem; vyšší odrůdy opřete o kolík."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–říjen",
+        "text": "Sklízejte zelené i vybarvené plody nožem, aby se nepoškodily větve."
+      }
+    ],
+    "tips": [
+      "První květ v rozvětvení (královský květ) vylomte, rostlina pak lépe nasadí.",
+      "Paprika snáší sucho hůř než rajče – mulč pomáhá."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 14
+      },
+      {
+        "name": "Sazenice",
+        "days": 70
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 40
+      },
+      {
+        "name": "Plodnost",
+        "days": 70
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      11,
+      20,
+      33,
+      187,
+      228
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 243,
+    "slug": "pastinak-sety",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Sladký kořen s dlouhou vegetací, sklízí se na podzim a v zimě, mráz zlepšuje chuť.",
+    "icon": "carrot",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      10,
+      11,
+      12
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 12,
+    "row_spacing_cm": 35,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Velmi mrazuvzdorný, kořeny mohou zůstat v zemi přes zimu",
+    "rotation_group": "root",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte čerstvé osivo 1,5 cm hluboko, klíčí pomalu."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen",
+        "text": "Protrhejte na 10–15 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Plejte a v suchu zalévejte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "říjen–prosinec",
+        "text": "Sklízejte podle potřeby, kořeny vydrží v půdě."
+      }
+    ],
+    "tips": [
+      "Používejte vždy loňské osivo, starší špatně klíčí.",
+      "Nať může na slunci dráždit kůži – pracujte v rukavicích."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 25
+      },
+      {
+        "name": "Růst listů",
+        "days": 60
+      },
+      {
+        "name": "Tvorba kořene",
+        "days": 90
+      },
+      {
+        "name": "Dozrávání",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      33,
+      289,
+      299
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 244,
+    "slug": "pazitka-pobrezni",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá bylinka s jemnou cibulovou natí; sklizeň od jara do podzimu, trs se dělí.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 20,
+    "row_spacing_cm": 25,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte 1 cm hluboko do řádků nebo po hnízdech do truhlíku."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Trsy sázejte 20 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte v suchu, po sklizni přihnojte, květy odstraňujte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–říjen",
+        "text": "Stříhejte nať 3 cm nad zemí, rychle obrůstá."
+      }
+    ],
+    "tips": [
+      "Trs dělte každé 3 roky na jaře.",
+      "Fialové květy jsou jedlé a krásně zdobí salát."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 50
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 150
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      228,
+      278
+    ],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89
+    ]
+  },
+  {
+    "crop_pk": 246,
+    "slug": "pekingske-zeli",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Rychlá košťálovina pro letní výsev a podzimní sklizeň; jarní výsevy vybíhají do květu.",
+    "icon": "cabbage",
+    "sow_months": [
+      7,
+      8
+    ],
+    "harvest_months": [
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "drying_months": [],
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazíky, sklizeň do listopadu",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "červenec–začátek srpna",
+        "text": "Vysévejte přímo nebo do sadbovačů, pozdě vysévané rostliny nevybíhají."
+      },
+      {
+        "title": "Jednocení a výsadba",
+        "when": "srpen",
+        "text": "Ponechte rostliny 30 × 40 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "srpen–září",
+        "text": "Zalévejte vydatně a chraňte před dřepčíky textilií."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–listopad",
+        "text": "Sklízejte pevné hlávky, ve sklepě vydrží několik týdnů."
+      }
+    ],
+    "tips": [
+      "Ideální následná plodina po raných bramborách nebo hrachu.",
+      "Nesejte na jaře – dlouhý den způsobuje vybíhání."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Růst listů",
+        "days": 30
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      30,
+      45,
+      77,
+      82,
+      134,
+      193,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 248,
+    "slug": "pelynek-estragon",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalý estragon k omáčkám a nakládání; pěstujte francouzský typ, ruský je méně aromatický.",
+    "icon": "herb",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": 5,
+    "frost_hardiness": "Mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sázejte sazenice nebo díly trsu 40 cm od sebe na slunce."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte jen v suchu, nehnojte příliš."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–září",
+        "text": "Stříhejte mladé výhony, nejvíce aroma mají před kvetením."
+      },
+      {
+        "title": "Podzimní péče",
+        "when": "říjen",
+        "text": "Zaschlé lodyhy ostříhejte a kořeny přikryjte kompostem."
+      }
+    ],
+    "tips": [
+      "Francouzský estragon se množí jen dělením a řízky.",
+      "Trs omlazujte dělením každé 3–4 roky."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 100
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 256,
+    "slug": "petrzel-korenova",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Kořenová petržel do polévek, vysévá se brzy na jaře a sklízí na podzim.",
+    "icon": "carrot",
+    "sow_months": [
+      3,
+      4
+    ],
+    "harvest_months": [
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 6,
+    "row_spacing_cm": 30,
+    "depth_cm": 1.5,
+    "frost_hardiness": "Mrazuvzdorná, kořeny vydrží v půdě i lehké mrazy",
+    "rotation_group": "root",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Příprava půdy",
+        "when": "březen",
+        "text": "Hluboká, kyprá půda hnojená rok předem; bez čerstvého hnoje."
+      },
+      {
+        "title": "Výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte 1–1,5 cm hluboko do řádků 30 cm; semeno klíčí pomalu, i 4 týdny."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen",
+        "text": "Rostliny protrhejte na vzdálenost 5–8 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Plejte, kypřete a v suchu zalévejte, aby kořen rovnoměrně rostl."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "září–říjen",
+        "text": "Kořeny vyryjte, ořežte nať a uložte do vlhkého písku ve sklepě."
+      }
+    ],
+    "tips": [
+      "Osivo namočte na den do vlažné vody, vzejde rychleji.",
+      "Část rostlin můžete nechat v záhonu na zimní sklizeň natě."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 25
+      },
+      {
+        "name": "Růst natě",
+        "days": 50
+      },
+      {
+        "name": "Tvorba kořene",
+        "days": 80
+      },
+      {
+        "name": "Dozrávání",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": 2.5,
+    "neighbors_good": [
+      33,
+      278,
+      289
+    ],
+    "neighbors_bad": [
+      299,
+      300,
+      302
+    ]
+  },
+  {
+    "crop_pk": 257,
+    "slug": "petrzel-natova",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Kadeřavá nebo hladkolistá nať na průběžnou sklizeň od jara do podzimu, lze ji i sušit.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      8
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 10,
+    "row_spacing_cm": 25,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, při ochraně přezimuje a na jaře znovu obrůstá",
+    "rotation_group": "other",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte 1 cm hluboko do řádků 25 cm nebo do truhlíku; klíčí 3–6 týdnů."
+      },
+      {
+        "title": "Jednocení",
+        "when": "květen",
+        "text": "Protrhejte na 10 cm, aby rostliny vytvořily silné trsy."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–září",
+        "text": "Udržujte půdu vlhkou a bez plevele, po sklizni lehce přihnojte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–říjen",
+        "text": "Stříhejte vnější listy, srdíčko nechte růst dál."
+      },
+      {
+        "title": "Letní výsev",
+        "when": "srpen",
+        "text": "Druhý výsev v srpnu dá nať na podzim i brzy na jaře."
+      }
+    ],
+    "tips": [
+      "Nať se dá zamrazit nasekaná v kostkách ledu.",
+      "Nesejte ji tam, kde rok předtím rostla mrkev nebo celer."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 28
+      },
+      {
+        "name": "Růst listů",
+        "days": 50
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      97,
+      267,
+      278,
+      289
+    ],
+    "neighbors_bad": [
+      299,
+      300,
+      302
+    ]
+  },
+  {
+    "crop_pk": 265,
+    "slug": "polnicek",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Kozlíček na zimní a jarní saláty; vysévá se koncem léta po sklizni jiné zeleniny.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      8,
+      9
+    ],
+    "harvest_months": [
+      10,
+      11,
+      3,
+      4
+    ],
+    "care_months": [
+      9,
+      10,
+      3
+    ],
+    "drying_months": [],
+    "spacing_cm": 8,
+    "row_spacing_cm": 10,
+    "depth_cm": 1,
+    "frost_hardiness": "Velmi mrazuvzdorný, přezimuje a sklízí se i v zimě",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "konec srpna–září",
+        "text": "Vysévejte 1 cm hluboko do řádků 10 cm, půdu utužte."
+      },
+      {
+        "title": "Péče",
+        "when": "září–říjen",
+        "text": "Udržujte vlhko a bez plevele."
+      },
+      {
+        "title": "Ochrana v zimě",
+        "when": "listopad",
+        "text": "V tuhé zimě zakryjte chvojím nebo textilií."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "říjen–duben",
+        "text": "Sklízejte celé růžice nožem těsně nad zemí."
+      }
+    ],
+    "tips": [
+      "Ideální po sklizni cibule nebo okurek.",
+      "Na jaře vysejte znovu pro dubnovou sklizeň."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Růst listů",
+        "days": 45
+      },
+      {
+        "name": "Zimní klid a sklizeň",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": 0.8,
+    "neighbors_good": [
+      33,
+      267
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 267,
+    "slug": "porek",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Mrazuvzdorná cibulovina se sklizní od léta až do jara; bílá část se dosahuje přihrnováním.",
+    "icon": "leek",
+    "sow_months": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      3
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 15,
+    "row_spacing_cm": 35,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorný, zimní odrůdy se sklízí i během zimy",
+    "rotation_group": "allium",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "únor–duben",
+        "text": "Vysévejte do misek nebo na výsevní záhon, sazenice mají tloušťku tužky."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen–červen",
+        "text": "Sázejte do rýh hlubokých 10–15 cm, 15 cm od sebe, řádky 35 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–září",
+        "text": "Rýhy postupně zahrnujte a pórek přihrnujte, zalévejte v suchu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–březen",
+        "text": "Letní odrůdy sklízejte od srpna, zimní nechte na záhonu a sklízejte podle potřeby."
+      }
+    ],
+    "tips": [
+      "Přihrnování prodlužuje bílou, jemnou část.",
+      "Pórek mezi mrkví chrání oba před pochmurnatkami."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 12
+      },
+      {
+        "name": "Sazenice",
+        "days": 60
+      },
+      {
+        "name": "Růst",
+        "days": 90
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 60
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      30,
+      32,
+      228,
+      257,
+      265,
+      278,
+      299
+    ],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89,
+      97
+    ]
+  },
+  {
+    "crop_pk": 278,
+    "slug": "rajce-jedle",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Nejoblíbenější plodová zelenina – předpěstovat v březnu, ven po 15. květnu, sklizeň do podzimu.",
+    "icon": "tomato",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 50,
+    "row_spacing_cm": 80,
+    "depth_cm": 1,
+    "frost_hardiness": "Citlivé na mráz, ven až po zmrzlých mužích (po 15. květnu)",
+    "rotation_group": "fruiting",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen",
+        "text": "Vysévejte do misek při 20–25 °C, po vzejití přepíchejte do květináčů a dejte na světlo."
+      },
+      {
+        "title": "Otužování",
+        "when": "začátek května",
+        "text": "Sazenice postupně zvykejte na venkovní slunce a vítr 7–10 dní."
+      },
+      {
+        "title": "Výsadba",
+        "when": "po 15. květnu",
+        "text": "Sázejte hlouběji, až po první listy, 50 cm od sebe; tyčkové typy hned přivažte k opoře."
+      },
+      {
+        "title": "Vylamování a vyvazování",
+        "when": "červen–srpen",
+        "text": "Tyčkovým rajčatům pravidelně vylamujte zálistky a průběžně je vyvazujte."
+      },
+      {
+        "title": "Zálivka",
+        "when": "červen–září",
+        "text": "Zalévejte ke kořenům, ne na listy, a půdu mulčujte proti plísni."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–říjen",
+        "text": "Sklízejte plně vybarvené plody; před mrazy otrhejte i zelené a nechte dozrát doma."
+      }
+    ],
+    "tips": [
+      "Stříška nad rajčaty výrazně omezí plíseň bramborovou.",
+      "Nesázejte je vedle brambor – mají společné choroby i škůdce.",
+      "Keříčková rajčata se nevylamují."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Sazenice",
+        "days": 50
+      },
+      {
+        "name": "Růst a kvetení",
+        "days": 40
+      },
+      {
+        "name": "Plodnost",
+        "days": 80
+      }
+    ],
+    "yield_kg_per_m2": 6,
+    "neighbors_good": [
+      20,
+      29,
+      30,
+      32,
+      51,
+      97,
+      169,
+      213,
+      228,
+      244,
+      256,
+      257,
+      267,
+      300,
+      334,
+      380
+    ],
+    "neighbors_bad": [
+      25,
+      80
+    ]
+  },
+  {
+    "crop_pk": 282,
+    "slug": "rebarbora",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá řapíková zelenina na koláče a kompoty; jednou vysazená roste 10 a více let.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      9,
+      10
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 100,
+    "row_spacing_cm": 120,
+    "depth_cm": 3,
+    "frost_hardiness": "Zcela mrazuvzdorná, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "duben nebo září–říjen",
+        "text": "Oddělky sázejte pupeny 3 cm pod povrch do hluboké, výživné půdy, 1 m od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–srpen",
+        "text": "Zalévejte, mulčujte kompostem a odlamujte květní stvoly."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–červen",
+        "text": "Od 2.–3. roku odlamujte řapíky, nejvýše třetinu najednou; listy nejezte."
+      },
+      {
+        "title": "Odpočinek",
+        "when": "červenec–září",
+        "text": "Po polovině června již nesklízejte, rostlina sílí pro příští rok."
+      }
+    ],
+    "tips": [
+      "Listové čepele obsahují mnoho kyseliny šťavelové – nejezte je.",
+      "Trs omlazujte dělením každých 5–6 let."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 60
+      },
+      {
+        "name": "Regenerace",
+        "days": 120
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      334
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 283,
+    "slug": "roketa-seta",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Rukola s pikantními listy – rychlá, sklizeň za 4–6 týdnů, nejlepší na jaře a na podzim.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 10,
+    "row_spacing_cm": 20,
+    "depth_cm": 1,
+    "frost_hardiness": "Snese slabé mrazy, vysévá se od března",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–květen",
+        "text": "Vysévejte 1 cm hluboko do řádků 20 cm nebo do truhlíku."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–květen",
+        "text": "Udržujte vlhko, v horku a suchu rychle vybíhá."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–červen",
+        "text": "Stříhejte mladé listy, rostlina obrůstá."
+      },
+      {
+        "title": "Podzimní výsev",
+        "when": "srpen–září",
+        "text": "Podzimní rukola je méně napadaná dřepčíky."
+      }
+    ],
+    "tips": [
+      "Vysévejte malé dávky každé 3 týdny.",
+      "Kvetoucí rukola má jedlé květy."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 1,
+    "neighbors_good": [
+      77,
+      134,
+      299,
+      300
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 284,
+    "slug": "rozmaryn-lekarsky",
+    "app_category": "herb",
+    "difficulty": "medium",
+    "short_description": "Stálezelená středomořská bylina – v ČR nejlépe v nádobě, v létě venku, v zimě uvnitř.",
+    "icon": "herb",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 50,
+    "row_spacing_cm": 60,
+    "depth_cm": null,
+    "frost_hardiness": "Mrazuvzdorný jen do cca –10 °C, v ČR přezimovat v nádobě v chladné světlé místnosti",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sazenici zasaďte do velké nádoby s propustným substrátem a drenáží."
+      },
+      {
+        "title": "Letní péče",
+        "when": "květen–září",
+        "text": "Postavte na plné slunce, zalévejte až po proschnutí substrátu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–říjen",
+        "text": "Stříhejte vrcholky výhonů, rostlina pak hustěji obrůstá."
+      },
+      {
+        "title": "Zazimování",
+        "when": "říjen",
+        "text": "Před mrazy přeneste do světlé místnosti s 5–10 °C a zalévejte jen málo."
+      }
+    ],
+    "tips": [
+      "Přelití a teplá suchá místnost v zimě jsou nejčastější příčinou úhynu.",
+      "Snadno se množí letními řízky."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 60
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 150
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      228
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 288,
+    "slug": "redkev-seta",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Letní bílá i zimní černá ředkev; zimní odrůdy se vysévají v červenci a skladují přes zimu.",
+    "icon": "carrot",
+    "sow_months": [
+      4,
+      7
+    ],
+    "harvest_months": [
+      6,
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 15,
+    "row_spacing_cm": 30,
+    "depth_cm": 2,
+    "frost_hardiness": "Snese mírné mrazy, zimní ředkev se sklízí do listopadu",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Jarní výsev",
+        "when": "duben",
+        "text": "Letní odrůdy vysévejte 2 cm hluboko do řádků 30 cm."
+      },
+      {
+        "title": "Letní výsev",
+        "when": "polovina července",
+        "text": "Zimní černé odrůdy vysévejte po sklizni rané zeleniny."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–září",
+        "text": "Protrhejte na 15 cm, plejte a zalévejte rovnoměrně."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen; září–listopad",
+        "text": "Letní ředkev sklízejte v červnu, zimní před silnými mrazy a uložte do písku."
+      }
+    ],
+    "tips": [
+      "Zimní ředkev je skvělá následná plodina po hrachu.",
+      "Nesejte ji po zelí – stejná čeleď."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Tvorba bulvy",
+        "days": 45
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [
+      228,
+      299
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 289,
+    "slug": "redkvicka",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Nejrychlejší zelenina – sklizeň za 4–6 týdnů, ideální pro začátečníky a děti.",
+    "icon": "carrot",
+    "sow_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "care_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 4,
+    "row_spacing_cm": 15,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, vysévá se od března",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–květen",
+        "text": "Vysévejte 1 cm hluboko po 3–4 cm do řádků 15 cm, klidně mezi pomalejší zeleninu."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–květen",
+        "text": "Udržujte stále vlhko, v suchu ředkvičky dřevnatí a pálí."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–červen",
+        "text": "Sklízejte do 4–6 týdnů, než zbytní a zdutí."
+      },
+      {
+        "title": "Podzimní výsev",
+        "when": "srpen–září",
+        "text": "V létě vybíhají, proto další výsev až od srpna."
+      }
+    ],
+    "tips": [
+      "Dřepčíky odradí netkaná textilie nebo pravidelná zálivka.",
+      "Vysévejte malé dávky každých 14 dní."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Růst listů",
+        "days": 12
+      },
+      {
+        "name": "Tvorba bulvičky",
+        "days": 18
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      77,
+      89,
+      169,
+      189,
+      228,
+      243,
+      256,
+      257,
+      299,
+      300,
+      302,
+      334
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 292,
+    "slug": "rericha-seta",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Nejrychlejší zelenina – za týden na parapetu, venku za 2–3 týdny; ostrá chuť do pomazánek.",
+    "icon": "sprout",
+    "sow_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "harvest_months": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5
+    ],
+    "drying_months": [],
+    "spacing_cm": 2,
+    "row_spacing_cm": 10,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Snese mrazíky, roste i na okenním parapetu celý rok",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–září",
+        "text": "Venku vysévejte hustě a mělce, na parapetu na vlhkou vatu nebo buničinu."
+      },
+      {
+        "title": "Péče",
+        "when": "průběžně",
+        "text": "Udržujte stále vlhko."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "7–21 dní po výsevu",
+        "text": "Stříhejte nůžkami, když má rostlinka 4–6 cm."
+      },
+      {
+        "title": "Opakování",
+        "when": "každé 2 týdny",
+        "text": "Vysévejte malé dávky průběžně."
+      }
+    ],
+    "tips": [
+      "Ideální první pěstitelský pokus pro děti.",
+      "V létě venku rychle vybíhá – sejte do stínu."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 3
+      },
+      {
+        "name": "Růst",
+        "days": 10
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 7
+      }
+    ],
+    "yield_kg_per_m2": 0.5,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 299,
+    "slug": "salat-hlavkovy",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Hlávkový salát z postupných výsevů – sklizeň od května do podzimu.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Snese slabé mrazíky, sazenice ven od dubna",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen",
+        "text": "Vysévejte do misek, sazenice vysazujte se 4–5 listy."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sázejte mělce, aby srdíčko zůstalo nad zemí, 25 cm od sebe."
+      },
+      {
+        "title": "Postupné výsevy",
+        "when": "květen–srpen",
+        "text": "Každé 3 týdny vysejte další várku, letní výsevy dejte do polostínu."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–září",
+        "text": "Zalévejte ráno a pravidelně, sucho způsobuje vybíhání do květu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–říjen",
+        "text": "Sklízejte pevné hlávky ráno, dokud nezačnou vybíhat."
+      }
+    ],
+    "tips": [
+      "V létě volte odrůdy odolné vybíhání.",
+      "Proti slimákům pomáhá pivní past nebo kontrola za soumraku."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Sazenice",
+        "days": 25
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 2.5,
+    "neighbors_good": [
+      24,
+      26,
+      33,
+      41,
+      45,
+      51,
+      77,
+      115,
+      120,
+      121,
+      127,
+      134,
+      148,
+      189,
+      228,
+      230,
+      243,
+      246,
+      267,
+      283,
+      288,
+      289,
+      380
+    ],
+    "neighbors_bad": [
+      256,
+      257
+    ]
+  },
+  {
+    "crop_pk": 300,
+    "slug": "salat-listovy",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Trhací salát na postupnou sklizeň listů – rychlý, vhodný i do truhlíku.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 20,
+    "row_spacing_cm": 25,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Snese slabé mrazíky, vysévá se od března",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "březen–srpen",
+        "text": "Vysévejte mělce do řádků 25 cm nebo naširoko do truhlíku."
+      },
+      {
+        "title": "Jednocení",
+        "when": "duben–září",
+        "text": "Protrhejte na 15–20 cm; vytržené rostlinky snězte."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–září",
+        "text": "Udržujte půdu vlhkou, v létě stín v poledne prospívá."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–říjen",
+        "text": "Otrhávejte vnější listy, rostlina dál obrůstá několik týdnů."
+      }
+    ],
+    "tips": [
+      "Vysévejte malé dávky každé 2–3 týdny.",
+      "Červenolisté odrůdy méně láká mšice."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 40
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      33,
+      89,
+      127,
+      228,
+      278,
+      283,
+      289
+    ],
+    "neighbors_bad": [
+      256,
+      257
+    ]
+  },
+  {
+    "crop_pk": 302,
+    "slug": "salat-rimsky",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Křupavý salát s protáhlou hlávkou, odolnější vůči horku než hlávkový.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Snese slabé mrazíky, sazenice ven od dubna",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen",
+        "text": "Vysévejte do sadbovačů, sazenice mají být zdravé a nepřerostlé."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sázejte 25 cm od sebe do kypré půdy s kompostem."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte pravidelně a plejte; opakujte výsevy každé 3 týdny."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–říjen",
+        "text": "Sklízejte celé hlávky nebo otrhávejte vnější listy."
+      }
+    ],
+    "tips": [
+      "Little Gem je vhodný pro malé záhony.",
+      "Letní výsev v červenci dává podzimní sklizeň."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 5
+      },
+      {
+        "name": "Sazenice",
+        "days": 25
+      },
+      {
+        "name": "Růst listů",
+        "days": 25
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 25
+      }
+    ],
+    "yield_kg_per_m2": 2.5,
+    "neighbors_good": [
+      127,
+      228,
+      289
+    ],
+    "neighbors_bad": [
+      256,
+      257
+    ]
+  },
+  {
+    "crop_pk": 304,
+    "slug": "saturejka-zahradni",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Jednoletá bylinka k luštěninám a fazolkám; přímý výsev v dubnu, sušení v létě.",
+    "icon": "herb",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      7,
+      8
+    ],
+    "spacing_cm": 20,
+    "row_spacing_cm": 25,
+    "depth_cm": 0.5,
+    "frost_hardiness": "Citlivá na mráz, přímý výsev od dubna",
+    "rotation_group": "other",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–květen",
+        "text": "Vysévejte mělce, semena jen přitlačte – klíčí na světle."
+      },
+      {
+        "title": "Jednocení",
+        "when": "červen",
+        "text": "Protrhejte na 20 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Plejte, zalévejte jen v suchu."
+      },
+      {
+        "title": "Sklizeň a sušení",
+        "when": "červenec–září",
+        "text": "Stříhejte nať na začátku kvetení a suště."
+      }
+    ],
+    "tips": [
+      "Saturejka vedle fazolí odpuzuje mšice.",
+      "Usušená si vůni drží celou zimu."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst",
+        "days": 45
+      },
+      {
+        "name": "Kvetení",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 30
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      24,
+      33,
+      77,
+      79
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 317,
+    "slug": "slunecnice-rocni",
+    "app_category": "flower",
+    "difficulty": "easy",
+    "short_description": "Vysoká letní rostlina pro semena, ptáky i radost; slouží také jako živá opora.",
+    "icon": "flower",
+    "sow_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [
+      9
+    ],
+    "spacing_cm": 40,
+    "row_spacing_cm": 60,
+    "depth_cm": 3,
+    "frost_hardiness": "Snese slabé mrazíky po vzejití, vysévá se od konce dubna",
+    "rotation_group": "other",
+    "rotation_pause_years": 3,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "konec dubna–květen",
+        "text": "Vysévejte 3 cm hluboko po 40 cm na slunné místo."
+      },
+      {
+        "title": "Péče",
+        "when": "červen–srpen",
+        "text": "Zalévejte během kvetení, vysoké odrůdy opřete o kůl."
+      },
+      {
+        "title": "Ochrana semen",
+        "when": "srpen",
+        "text": "Zrající úbory zakryjte sáčkem z tkaniny proti ptákům."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "srpen–září",
+        "text": "Úbory odřízněte, když zadní strana zhnědne, a dosušte."
+      }
+    ],
+    "tips": [
+      "Slunečnice vyčerpává půdu – další rok tam nesejte náročnou zeleninu.",
+      "Oblíbená u včel a čmeláků."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 8
+      },
+      {
+        "name": "Růst",
+        "days": 50
+      },
+      {
+        "name": "Kvetení",
+        "days": 25
+      },
+      {
+        "name": "Dozrávání semen",
+        "days": 35
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      230
+    ],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 324,
+    "slug": "salotka",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Jemná cibulovina tvořící trsy cibulek, skvěle se skladuje.",
+    "icon": "onion",
+    "sow_months": [
+      3,
+      4,
+      10
+    ],
+    "harvest_months": [
+      7,
+      8
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      8,
+      9
+    ],
+    "spacing_cm": 15,
+    "row_spacing_cm": 30,
+    "depth_cm": 3,
+    "frost_hardiness": "Mrazuvzdorná, lze sázet i na podzim",
+    "rotation_group": "allium",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "březen–duben",
+        "text": "Cibulky sázejte 15 cm od sebe, špičkou mírně nad zemí."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červen",
+        "text": "Plejte a zalévejte jen v suchu."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červenec–srpen",
+        "text": "Sklízejte, když nať zežloutne a polehne."
+      },
+      {
+        "title": "Sušení",
+        "when": "srpen",
+        "text": "Trsy nechte proschnout na slunci a vzdušně uložte."
+      }
+    ],
+    "tips": [
+      "Šalotka se skladuje déle než cibule.",
+      "Nejlepší sadba jsou středně velké cibulky."
+    ],
+    "growth_stages": [
+      {
+        "name": "Zakořenění",
+        "days": 15
+      },
+      {
+        "name": "Růst natě",
+        "days": 50
+      },
+      {
+        "name": "Tvorba trsu",
+        "days": 40
+      },
+      {
+        "name": "Dozrávání",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 2,
+    "neighbors_good": [
+      228
+    ],
+    "neighbors_bad": [
+      24,
+      77,
+      79,
+      89,
+      97
+    ]
+  },
+  {
+    "crop_pk": 327,
+    "slug": "salvej-lekarska",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalý polokeř s léčivými listy na kloktání i do kuchyně; miluje slunce a sucho.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      6,
+      7,
+      8
+    ],
+    "spacing_cm": 40,
+    "row_spacing_cm": 50,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorná, v holomrazu chránit chvojím",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte 1 cm hluboko do misek nebo kupte sazenici."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen",
+        "text": "Sázejte 40 cm od sebe na slunné, propustné místo."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červenec",
+        "text": "Na jaře zastřihněte o třetinu, zalévejte jen v suchu."
+      },
+      {
+        "title": "Sklizeň a sušení",
+        "when": "květen–září",
+        "text": "Sklízejte listy před kvetením a suště ve stínu."
+      }
+    ],
+    "tips": [
+      "Pravidelný jarní řez brání vyholení keříku.",
+      "Šalvěj odpuzuje bělásky od košťálovin."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 90
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      26,
+      115,
+      120,
+      121,
+      127,
+      148,
+      228,
+      246,
+      380
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 334,
+    "slug": "spenat-sety",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Rychlá jarní a podzimní listová zelenina; v létě vybíhá do květu, proto se seje brzy.",
+    "icon": "leaf",
+    "sow_months": [
+      3,
+      4,
+      8,
+      9
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      10,
+      11
+    ],
+    "care_months": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "drying_months": [],
+    "spacing_cm": 8,
+    "row_spacing_cm": 20,
+    "depth_cm": 2,
+    "frost_hardiness": "Mrazuvzdorný, podzimní výsevy přezimují",
+    "rotation_group": "leafy",
+    "rotation_pause_years": 2,
+    "steps": [
+      {
+        "title": "Jarní výsev",
+        "when": "březen–duben",
+        "text": "Vysévejte 2 cm hluboko do řádků 20 cm, jakmile lze půdu zpracovat."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–květen",
+        "text": "Udržujte vlhko a bez plevele, protrhejte na 8 cm."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–červen",
+        "text": "Sklízejte listy nebo celé rostliny, než začnou vybíhat."
+      },
+      {
+        "title": "Podzimní výsev",
+        "when": "srpen–září",
+        "text": "Pozdní výsev dá sklizeň na podzim a přezimující rostliny na jaře."
+      }
+    ],
+    "tips": [
+      "Letní horko a dlouhý den způsobují vybíhání.",
+      "Špenát je dobrá předplodina před rajčaty a okurkami."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 10
+      },
+      {
+        "name": "Růst listů",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 20
+      }
+    ],
+    "yield_kg_per_m2": 1.5,
+    "neighbors_good": [
+      24,
+      26,
+      77,
+      89,
+      115,
+      120,
+      121,
+      127,
+      148,
+      246,
+      278,
+      282,
+      289,
+      380
+    ],
+    "neighbors_bad": [
+      45,
+      189
+    ]
+  },
+  {
+    "crop_pk": 343,
+    "slug": "stovik-kysely",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá kyselá listová zelenina na polévky a omáčky; první listy už v dubnu.",
+    "icon": "leaf",
+    "sow_months": [
+      4,
+      5,
+      6
+    ],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 1,
+    "frost_hardiness": "Zcela mrazuvzdorný, přezimuje ve volné půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsev",
+        "when": "duben–červen",
+        "text": "Vysévejte 1 cm hluboko do řádků 30 cm."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Zalévejte, květní stvoly odstraňujte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "duben–září",
+        "text": "Otrhávejte mladé listy, starší jsou tuhé."
+      },
+      {
+        "title": "Omlazení",
+        "when": "jaro",
+        "text": "Každé 3–4 roky trs rozdělte."
+      }
+    ],
+    "tips": [
+      "Obsahuje kyselinu šťavelovou – jezte s mírou.",
+      "Odstraňováním květů prodloužíte sklizeň listů."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 15
+      },
+      {
+        "name": "Růst listů",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 130
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 349,
+    "slug": "topinambur",
+    "app_category": "vegetable",
+    "difficulty": "easy",
+    "short_description": "Vytrvalá hlíznatá zelenina s vysokými slunečnicovými květy; velmi nenáročná, ale šíří se.",
+    "icon": "potato",
+    "sow_months": [
+      3,
+      4,
+      10
+    ],
+    "harvest_months": [
+      10,
+      11,
+      3
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "drying_months": [],
+    "spacing_cm": 40,
+    "row_spacing_cm": 70,
+    "depth_cm": 10,
+    "frost_hardiness": "Zcela mrazuvzdorný, hlízy přezimují v půdě",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Výsadba",
+        "when": "březen–duben",
+        "text": "Hlízy sázejte 10 cm hluboko, 40 cm od sebe."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Přihrňte a vysoké lodyhy případně opřete."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "říjen–březen",
+        "text": "Hlízy vyrývejte podle potřeby, v půdě vydrží celou zimu."
+      },
+      {
+        "title": "Omezení šíření",
+        "when": "podzim",
+        "text": "Vyberte všechny hlízy, nebo pěstujte na vyhrazeném místě."
+      }
+    ],
+    "tips": [
+      "Vhodný i jako zástěna nebo větrolam.",
+      "Hlízy se rychle vysušují – skladujte ve vlhkém písku."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 100
+      },
+      {
+        "name": "Kvetení",
+        "days": 30
+      },
+      {
+        "name": "Tvorba hlíz",
+        "days": 40
+      }
+    ],
+    "yield_kg_per_m2": 3,
+    "neighbors_good": [],
+    "neighbors_bad": [
+      25
+    ]
+  },
+  {
+    "crop_pk": 358,
+    "slug": "tymian-obecny",
+    "app_category": "herb",
+    "difficulty": "easy",
+    "short_description": "Vytrvalý polokeřík na slunné a suché místo; listy do masa, nálevů i čaje.",
+    "icon": "herb",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "drying_months": [
+      6,
+      7,
+      8
+    ],
+    "spacing_cm": 25,
+    "row_spacing_cm": 30,
+    "depth_cm": 0,
+    "frost_hardiness": "Mrazuvzdorný, v holomrazu mírně chránit chvojím",
+    "rotation_group": "perennial",
+    "rotation_pause_years": 0,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte na povrch, nebo kupte sazenice."
+      },
+      {
+        "title": "Výsadba",
+        "when": "květen",
+        "text": "Sázejte 25 cm od sebe do propustné, i chudé půdy."
+      },
+      {
+        "title": "Péče",
+        "when": "duben–červenec",
+        "text": "Zalévejte jen v dlouhém suchu, po odkvětu zastřihněte."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "květen–září",
+        "text": "Stříhejte vrcholky výhonů před kvetením a suště."
+      }
+    ],
+    "tips": [
+      "Přemokření mu škodí víc než mráz.",
+      "Každé 3–4 roky ho omlaďte řízky."
+    ],
+    "growth_stages": [
+      {
+        "name": "Rašení",
+        "days": 20
+      },
+      {
+        "name": "Růst",
+        "days": 40
+      },
+      {
+        "name": "Kvetení",
+        "days": 30
+      },
+      {
+        "name": "Sklizňová fáze",
+        "days": 90
+      }
+    ],
+    "yield_kg_per_m2": null,
+    "neighbors_good": [
+      26,
+      115,
+      120,
+      121,
+      127,
+      148,
+      246,
+      380
+    ],
+    "neighbors_bad": []
+  },
+  {
+    "crop_pk": 380,
+    "slug": "zeli-hlavkove",
+    "app_category": "vegetable",
+    "difficulty": "medium",
+    "short_description": "Rané i pozdní zelí na kysání – předpěstovaná sadba, sklizeň od léta do podzimu.",
+    "icon": "cabbage",
+    "sow_months": [
+      3,
+      4,
+      5
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "drying_months": [],
+    "spacing_cm": 50,
+    "row_spacing_cm": 60,
+    "depth_cm": 1,
+    "frost_hardiness": "Mrazuvzdorné, pozdní odrůdy snesou i slabé podzimní mrazy",
+    "rotation_group": "brassica",
+    "rotation_pause_years": 4,
+    "steps": [
+      {
+        "title": "Předpěstování",
+        "when": "březen–duben",
+        "text": "Vysévejte do misek nebo pařeniště; rané odrůdy už v březnu."
+      },
+      {
+        "title": "Výsadba",
+        "when": "duben–květen",
+        "text": "Sázejte 50 × 60 cm do hnojené, vápnité půdy, po první list."
+      },
+      {
+        "title": "Péče",
+        "when": "květen–srpen",
+        "text": "Přihrnujte, zalévejte vydatně a kontrolujte housenky běláska."
+      },
+      {
+        "title": "Ochrana",
+        "when": "červen–srpen",
+        "text": "Jemná síť nebo textilie zabrání běláskům a květilkám."
+      },
+      {
+        "title": "Sklizeň",
+        "when": "červen–listopad",
+        "text": "Raná zelí v létě, pozdní na kysání v září a říjnu."
+      }
+    ],
+    "tips": [
+      "Kopr a celer v blízkosti mátou škůdce.",
+      "Košťáloviny pěstujte na stejném místě nejdříve za 4 roky kvůli nádorovitosti."
+    ],
+    "growth_stages": [
+      {
+        "name": "Klíčení",
+        "days": 6
+      },
+      {
+        "name": "Sazenice",
+        "days": 35
+      },
+      {
+        "name": "Růst listů",
+        "days": 45
+      },
+      {
+        "name": "Tvorba hlávky",
+        "days": 50
+      }
+    ],
+    "yield_kg_per_m2": 5,
+    "neighbors_good": [
+      25,
+      30,
+      32,
+      45,
+      77,
+      82,
+      89,
+      134,
+      193,
+      230,
+      278,
+      299,
+      327,
+      334,
+      358
+    ],
+    "neighbors_bad": []
+  }
+]

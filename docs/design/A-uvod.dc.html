@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – zahrádkářský deník a plánovač</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FFFFFF">
+
+<header style="border-bottom: 1px solid #E2EBE3; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="A-uvod.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2E7D32"></rect><path d="M10 22c0-7 5-12 13-12 0 8-5 13-12 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 23l7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span>
+</a>
+<nav aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#funkce" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Funkce</a>
+<a href="#jak" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Jak to funguje</a>
+<a href="#planovac" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Plánovač</a>
+<a href="#plodiny" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #3D4D40; font-weight: 500; font-size: 15px; text-decoration: none">Plodiny</a>
+</nav>
+<div style="display: flex; gap: 8px">
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; color: #1F5F24; font-weight: 700; font-size: 15px; text-decoration: none">Přihlásit se</a>
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #2E7D32; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none">Vytvořit účet</a>
+</div>
+</div>
+</header>
+
+<section aria-labelledby="hero-h" style="background: #FAFCFA">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Dnes je neděle 29. listopadu · svátek má Zina</span>
+<h1 id="hero-h" style="margin: 0; font-size: clamp(36px, 5vw, 58px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em">Váš zahrádkářský deník, plánovač a kalendář <span style="color: #2E7D32">v jednom</span></h1>
+<p style="margin: 0; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: #3D4D40; max-width: 52ch">Zakreslete si zahradu, zapisujte, co jste zasadili a sklidili, a každý den dostanete doporučené práce podle počasí a sezóny.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Vytvořit účet</a>
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #C9D6CB; background: #FFFFFF; color: #17251A; font-weight: 700; font-size: 16px; text-decoration: none">Pokračovat přes Google</a>
+</div>
+<span style="font-size: 14px; color: #5B6B5E">Stačí e-mail, nebo se přihlaste svým účtem Google.</span>
+</div>
+
+<div aria-hidden="true" style="flex: 1 1 440px; position: relative; min-height: 420px">
+<div style="position: absolute; inset: 0 40px 40px 0; border-radius: 22px; background: #FFFFFF; border: 1px solid #E2EBE3; box-shadow: 0 24px 60px rgba(23,37,26,0.10); padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 800">Dobré ráno, Jano</span><span style="font-size: 13px; font-weight: 600; color: #2E7D32">Ne 29. 11.</span></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(6, 26px); gap: 4px; padding: 10px; border-radius: 12px; background: #F2F7F1">
+<span style="grid-column: 1 / 5; grid-row: 1 / 3; border-radius: 6px; background: #9FD0A3"></span>
+<span style="grid-column: 5 / 7; grid-row: 1 / 3; border-radius: 6px; background: #B5DCB4"></span>
+<span style="grid-column: 7 / 10; grid-row: 1 / 3; border-radius: 6px; background: #A9D5AC"></span>
+<span style="grid-column: 10 / 13; grid-row: 1 / 3; border-radius: 6px; background: #EAD9BC; border: 2px solid #A9875A"></span>
+<span style="grid-column: 1 / 13; grid-row: 3 / 4; background: #E8E1D3; margin: 6px 0"></span>
+<span style="grid-column: 1 / 4; grid-row: 4 / 6; border-radius: 6px; background: #7FBF84"></span>
+<span style="grid-column: 5 / 9; grid-row: 4 / 7; border-radius: 6px; background: #C4E2F3; border: 2px solid #6FA8CC"></span>
+<span style="grid-column: 9 / 12; grid-row: 4 / 7; border-radius: 6px; background: #E3EFE4; border: 2px solid #9DBFA2"></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Doporučeno na dnes</span>
+<span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><span style="width: 18px; height: 18px; border-radius: 6px; background: #2E7D32"></span><span style="text-decoration: line-through; color: #5B6B5E">Shrabat listí na kompost</span></span>
+<span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><span style="width: 18px; height: 18px; border-radius: 6px; border: 2px solid #A9BDAC; box-sizing: border-box"></span>Zakrýt jahodník textilií</span>
+<span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><span style="width: 18px; height: 18px; border-radius: 6px; border: 2px solid #A9BDAC; box-sizing: border-box"></span>Přihrnout zeminu k růžím</span>
+</div>
+</div>
+<div style="position: absolute; right: 0; bottom: 0; width: 230px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2EBE3; box-shadow: 0 16px 40px rgba(23,37,26,0.12); display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #2E7D32">Počasí na týden</span>
+<span style="font-size: 30px; font-weight: 800; line-height: 1">4 °C</span>
+<span style="padding: 8px 10px; border-radius: 10px; background: #FFF4E5; color: #6B3A00; font-size: 13px; font-weight: 600">Mráz v úterý až −4 °C</span>
+</div>
+<div style="position: absolute; right: 70px; top: -14px; padding: 10px 14px; border-radius: 14px; background: #2E7D32; color: #FFFFFF; font-size: 13px; font-weight: 700; box-shadow: 0 10px 24px rgba(46,125,50,0.3)">Zápis uložen do deníku</div>
+</div>
+</div>
+</section>
+
+<section id="funkce" aria-labelledby="f-h" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<span style="font-size: 14px; font-weight: 700; color: #2E7D32; text-transform: uppercase; letter-spacing: 0.06em">Funkce</span>
+<h2 id="f-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15">Všechno, co na zahradě potřebujete, na jednom místě</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+<article style="padding: 22px; border-radius: 18px; border: 1px solid #E2EBE3; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #EEF6EF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">{{ f.title }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4D40">{{ f.text }}</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="jak" aria-labelledby="j-h" style="background: #FAFCFA; border-top: 1px solid #E2EBE3; border-bottom: 1px solid #E2EBE3">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 32px">
+<h2 id="j-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em">Jak to funguje</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><strong style="font-size: 19px">Založte si účet</strong><span style="font-size: 15px; line-height: 1.6; color: #3D4D40">E-mailem, nebo jedním klepnutím přes účet Google.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><strong style="font-size: 19px">Zakreslete zahradu</strong><span style="font-size: 15px; line-height: 1.6; color: #3D4D40">Záhony, skleník, altán i bazén. Průvodce vás provede krok za krokem.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><strong style="font-size: 19px">Pěstujte a zapisujte</strong><span style="font-size: 15px; line-height: 1.6; color: #3D4D40">Každý den doporučené práce, upozornění na mráz a deník, který si pamatuje za vás.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="planovac" aria-labelledby="p-h" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div aria-hidden="true" style="flex: 1 1 440px; padding: 22px; border-radius: 22px; background: #F2F7F1; border: 1px solid #DCE9DD; perspective: 1200px">
+<div style="aspect-ratio: 12 / 8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 0; background-color: #FAFCFA; background-image: linear-gradient(#DFEAE0 1px, transparent 1px), linear-gradient(90deg, #DFEAE0 1px, transparent 1px); background-size: calc(100% / 12) calc(100% / 8); border: 2px solid #B9D3BC; border-radius: 8px; transform: rotateX(48deg) rotateZ(-24deg) scale(0.86); box-shadow: 14px 14px 0 #C9DDCB">
+<span style="grid-column: 1 / 5; grid-row: 1 / 3; margin: 4px; border-radius: 6px; background: #9FD0A3; box-shadow: 6px 6px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 5 / 7; grid-row: 1 / 3; margin: 4px; border-radius: 6px; background: #B5DCB4; box-shadow: 6px 6px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 7 / 10; grid-row: 1 / 3; margin: 4px; border-radius: 6px; background: #A9D5AC; box-shadow: 6px 6px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 10 / 13; grid-row: 1 / 3; margin: 4px; border-radius: 6px; background: #EAD9BC; border: 2px solid #A9875A; box-shadow: 16px 16px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 1 / 13; grid-row: 3 / 4; margin: 8px 0; background: #E8E1D3"></span>
+<span style="grid-column: 1 / 4; grid-row: 4 / 6; margin: 4px; border-radius: 6px; background: #7FBF84; box-shadow: 6px 6px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 4 / 8; grid-row: 5 / 8; margin: 4px; border-radius: 6px; background: #C4E2F3; border: 3px solid #6FA8CC"></span>
+<span style="grid-column: 9 / 12; grid-row: 4 / 7; margin: 4px; border-radius: 6px; background: #E3EFE4; border: 2px solid #9DBFA2; box-shadow: 12px 12px 0 rgba(40,70,45,0.35)"></span>
+<span style="grid-column: 1 / 3; grid-row: 7 / 9; margin: 4px; border-radius: 50%; background: #C7E0C3; border: 2px dashed #8BB98A; box-shadow: 18px 18px 0 rgba(40,70,45,0.25)"></span>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 700; color: #2E7D32; text-transform: uppercase; letter-spacing: 0.06em">Plánovač zahrady</span>
+<h2 id="p-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15">Celá zahrada ve 2D i 3D</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Záhony, skleník, altán, bazén, jezírko a další objekty</li>
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Upozornění na plodiny, které si v sousedství nesedí</li>
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Střídání plodin s doporučením na další rok</li>
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Pohled na zahradu v každém ročním období</li>
+</ul>
+</div>
+</section>
+
+<section id="plodiny" aria-labelledby="s-h" style="background: #FAFCFA; border-top: 1px solid #E2EBE3">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h2 id="s-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em">Co dělat na zahradě teď</h2>
+<span style="font-size: 15px; color: #5B6B5E">Listopad 2026</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<article style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #DCEEDD; color: #1F5F24; font-size: 12px; font-weight: 700">Sázet</span><strong style="font-size: 18px">Česnek ozimý</strong><span style="font-size: 15px; line-height: 1.55; color: #3D4D40">Poslední šance zasadit stroužky, než zamrzne půda.</span></article>
+<article style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #FCE7D4; color: #7A3A0B; font-size: 12px; font-weight: 700">Sklízet</span><strong style="font-size: 18px">Kapusta kadeřavá</strong><span style="font-size: 15px; line-height: 1.55; color: #3D4D40">Po mrazíku zesládne. Sklízejte postupně od spodních listů.</span></article>
+<article style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #DCE8F5; color: #1D4A7A; font-size: 12px; font-weight: 700">Péče</span><strong style="font-size: 18px">Ochrana před mrazem</strong><span style="font-size: 15px; line-height: 1.55; color: #3D4D40">Přihrňte zeminu k růžím a jahodník zakryjte chvojím.</span></article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cta-h" style="padding: 0 clamp(16px, 3vw, 32px) clamp(48px, 6vw, 80px); background: #FAFCFA">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 56px); border-radius: 26px; background: #2E7D32; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+<h2 id="cta-h" style="margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em">Začněte svůj zahrádkářský deník</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #E2F2E3">Zima je ideální čas zakreslit zahradu a naplánovat jaro.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #FFFFFF; color: #1F5F24; font-weight: 800; font-size: 16px; text-decoration: none">Vytvořit účet</a>
+<a href="A-prihlaseni.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Pokračovat přes Google</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E2EBE3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #5B6B5E">
+<span style="font-weight: 800; color: #2E7D32">ZahradniCzech</span>
+<nav aria-label="Patička" style="display: flex; flex-wrap: wrap; gap: 18px">
+<a href="#" style="color: #3D4D40; text-decoration: none">O aplikaci</a>
+<a href="#" style="color: #3D4D40; text-decoration: none">Ochrana osobních údajů</a>
+<a href="#" style="color: #3D4D40; text-decoration: none">Podmínky užívání</a>
+<a href="#" style="color: #3D4D40; text-decoration: none">Kontakt</a>
+</nav>
+<span>© 2026 ZahradniCzech</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const features = [
+      ['M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', 'Zahrádkářský deník', 'Zápisy s fotkami a počasím. Uvidíte, co jste dělali před rokem, a kolik jste sklidili.'],
+      ['M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', 'Plánovač 2D a 3D', 'Zakreslete záhony i objekty a prohlédněte si zahradu v prostoru.'],
+      ['M5 12.5l4.5 4.5L19 7', 'Doporučené úkoly', 'Každý den seznam prací podle sezóny, počasí a toho, co pěstujete.'],
+      ['M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18z', 'Počasí a upozornění', 'Předpověď na týden a včasné varování před mrazem, suchem nebo bouřkou.'],
+      ['M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z', 'Katalog plodin', 'Termíny výsevu a sklizně, spon, sousedé, choroby a osvědčené triky.'],
+      ['M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', 'Kalendář se svátky', 'Datum, svátek a zahradní práce na každý den v roce.']
+    ].map(f => ({ icon: f[0], title: f[1], text: f[2] }));
+    return { features };
+  }
+}
+</script>
+</body>
+</html>

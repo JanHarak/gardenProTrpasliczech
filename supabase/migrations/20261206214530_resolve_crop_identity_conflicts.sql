@@ -1,0 +1,12 @@
+alter table encyclopedia.crops add column canonical_crop_pk bigint references encyclopedia.crops(crop_pk), add constraint crop_not_self_alias check(canonical_crop_pk is distinct from crop_pk);
+update encyclopedia.crops set canonical_crop_pk=183 where crop_pk=184;
+update encyclopedia.crops set canonical_crop_pk=218 where crop_pk=219;
+create unique index crops_active_legacy_id_unique on encyclopedia.crops(legacy_id) where canonical_crop_pk is null;
+update encyclopedia.sources set crop_pk=183 where crop_pk is null and legacy_id='ZEL-289';
+update encyclopedia.sources set crop_pk=218 where crop_pk is null and id in (1913,1914);
+update encyclopedia.sources set crop_pk=216 where crop_pk is null and id in (1919,1920);
+update encyclopedia.research_queue set crop_pk=183 where crop_pk is null and czech_name='Lžičník dánský';
+update encyclopedia.research_queue set crop_pk=218 where crop_pk is null and czech_name='Mléč zelinný';
+update encyclopedia.migration_issues set status='resolved',details=details||'; canonical crop 183; original rows retained' where legacy_id='ZEL-289';
+update encyclopedia.migration_issues set status='partial',details=details||'; canonical crops 216 and 218; two genus-level sources remain unresolved' where legacy_id='ZEL-290';
+create view encyclopedia.active_crops with (security_invoker=true) as select * from encyclopedia.crops where canonical_crop_pk is null;;

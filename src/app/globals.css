@@ -1,26 +1,360 @@
 @import "tailwindcss";
 
+/*
+ * GardenPro Trpasliczech design tokens (docs/podklady.md, "Design systém").
+ * Light values on :root, dark values on [data-theme="dark"] and on
+ * prefers-color-scheme: dark when the user keeps the "system" theme.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #2e7d32;
+  --color-primary-dark: #1f5f24;
+  --color-primary-tint: #eef6ef;
+  --color-on-primary: #ffffff;
+  --color-ink: #17251a;
+  --color-ink-soft: #3d4d40;
+  --color-muted: #5b6b5e;
+  --color-border: #e2ebe3;
+  --color-border-strong: #d5e2d7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6faf6;
+  --color-background: #fafcfa;
+  --color-segment: #f2f6f2;
+  --color-warning-bg: #fff4e5;
+  --color-warning-border: #f5d9ae;
+  --color-warning-text: #6b3a00;
+  --color-danger: #9a3412;
+  --color-holiday: #c25e00;
+  --color-frost: #1f5fa8;
+  --color-switch-off: #c9d6cb;
+  --color-checkbox: #a9bdac;
+  --color-tip-bg: #2e7d32;
+  --color-tip-label: #d7eed9;
+  --color-tip-text: #e9f5ea;
+
+  /* task / journal type pairs: background / text */
+  --type-sow-bg: #e9f5d8;
+  --type-sow-fg: #3f6212;
+  --type-harvest-bg: #fce7d4;
+  --type-harvest-fg: #7a3a0b;
+  --type-care-bg: #dce8f5;
+  --type-care-fg: #1d4a7a;
+  --type-observe-bg: #ece4f6;
+  --type-observe-fg: #4e3380;
+  --type-work-bg: #e3f1e4;
+  --type-work-fg: #1f5f24;
+
+  --font-scale: 1;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+  --color-primary: #5dbb63;
+  --color-primary-dark: #8fd694;
+  --color-primary-tint: #1e3a24;
+  --color-on-primary: #0f1712;
+  --color-ink: #e6eee7;
+  --color-ink-soft: #c9d6cb;
+  --color-muted: #9fb2a4;
+  --color-border: #2a3a2f;
+  --color-border-strong: #34473a;
+  --color-surface: #16201a;
+  --color-surface-alt: #1b271f;
+  --color-background: #0f1712;
+  --color-segment: #1b271f;
+  --color-warning-bg: #3a2a12;
+  --color-warning-border: #5a4320;
+  --color-warning-text: #f5c98a;
+  --color-danger: #f08a65;
+  --color-holiday: #f0a165;
+  --color-frost: #7fb3f0;
+  --color-switch-off: #3d5243;
+  --color-checkbox: #5f7564;
+  --color-tip-bg: #1e3a24;
+  --color-tip-label: #9fd3a3;
+  --color-tip-text: #d5e8d7;
+  --type-sow-bg: #2c3a1a;
+  --type-sow-fg: #cde8a6;
+  --type-harvest-bg: #40291a;
+  --type-harvest-fg: #f6c9a1;
+  --type-care-bg: #1d2f44;
+  --type-care-fg: #b3d0f0;
+  --type-observe-bg: #2f2442;
+  --type-observe-fg: #d6c5f0;
+  --type-work-bg: #1e3a24;
+  --type-work-fg: #b9e3bc;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --color-primary: #5dbb63;
+    --color-primary-dark: #8fd694;
+    --color-primary-tint: #1e3a24;
+    --color-on-primary: #0f1712;
+    --color-ink: #e6eee7;
+    --color-ink-soft: #c9d6cb;
+    --color-muted: #9fb2a4;
+    --color-border: #2a3a2f;
+    --color-border-strong: #34473a;
+    --color-surface: #16201a;
+    --color-surface-alt: #1b271f;
+    --color-background: #0f1712;
+    --color-segment: #1b271f;
+    --color-warning-bg: #3a2a12;
+    --color-warning-border: #5a4320;
+    --color-warning-text: #f5c98a;
+    --color-danger: #f08a65;
+    --color-holiday: #f0a165;
+    --color-frost: #7fb3f0;
+    --color-switch-off: #3d5243;
+    --color-checkbox: #5f7564;
+    --color-tip-bg: #1e3a24;
+    --color-tip-label: #9fd3a3;
+    --color-tip-text: #d5e8d7;
+    --type-sow-bg: #2c3a1a;
+    --type-sow-fg: #cde8a6;
+    --type-harvest-bg: #40291a;
+    --type-harvest-fg: #f6c9a1;
+    --type-care-bg: #1d2f44;
+    --type-care-fg: #b3d0f0;
+    --type-observe-bg: #2f2442;
+    --type-observe-fg: #d6c5f0;
+    --type-work-bg: #1e3a24;
+    --type-work-fg: #b9e3bc;
+    color-scheme: dark;
   }
 }
 
+:root[data-font="large"] {
+  --font-scale: 1.125;
+}
+:root[data-font="xlarge"] {
+  --font-scale: 1.25;
+}
+
+/* Tailwind utilities map onto the tokens: bg-surface, text-muted, border-border … */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-tint: var(--color-primary-tint);
+  --color-on-primary: var(--color-on-primary);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-background: var(--color-background);
+  --color-segment: var(--color-segment);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-warning-border: var(--color-warning-border);
+  --color-warning-text: var(--color-warning-text);
+  --color-danger: var(--color-danger);
+  --color-holiday: var(--color-holiday);
+  --color-frost: var(--color-frost);
+  --color-switch-off: var(--color-switch-off);
+  --color-checkbox: var(--color-checkbox);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+html {
+  font-size: calc(100% * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* In a layer so .btn-* (components) and utilities can override link colours */
+@layer base {
+  a {
+    color: var(--color-primary);
+  }
+  a:hover {
+    color: var(--color-primary-dark);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Shared component classes (see src/components/ui) */
+@layer components {
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .page-title {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  .caption {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    color: var(--color-on-primary);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-color: var(--color-border-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-primary);
+  }
+  .btn-danger {
+    background: var(--color-surface);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 15px;
+  }
+  textarea.input {
+    padding: 12px 14px;
+    min-height: 96px;
+    resize: vertical;
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .field-error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--color-danger);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Bottom bars: a little breathing room plus the iPhone home-indicator inset */
+.pb-safe {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+/* Print (journal / export "save as PDF"): hide the app shell navigation */
+@media print {
+  nav,
+  aside,
+  [data-print="hide"] {
+    display: none !important;
+  }
+  main {
+    padding-bottom: 0 !important;
+  }
+  .card {
+    break-inside: avoid;
+  }
 }

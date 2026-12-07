@@ -1,0 +1,1 @@
+-- App seed data (name days, holidays, tips) is added by later migrations/seeds.

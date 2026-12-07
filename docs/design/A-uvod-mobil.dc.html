@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, úvod</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2EBE3">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2E7D32"></rect><path d="M10 22c0-7 5-12 13-12 0 8-5 13-12 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 23l7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #2E7D32">ZahradniCzech</span></span>
+<a href="A-prihlaseni-mobil.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-weight: 700; font-size: 15px; text-decoration: none">Přihlásit</a>
+</header>
+
+<div style="flex: 1; overflow: auto">
+<section aria-labelledby="mh-h" style="padding: 24px 20px 28px; background: #FAFCFA; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 12px; font-weight: 600">Ne 29. 11. · svátek má Zina</span>
+<h1 id="mh-h" style="margin: 0; font-size: 34px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em">Zahrádkářský deník, plánovač a kalendář <span style="color: #2E7D32">v jednom</span></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4D40">Zakreslete zahradu, zapisujte, co jste zasadili, a každý den dostanete doporučené práce.</p>
+<div aria-hidden="true" style="padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2EBE3; box-shadow: 0 14px 34px rgba(23,37,26,0.08); display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(5, 18px); gap: 3px; padding: 8px; border-radius: 10px; background: #F2F7F1">
+<span style="grid-column: 1 / 5; grid-row: 1 / 3; border-radius: 4px; background: #9FD0A3"></span>
+<span style="grid-column: 5 / 8; grid-row: 1 / 3; border-radius: 4px; background: #B5DCB4"></span>
+<span style="grid-column: 8 / 13; grid-row: 1 / 3; border-radius: 4px; background: #EAD9BC; border: 2px solid #A9875A"></span>
+<span style="grid-column: 1 / 13; grid-row: 3 / 4; background: #E8E1D3; margin: 4px 0"></span>
+<span style="grid-column: 1 / 5; grid-row: 4 / 6; border-radius: 4px; background: #7FBF84"></span>
+<span style="grid-column: 6 / 13; grid-row: 4 / 6; border-radius: 4px; background: #C4E2F3; border: 2px solid #6FA8CC"></span>
+</div>
+<span style="padding: 8px 10px; border-radius: 10px; background: #FFF4E5; color: #6B3A00; font-size: 13px; font-weight: 600">Mráz v úterý až −4 °C: zakryjte jahodník</span>
+</div>
+</section>
+
+<section aria-labelledby="mf-h" style="padding: 26px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="mf-h" style="margin: 0; font-size: 22px; font-weight: 800">Co v aplikaci najdete</h2>
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #EEF6EF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{ f.title }}</strong><span style="font-size: 14px; line-height: 1.45; color: #3D4D40">{{ f.text }}</span></span>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="mn-h" style="padding: 22px 20px 26px; background: #FAFCFA; border-top: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 10px">
+<h2 id="mn-h" style="margin: 0; font-size: 20px; font-weight: 800">Teď v listopadu</h2>
+<div style="padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2EBE3"><span style="font-size: 12px; font-weight: 700; color: #1F5F24">Sázet</span><br><strong style="font-size: 15px">Česnek ozimý</strong></div>
+<div style="padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2EBE3"><span style="font-size: 12px; font-weight: 700; color: #7A3A0B">Sklízet</span><br><strong style="font-size: 15px">Kapusta kadeřavá</strong></div>
+</section>
+</div>
+
+<div style="flex: none; padding: 12px 18px 18px; border-top: 1px solid #E2EBE3; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<a href="A-prihlaseni-mobil.dc.html" style="display: flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">Vytvořit účet</a>
+<a href="A-prihlaseni-mobil.dc.html" style="display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 12px; border: 1px solid #C9D6CB; color: #17251A; font-weight: 700; font-size: 15px; text-decoration: none">Pokračovat přes Google</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const features = [
+      ['M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', 'Deník', 'Zápisy s fotkou a počasím, co jste dělali před rokem.'],
+      ['M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', 'Plánovač 2D a 3D', 'Záhony, skleník, altán i bazén.'],
+      ['M5 12.5l4.5 4.5L19 7', 'Úkoly na dnes', 'Doporučené práce podle sezóny a počasí.'],
+      ['M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18z', 'Počasí a upozornění', 'Předpověď na týden a varování před mrazem.'],
+      ['M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z', 'Katalog plodin', 'Výsev, sklizeň, sousedé a triky.']
+    ].map(f => ({ icon: f[0], title: f[1], text: f[2] }));
+    return { features };
+  }
+}
+</script>
+</body>
+</html>

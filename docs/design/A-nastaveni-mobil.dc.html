@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, nastavení</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden">
+<header style="flex: none; padding: 10px 12px; min-height: 64px; box-sizing: border-box; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; align-items: center; gap: 4px">
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ backToList }}" aria-label="Zpět na nastavení" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+<h1 style="margin: 0 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">{{ secTitle }}</h1>
+</header>
+<div style="flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openProfile }}" style="display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; font: inherit; color: #17251A; text-align: left; cursor: pointer">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">{{ initials }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><strong style="font-size: 17px">{{ fullName }}</strong><span style="font-size: 13px; color: #5B6B5E; overflow: hidden; text-overflow: ellipsis">{{ email }}</span><span style="font-size: 13px; font-weight: 600; color: #1F5F24">Upravit profil</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+<div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; overflow: hidden; display: flex; flex-direction: column">
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{ s.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 14px; border: 0; border-bottom: 1px solid #EEF2EE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #17251A; text-align: left; cursor: pointer">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #EEF6EF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.icon }}"></path></svg></span>
+<span style="flex: 1">{{ s.label }}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+<div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; overflow: hidden; display: flex; flex-direction: column">
+<a href="A-kalendar-mobil.dc.html" style="display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #EEF2EE; color: #17251A; font-size: 15px; font-weight: 600; text-decoration: none">Kalendář</a>
+<a href="A-pocasi-mobil.dc.html" style="display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #EEF2EE; color: #17251A; font-size: 15px; font-weight: 600; text-decoration: none">Počasí</a>
+<a href="A-tipy-mobil.dc.html" style="display: flex; align-items: center; min-height: 52px; padding: 0 16px; color: #17251A; font-size: 15px; font-weight: 600; text-decoration: none">Tipy a triky</a>
+</div>
+<a href="A-uvod-mobil.dc.html" style="display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 12px; border: 1px solid #D5E2D7; background: #FFFFFF; color: #9A3412; font-weight: 700; font-size: 15px; text-decoration: none">Odhlásit se</a>
+</sc-if>
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+
+
+<sc-if value="{{ secProfil }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="sp-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<span style="width: 80px; height: 80px; border-radius: 50%; background: #2E7D32; color: #FFFFFF; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">{{ initials }}</span>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<h2 id="sp-h" style="margin: 0; font-size: 22px; font-weight: 800">{{ fullName }}</h2>
+<span style="font-size: 14px; color: #5B6B5E">{{ email }}</span>
+<span style="font-size: 13px; color: #1F5F24; font-weight: 600">Zahrádkářkou v aplikaci od listopadu 2026</span>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #17251A; cursor: pointer">Změnit fotku</button>
+</section>
+<section aria-labelledby="sp2-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 16px">
+<h2 id="sp2-h" style="margin: 0; font-size: 17px; font-weight: 700">Osobní údaje</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Jméno<input type="text" value="{{ first }}" onChange="{{ onFirst }}" autocomplete="given-name" style="min-height: 46px; padding: 0 12px; border: 1px solid #D5E2D7; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; color: #17251A; outline-color: #2E7D32"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Příjmení<input type="text" value="{{ last }}" onChange="{{ onLast }}" autocomplete="family-name" style="min-height: 46px; padding: 0 12px; border: 1px solid #D5E2D7; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; color: #17251A; outline-color: #2E7D32"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Přezdívka<input type="text" value="{{ nick }}" onChange="{{ onNick }}" placeholder="Zobrazí se při sdílení zahrady" style="min-height: 46px; padding: 0 12px; border: 1px solid #D5E2D7; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; color: #17251A; outline-color: #2E7D32"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail<input type="email" value="{{ email }}" readonly style="min-height: 46px; padding: 0 12px; border: 1px solid #E2EBE3; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; color: #5B6B5E; background: #F6F8F6"><span style="font-size: 12px; font-weight: 500; color: #5B6B5E">Spravuje váš účet Google</span></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">Zkušenosti s pěstováním</span>
+<div role="radiogroup" aria-label="Zkušenosti" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ levels }}" as="l" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ l.pick }}" aria-checked="{{ l.checked }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ l.bd }}; background: {{ l.bg }}; color: {{ l.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ l.label }}</button></sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ secZahrada }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="sz-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 4px">
+<h2 id="sz-h" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Moje zahrada</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #EEF2EE"><span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #5B6B5E">Poloha pro počasí a upozornění</span><strong style="font-size: 15px">Chotěboř, Kraj Vysočina</strong></span><button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #1F5F24; cursor: pointer">Změnit</button></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #EEF2EE"><span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #5B6B5E">Typ zahrady</span><strong style="font-size: 15px">Zahrada u domu</strong></span><button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #1F5F24; cursor: pointer">Změnit</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid #EEF2EE">
+<span style="font-size: 13px; color: #5B6B5E">Velikost</span>
+<div role="radiogroup" aria-label="Velikost" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ sizes }}" as="z" hint-placeholder-count="4"><button type="button" role="radio" onClick="{{ z.pick }}" aria-checked="{{ z.checked }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ z.bd }}; background: {{ z.bg }}; color: {{ z.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ z.label }}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5B6B5E">Co pěstuji</span><a href="A-plodiny-mobil.dc.html" style="font-size: 14px; font-weight: 700; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center">Upravit</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Česnek</span><span style="padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Kapusta</span><span style="padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Jahody</span><span style="padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Rajče</span><span style="padding: 6px 12px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 600">Mrkev</span></div>
+</div>
+</section>
+<a href="A-pruvodce-mobil.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 16px; background: #EEF6EF; border: 1px solid #D3E6D5; text-decoration: none; color: #17251A"><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Spustit průvodce znovu</strong><span style="font-size: 14px; color: #3D4D40">Projděte nastavení zahrady krok za krokem.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5F24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</sc-if>
+
+<sc-if value="{{ secUpoz }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="su-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column">
+<h2 id="su-h" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Na co upozorňovat</h2>
+<sc-for list="{{ notifs }}" as="n" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF2EE">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ n.label }}</span><span style="font-size: 13px; color: #5B6B5E">{{ n.hint }}</span></span>
+<button type="button" role="switch" onClick="{{ n.toggle }}" aria-checked="{{ n.checked }}" aria-label="{{ n.label }}" style="flex: none; width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{ n.track }}; cursor: pointer; display: flex; justify-content: {{ n.justify }}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span></button>
+</div>
+</sc-for>
+</section>
+<section aria-labelledby="su2-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column">
+<h2 id="su2-h" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Jak a kdy</h2>
+<sc-for list="{{ channels }}" as="n" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF2EE">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ n.label }}</span><span style="font-size: 13px; color: #5B6B5E">{{ n.hint }}</span></span>
+<button type="button" role="switch" onClick="{{ n.toggle }}" aria-checked="{{ n.checked }}" aria-label="{{ n.label }}" style="flex: none; width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{ n.track }}; cursor: pointer; display: flex; justify-content: {{ n.justify }}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span></button>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px">
+<span style="font-size: 14px; font-weight: 600">Denní souhrn v</span>
+<div role="radiogroup" aria-label="Čas souhrnu" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ times }}" as="t" hint-placeholder-count="4"><button type="button" role="radio" onClick="{{ t.pick }}" aria-checked="{{ t.checked }}" style="min-height: 44px; min-width: 72px; padding: 0 14px; border-radius: 10px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ t.label }}</button></sc-for></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ secVzhled }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="sv-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 18px">
+<h2 id="sv-h" style="margin: 0; font-size: 17px; font-weight: 700">Vzhled a jednotky</h2>
+<sc-for list="{{ prefs }}" as="p" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">{{ p.label }}</span>
+<div role="radiogroup" aria-label="{{ p.label }}" style="display: inline-flex; flex-wrap: wrap; align-self: flex-start; padding: 4px; border-radius: 12px; background: #F2F6F2; gap: 2px">
+<sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ o.pick }}" aria-checked="{{ o.checked }}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: {{ o.bg }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 14px; font-weight: 700; color: #17251A; cursor: pointer">{{ o.label }}</button></sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ secUcet }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="sa-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 14px">
+<h2 id="sa-h" style="margin: 0; font-size: 17px; font-weight: 700">Přihlášení</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid #E2EBE3">
+<span style="display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; border: 1.5px dashed #9AAE9D; box-sizing: border-box; flex: none"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 15px">Účet Google</strong><span style="font-size: 13px; color: #5B6B5E">Propojeno · {{ email }}</span></span></span>
+<button type="button" disabled style="min-height: 40px; padding: 0 14px; border: 1px solid #E2EBE3; border-radius: 10px; background: #F6F8F6; font: inherit; font-size: 14px; font-weight: 600; color: #5B6B5E">Odpojit</button>
+</div>
+<span style="font-size: 13px; color: #5B6B5E; margin-top: -6px">Účet Google můžete odpojit, až si nastavíte heslo. Jinak byste se nemohli přihlásit.</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid #E2EBE3">
+<span style="display: flex; flex-direction: column"><strong style="font-size: 15px">Heslo</strong><span style="font-size: 13px; color: #5B6B5E">Zatím nemáte, přihlašujete se přes Google</span></span>
+<button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #1F5F24; cursor: pointer">Nastavit heslo</button>
+</div>
+</section>
+<section aria-labelledby="sa2-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column">
+<h2 id="sa2-h" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Přihlášená zařízení</h2>
+<sc-for list="{{ devices }}" as="d" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF2EE">
+<span style="display: flex; flex-direction: column"><strong style="font-size: 15px">{{ d.name }}</strong><span style="font-size: 13px; color: #5B6B5E">{{ d.meta }}</span></span>
+<sc-if value="{{ d.current }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #1F5F24">Toto zařízení</span></sc-if>
+<sc-if value="{{ d.other }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ d.remove }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #17251A; cursor: pointer">Odhlásit</button></sc-if>
+</div>
+</sc-for>
+<a href="A-uvod-mobil.dc.html" style="align-self: flex-start; margin-top: 14px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D5E2D7; color: #17251A; font-weight: 700; font-size: 14px; text-decoration: none">Odhlásit se</a>
+</section>
+</sc-if>
+
+<sc-if value="{{ secData }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="sd-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 12px">
+<h2 id="sd-h" style="margin: 0; font-size: 17px; font-weight: 700">Vaše data</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3D4D40">Deník, plán zahrady i sklizeň patří vám. Kdykoli si je stáhněte.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #1F5F24; cursor: pointer">Stáhnout deník (PDF)</button><button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #1F5F24; cursor: pointer">Exportovat vše (CSV)</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #EEF2EE">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Sdílet zahradu odkazem</span><span style="font-size: 13px; color: #5B6B5E">Kdo má odkaz, uvidí plán zahrady, ne váš deník</span></span>
+<button type="button" role="switch" onClick="{{ toggleShare }}" aria-checked="{{ shareChecked }}" aria-label="Sdílet zahradu odkazem" style="flex: none; width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{ shareTrack }}; cursor: pointer; display: flex; justify-content: {{ shareJustify }}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span></button>
+</div>
+<sc-if value="{{ share }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #F6FAF6; font-size: 14px"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #3D4D40">zahradniczech.cz/z/jana-chotebor</span><button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #2E7D32; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Kopírovat</button></div></sc-if>
+</section>
+<section aria-labelledby="sd2-h" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F0C9A8; display: flex; flex-direction: column; gap: 12px">
+<h2 id="sd2-h" style="margin: 0; font-size: 17px; font-weight: 700; color: #9A3412">Smazat účet</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3D4D40">Trvale smaže deník, plán zahrady, fotky a nastavení. Tuto akci nelze vrátit.</p>
+<sc-if value="{{ delAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askDelete }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #F0C9A8; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #9A3412; cursor: pointer">Smazat účet</button></sc-if>
+<sc-if value="{{ delConfirm }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 14px; border-radius: 12px; background: #FFF4EC; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 15px; color: #7C2D12">Opravdu chcete účet smazat?</strong>
+<span style="font-size: 14px; color: #7C2D12">Doporučujeme nejdřív stáhnout deník.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="A-uvod-mobil.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #9A3412; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Ano, smazat trvale</a><button type="button" onClick="{{ cancelDelete }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #D5E2D7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #17251A; cursor: pointer">Ponechat účet</button></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #17251A; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 600">Máte neuložené změny</span>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ discard }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #5B6B5E; border-radius: 10px; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: #FFFFFF; cursor: pointer">Zrušit</button><button type="button" onClick="{{ save }}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; color: #1F5F24; cursor: pointer">Uložit</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span role="status" style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 700">Změny jsou uložené</span></sc-if>
+</sc-if>
+</div>
+<nav aria-label="Hlavní menu" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="A-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const profile = { first: 'Jana', last: 'Nováková', nick: '', level: 'umim' };
+    this.state = {
+      sec: 'list', profile, savedProfile: profile, saved: false, size: '50–200 m²',
+      notifs: { mraz: true, sucho: true, bourky: true, ukoly: true, svatek: false },
+      channels: { push: true, mail: false, quiet: true }, time: '7:00',
+      prefs: { motiv: 'Světlý', pismo: 'Normální', teplota: '°C', tyden: 'Pondělí' },
+      devices: [{ id: 1, name: 'Chrome, Windows', meta: 'Chotěboř · právě teď', current: true }, { id: 2, name: 'iPhone', meta: 'Chotěboř · aplikace, včera 18:40', current: false }, { id: 3, name: 'Safari, iPad', meta: 'Havlíčkův Brod · 12. 11.', current: false }],
+      share: false, del: false
+    };
+  }
+  renderVals() {
+    const st = this.state; const p = st.profile;
+    const secDefs = [['profil', 'Profil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6'], ['zahrada', 'Moje zahrada', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'], ['upoz', 'Upozornění', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'], ['vzhled', 'Vzhled a jednotky', 'M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-2 0-3 3 0 4-1 2-3 2-4a8 8 0 0 0-8-8zM7.5 11.5h.01M12 7.5h.01M16.5 11.5h.01'], ['ucet', 'Účet a zabezpečení', 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'], ['data', 'Data a soukromí', 'M12 3c4.4 0 8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6c0-1.7 3.6-3 8-3zM4 6c0 1.7 3.6 3 8 3s8-1.3 8-3M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3']];
+    const sections = secDefs.map(s => { const on = st.sec === s[0]; return { label: s[1], icon: s[2], current: on ? 'page' : 'false', bg: on ? '#EEF6EF' : 'transparent', fg: on ? '#1F5F24' : '#3D4D40', fw: on ? 700 : 500, pick: () => this.setState({ sec: s[0], saved: false, del: false }) }; });
+    const pill = (on) => ({ bd: on ? '#2E7D32' : '#D5E2D7', bg: on ? '#2E7D32' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4D40' });
+    const setP = (k) => (e) => this.setState({ profile: Object.assign({}, p, { [k]: e.target.value }), saved: false });
+    const levels = [['zacinam', 'Začínám'], ['umim', 'Něco už umím'], ['zkuseny', 'Zkušený zahrádkář']].map(l => Object.assign({ label: l[1], checked: p.level === l[0] ? 'true' : 'false', pick: () => this.setState({ profile: Object.assign({}, p, { level: l[0] }), saved: false }) }, pill(p.level === l[0])));
+    const sizes = ['do 50 m²', '50–200 m²', '200–500 m²', 'nad 500 m²'].map(z => Object.assign({ label: z, checked: st.size === z ? 'true' : 'false', pick: () => this.setState({ size: z }) }, pill(st.size === z)));
+    const sw = (group, key, label, hint) => { const on = !!st[group][key]; return { label, hint, checked: on ? 'true' : 'false', track: on ? '#2E7D32' : '#C9D6CB', justify: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [group]: Object.assign({}, st[group], { [key]: !on }) }) }; };
+    const notifs = [sw('notifs', 'mraz', 'Mráz a přízemní mrazíky', 'Večer předem, abyste stihli zakrýt rostliny'), sw('notifs', 'sucho', 'Sucho a zálivka', 'Když delší dobu neprší'), sw('notifs', 'bourky', 'Bouřky a krupobití', 'Výstraha podle předpovědi'), sw('notifs', 'ukoly', 'Doporučené úkoly', 'Souhrn prací na každý den'), sw('notifs', 'svatek', 'Svátek a datum', 'Kdo má dnes svátek')];
+    const channels = [sw('channels', 'push', 'Oznámení v telefonu', 'Z mobilní aplikace'), sw('channels', 'mail', 'E-mail', 'Týdenní přehled každé pondělí'), sw('channels', 'quiet', 'Tiché hodiny 22:00 až 7:00', 'Kromě varování před mrazem')];
+    const times = ['6:00', '7:00', '8:00', '18:00'].map(t => Object.assign({ label: t, checked: st.time === t ? 'true' : 'false', pick: () => this.setState({ time: t }) }, pill(st.time === t)));
+    const prefDefs = [['motiv', 'Motiv', ['Světlý', 'Tmavý', 'Podle systému']], ['pismo', 'Velikost písma', ['Normální', 'Větší', 'Největší']], ['teplota', 'Teplota', ['°C', '°F']], ['tyden', 'Týden začíná v', ['Pondělí', 'Neděli']]];
+    const prefs = prefDefs.map(d => ({ label: d[1], opts: d[2].map(o => { const on = st.prefs[d[0]] === o; return { label: o, checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(23,37,26,0.12)' : 'none', pick: () => this.setState({ prefs: Object.assign({}, st.prefs, { [d[0]]: o }) }) }; }) }));
+    const devices = st.devices.map(d => ({ name: d.name, meta: d.meta, current: d.current, other: !d.current, remove: () => this.setState({ devices: st.devices.filter(x => x.id !== d.id) }) }));
+    const dirty = JSON.stringify(p) !== JSON.stringify(st.savedProfile);
+    const fullName = (p.first + ' ' + p.last).trim() || 'Bez jména';
+    return {
+      sections, levels, isList: st.sec === 'list', isDetail: st.sec !== 'list', secTitle: (secDefs.find(x => x[0] === st.sec) || ['', 'Nastavení'])[1], backToList: () => this.setState({ sec: 'list', del: false, saved: false }), openProfile: () => this.setState({ sec: 'profil' }), sizes, notifs, channels, times, prefs, devices,
+      secProfil: st.sec === 'profil', secZahrada: st.sec === 'zahrada', secUpoz: st.sec === 'upoz', secVzhled: st.sec === 'vzhled', secUcet: st.sec === 'ucet', secData: st.sec === 'data',
+      first: p.first, last: p.last, nick: p.nick, onFirst: setP('first'), onLast: setP('last'), onNick: setP('nick'),
+      email: 'jana.novakova@gmail.com', fullName,
+      initials: ((p.first[0] || '') + (p.last[0] || '')).toUpperCase() || '?',
+      dirty, saved: st.saved && !dirty,
+      save: () => this.setState({ savedProfile: p, saved: true }),
+      discard: () => this.setState({ profile: st.savedProfile }),
+      share: st.share, shareChecked: st.share ? 'true' : 'false', shareTrack: st.share ? '#2E7D32' : '#C9D6CB', shareJustify: st.share ? 'flex-end' : 'flex-start',
+      toggleShare: () => this.setState({ share: !st.share }),
+      delAsk: !st.del, delConfirm: st.del,
+      askDelete: () => this.setState({ del: true }), cancelDelete: () => this.setState({ del: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

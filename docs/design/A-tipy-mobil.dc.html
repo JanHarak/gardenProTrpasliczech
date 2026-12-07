@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, tipy a triky</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<header style="flex: none; padding: 10px 12px 12px; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 2px">
+<a href="A-nastaveni-mobil.dc.html" aria-label="Zpět" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Tipy a triky</h1>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #D5E2D7; border-radius: 12px; background: #FAFCFA">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B5E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Hledat tip</span>
+<input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Hledat tip" style="border: 0; outline: none; font: inherit; font-size: 15px; background: transparent; width: 100%; color: #17251A">
+</label>
+<div role="group" aria-label="Témata" style="display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{ tchips }}" as="c" hint-placeholder-count="7"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ c.label }}</button></sc-for>
+</div>
+</header>
+<div style="flex: 1; overflow: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">Pro vás teď</h2>
+<div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{ forYou }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.open }}" style="flex: none; width: 230px; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 0; border-radius: 14px; background: #2E7D32; font: inherit; color: #FFFFFF; text-align: left; cursor: pointer"><span style="font-size: 11px; font-weight: 700; color: #D7EED9; text-transform: uppercase; letter-spacing: 0.05em">{{ f.topic }}</span><strong style="font-size: 15px; line-height: 1.3">{{ f.title }}</strong><span style="font-size: 12px; line-height: 1.4; color: #E2F2E3">{{ f.why }}</span></button></sc-for>
+</div>
+<h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">Všechny tipy <span style="font-weight: 500; color: #5B6B5E">({{ count }})</span></h2>
+<sc-for list="{{ list }}" as="x" hint-placeholder-count="5">
+<button type="button" onClick="{{ x.open }}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #E2EBE3; border-radius: 14px; background: #FFFFFF; font: inherit; color: #17251A; text-align: left; cursor: pointer">
+<span style="align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: {{ x.tBg }}; color: {{ x.tFg }}; font-size: 11px; font-weight: 700">{{ x.topic }}</span>
+<strong style="font-size: 15px; line-height: 1.3">{{ x.title }}</strong>
+<span style="font-size: 12px; color: #5B6B5E">{{ x.months }} · {{ x.minText }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px; border-radius: 14px; border: 1px dashed #C9DCCB; text-align: center; font-size: 14px; color: #5B6B5E">Žádný tip neodpovídá hledání.</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; align-items: center; justify-content: space-between">
+<button type="button" onClick="{{ back }}" aria-label="Zpět na tipy" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ dSave }}" aria-pressed="{{ d.savePressed }}" aria-label="{{ d.saveLabel }}" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ d.saveFill }}" stroke="#2E7D32" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+</header>
+<div style="flex: 1; overflow: auto; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: {{ d.tBg }}; color: {{ d.tFg }}; font-size: 12px; font-weight: 700">{{ d.topic }} · {{ d.months }}</span>
+<h1 style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.25">{{ d.title }}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3D4D40">{{ d.perex }}</p>
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #EEF6EF; font-size: 13px; color: #1F3A22"><strong>Proč vám:</strong> {{ d.why }}</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ d.steps }}" as="s" hint-placeholder-count="3"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #EEF6EF; color: #1F5F24; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ s.n }}</span>{{ s.text }}</li></sc-for>
+</ol>
+<sc-if value="{{ d.hasCrops }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ d.crops }}" as="c" hint-placeholder-count="1"><a href="A-plodina-mobil.dc.html" style="padding: 5px 11px; border-radius: 999px; background: #F2F7F2; font-size: 13px; font-weight: 600; text-decoration: none">{{ c }}</a></sc-for></div></sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><span role="status" style="padding: 8px 12px; border-radius: 10px; background: #EEF6EF; color: #1F5F24; font-size: 14px; font-weight: 700">{{ toast }}</span></sc-if>
+</div>
+<div style="flex: none; padding: 10px 16px 12px; background: #FFFFFF; border-top: 1px solid #E2EBE3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{ tried }}" style="min-height: 48px; border: 1px solid #D5E2D7; border-radius: 12px; background: #FFFFFF; color: #1F5F24; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Vyzkoušel jsem</button>
+<button type="button" onClick="{{ addTask }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Přidat jako úkol</button>
+</div>
+</sc-if>
+<nav aria-label="Hlavní menu" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="A-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { topic: 'Vše', q: '', sel: 0, saved: { 1: true }, toast: '', view: 'list' }; }
+  tips() {
+    return [
+      { t: 'Zakryjte jahodník před holomrazem', p: 'Netkaná textilie nebo chvojí ochrání srdéčka rostlin, když mrzne a nesněží.', topic: 'Zazimování', crops: ['Jahodník'], months: 'XI–II', min: 2, why: 'Na zahradě máte jahodník a v noci na úterý hrozí −4 °C.', steps: ['Odstraňte suché a nemocné listy.', 'Přikryjte záhon textilií 30 g/m² nebo vrstvou chvojí.', 'Okraje zatižte kameny, ať je vítr neodnese.', 'Na jaře zakrytí sundejte, jakmile rostliny začnou rašit.'] },
+      { t: 'Kapustu sklízejte od spodních listů', p: 'Rostlina dál roste ze srdéčka a sklízet můžete až do jara.', topic: 'Sklizeň a uskladnění', crops: ['Kapusta kadeřavá'], months: 'X–II', min: 1, why: 'Kapusta roste v Záhonu 1 a po mrazíku je sladší.', steps: ['Sklízejte vždy jen několik spodních listů.', 'Srdéčko nechte nepoškozené.', 'Za mrazu nesklízejte, zmrzlé listy se lámou; počkejte, až povolí.'] },
+      { t: 'Česnek ještě stihnete zasadit', p: 'Do zamrznutí půdy stroužky zakoření a v červenci sklidíte velké palice.', topic: 'Výsev a sadba', crops: ['Česnek ozimý'], months: 'X–XI', min: 2, why: 'Do pondělí je poslední vhodný termín, pak přijdou mrazy.', steps: ['Vyberte největší zdravé stroužky.', 'Sázejte špičkou nahoru 5 cm hluboko, spon 25 × 10 cm.', 'Záhon přikryjte vrstvou listí.'] },
+      { t: 'Listí patří na kompost, ne na trávník', p: 'Mokré listí pod sněhem dusí trávník; v kompostu se z něj stane humus.', topic: 'Kompost a půda', crops: [], months: 'X–XI', min: 2, why: 'Sezónní tip na listopad.', steps: ['Listí shrabejte za sucha.', 'Na kompostu ho prokládejte zelenou hmotou nebo trávou.', 'Ořechové a dubové listí kompostujte zvlášť, rozkládá se pomaleji.'] },
+      { t: 'Barborky: větvičky, které vykvetou na Vánoce', p: 'Třešňové větvičky nařezané 4. prosince rozkvetou ve váze kolem Štědrého dne.', topic: 'Zazimování', crops: [], months: 'XII', min: 1, why: 'Za 5 dní je svátek Barbory.', steps: ['Nařežte větvičky třešně s poupaty.', 'Na noc je ponořte do vlažné vody.', 'Dejte do vázy v chladnější místnosti a vodu měňte co 2–3 dny.'] },
+      { t: 'Vyčistěte a naolejujte nářadí', p: 'Očištěné čepele přes zimu nekorodují a na jaře jsou hned připravené.', topic: 'Zazimování', crops: [], months: 'XI–XII', min: 3, why: 'Sezónní tip na konec podzimu.', steps: ['Ocelovým kartáčem odstraňte zeminu a rez.', 'Nabruste nůžky a rýč.', 'Kovové části potřete olejem, dřevěné násady fermeží.'] },
+      { t: 'Mšice bez chemie: přilákejte sýkorky', p: 'Sýkorky, které na zahradě přezimují, vám na jaře vysbírají tisíce mšic.', topic: 'Ochrana bez chemie', crops: ['Rybíz', 'Růže'], months: 'XI–III', min: 2, why: 'Na zahradě máte ovocné keře.', steps: ['Doplňujte krmítko slunečnicí a lojem.', 'Vyvěste budku s otvorem 32 mm.', 'Na jaře krmení postupně omezte.'] },
+      { t: 'Zálivka ráno, ne večer', p: 'Ranní zálivka snižuje riziko plísní, listy do večera oschnou.', topic: 'Péče a zálivka', crops: ['Rajče', 'Okurka'], months: 'V–IX', min: 1, why: 'Pěstujete rajčata a okurky.', steps: ['Zalévejte ke kořenům, ne na listy.', 'Méně často, ale vydatně.', 'Záhon zamulčujte, voda se odpaří pomaleji.'] },
+      { t: 'Plánujte střídání plodin už v zimě', p: 'Na každém záhonu střídejte skupiny plodin, aby půda nevyčerpala a choroby se nehromadily.', topic: 'Výsev a sadba', crops: [], months: 'XII–II', min: 4, why: 'Plánovač vám k záhonům ukáže doporučení na rok 2027.', steps: ['Otevřete plánovač a projděte doporučení u záhonů.', 'Kořenovou zeleninu dejte tam, kde letos rostly košťáloviny.', 'Česnek a cibuli vracejte na stejné místo nejdřív po 4 letech.'] }
+    ];
+  }
+  renderVals() {
+    const st = this.state; const all = this.tips();
+    const topics = ['Vše', 'Výsev a sadba', 'Péče a zálivka', 'Ochrana bez chemie', 'Zazimování', 'Sklizeň a uskladnění', 'Kompost a půda'];
+    const tint = { 'Výsev a sadba': ['#E9F5D8', '#3F6212'], 'Péče a zálivka': ['#DCE8F5', '#1D4A7A'], 'Ochrana bez chemie': ['#ECE4F6', '#4E3380'], 'Zazimování': ['#E3EEF9', '#1F5FA8'], 'Sklizeň a uskladnění': ['#FCE7D4', '#7A3A0B'], 'Kompost a půda': ['#EFE6D6', '#5A4426'] };
+    const q = st.q.trim().toLowerCase();
+    const mk = (x, i) => {
+      const on = !!st.saved[i];
+      return { i, title: x.t, perex: x.p, topic: x.topic, months: x.months, minText: x.min + ' min čtení', crops: x.crops.join(', '), hasCrops: x.crops.length > 0, tBg: tint[x.topic][0], tFg: tint[x.topic][1], savedPressed: on ? 'true' : 'false', saveFill: on ? '#2E7D32' : 'none', saveLabel: on ? 'Uloženo' : 'Uložit', selBd: st.sel === i ? '#2E7D32' : '#E2EBE3', selBg: st.sel === i ? '#F6FAF6' : '#FFFFFF', open: () => this.setState({ sel: i, toast: '', view: 'detail' }), toggleSave: () => this.setState({ saved: Object.assign({}, st.saved, { [i]: !on }) }) };
+    };
+    const forYou = [0, 2, 4].map(i => Object.assign(mk(all[i], i), { why: all[i].why }));
+    const list = all.map(mk).filter(x => (st.topic === 'Vše' || x.topic === st.topic) && (!q || (x.title + ' ' + x.perex + ' ' + x.crops).toLowerCase().indexOf(q) >= 0));
+    const tchips = topics.map(t => { const on = st.topic === t; return { label: t, pressed: on ? 'true' : 'false', bg: on ? '#17251A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4D40', bd: on ? '#17251A' : '#D5E2D7', pick: () => this.setState({ topic: t }) }; });
+    const s = all[st.sel]; const sOn = !!st.saved[st.sel];
+    return {
+      forYou, list, tchips, empty: list.length === 0, count: list.length, q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
+      d: { title: s.t, perex: s.p, topic: s.topic, months: s.months, why: s.why, steps: s.steps.map((x, k) => ({ n: k + 1, text: x })), crops: s.crops, hasCrops: s.crops.length > 0, tBg: tint[s.topic][0], tFg: tint[s.topic][1], saveLabel: sOn ? 'Uloženo' : 'Uložit', saveFill: sOn ? '#2E7D32' : 'none', savePressed: sOn ? 'true' : 'false' },
+      dSave: () => this.setState({ saved: Object.assign({}, st.saved, { [st.sel]: !sOn }) }),
+      addTask: () => this.setState({ toast: 'Přidáno do kalendáře na zítra.' }),
+      tried: () => this.setState({ toast: 'Zapsáno do deníku jako Péče.' }),
+      hasToast: !!st.toast, toast: st.toast, isList: st.view === 'list', isDetail: st.view === 'detail', back: () => this.setState({ view: 'list', toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

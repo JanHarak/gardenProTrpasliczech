@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, deník</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+<header style="padding: 18px 20px 12px; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 600; color: #2E7D32">Ne 29. 11. 2026 · Svátek má Zina</span>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">Deník</h1>
+</div>
+<div role="group" aria-label="Filtr zápisů" style="display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1; overflow: auto; padding: 14px 16px 90px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 14px; border-radius: 14px; background: #2E7D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #D7EED9">Před rokem · −2 °C</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.4">První sníh. Kapusta přežila pod 5 cm sněhu.</span>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #5B6B5E">{{ g.label }}</h2>
+<sc-for list="{{ g.entries }}" as="e" hint-placeholder-count="2">
+<article style="padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ e.tagBg }}; color: {{ e.tagFg }}">{{ e.type }}</span>
+<span style="font-size: 12px; font-weight: 600; color: #1F5F24">{{ e.bed }}</span>
+<span style="font-size: 12px; color: #5B6B5E">{{ e.time }} · {{ e.weather }}</span>
+</div>
+<h3 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35">{{ e.title }}</h3>
+<sc-if value="{{ e.photo }}" hint-placeholder-val="{{ false }}"><div style="height: 120px; border-radius: 10px; background: #E4EFE5; border: 1px dashed #B9D3BC; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #3D5A40">Fotka ze zahrady</div></sc-if>
+</article>
+</sc-for>
+</section>
+</sc-for>
+</div>
+
+<button type="button" onClick="{{ openSheet }}" aria-label="Nový zápis" style="position: absolute; right: 20px; bottom: 96px; height: 56px; padding: 0 20px; border: 0; border-radius: 18px; background: #2E7D32; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px rgba(46,125,50,0.35); display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Zápis</button>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(23,37,26,0.35); display: flex; align-items: flex-end">
+<section aria-labelledby="sheet-h" style="width: 100%; background: #FFFFFF; border-radius: 22px 22px 0 0; padding: 12px 18px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D5E2D7"></span>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 id="sheet-h" style="margin: 0; font-size: 19px; font-weight: 800">Nový zápis</h2>
+<button type="button" onClick="{{ closeSheet }}" aria-label="Zavřít" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #F2F6F2; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ draftTypes }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 44px; border-radius: 12px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Co se dělo?
+<textarea value="{{ draft }}" onChange="{{ onDraft }}" rows="3" placeholder="Např. Zakryla jsem jahodník textilií." style="font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5; padding: 12px; border: 1px solid #D5E2D7; border-radius: 12px; resize: none; color: #17251A"></textarea>
+</label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #5B6B5E">
+<span style="padding: 6px 10px; border-radius: 999px; background: #F2F6F2">Záhon 1</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #F2F6F2">4 °C, oblačno</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #F2F6F2">+ Fotka</span>
+</div>
+<button type="button" onClick="{{ save }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Uložit zápis</button>
+</section>
+</div>
+</sc-if>
+
+<nav aria-label="Hlavní menu" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="A-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      filter: 'Vše', sheet: false, draft: '', draftType: 'Péče',
+      entries: [
+        { day: 'Dnes', time: '9:40', type: 'Péče', bed: 'Jahody', weather: '2 °C', title: 'Jahodník zakrytý netkanou textilií', photo: true },
+        { day: 'Pátek 27. 11.', time: '15:10', type: 'Sklizeň', bed: 'Záhon 1', weather: '3 °C', title: 'Kapusta kadeřavá, 0,8 kg', photo: false },
+        { day: 'Pátek 27. 11.', time: '14:00', type: 'Pozorování', bed: 'Záhon 3', weather: '3 °C', title: 'Žito na zelené hnojení vzešlo', photo: false },
+        { day: 'Středa 25. 11.', time: '10:00', type: 'Výsev', bed: 'Záhon 2', weather: '6 °C', title: 'Zasazeno 40 stroužků česneku', photo: false }
+      ]
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const tagMap = { 'Výsev': ['#DCEEDD', '#1F5F24'], 'Sklizeň': ['#FCE7D4', '#7A3A0B'], 'Péče': ['#DCE8F5', '#1D4A7A'], 'Pozorování': ['#ECE4F6', '#4E3380'] };
+    const types = ['Výsev', 'Sklizeň', 'Péče', 'Pozorování'];
+    const groups = [];
+    st.entries.filter(e => st.filter === 'Vše' || e.type === st.filter).forEach(e => {
+      let g = groups.find(x => x.label === e.day);
+      if (!g) { g = { label: e.day, entries: [] }; groups.push(g); }
+      g.entries.push(Object.assign({}, e, { tagBg: tagMap[e.type][0], tagFg: tagMap[e.type][1] }));
+    });
+    const filters = ['Vše'].concat(types).map(f => { const on = st.filter === f; return { label: f, pressed: on ? 'true' : 'false', bg: on ? '#2E7D32' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4D40', bd: on ? '#2E7D32' : '#D5E2D7', pick: () => this.setState({ filter: f }) }; });
+    const draftTypes = types.map(t => { const on = st.draftType === t; return { label: t, pressed: on ? 'true' : 'false', bg: on ? tagMap[t][0] : '#FFFFFF', fg: on ? tagMap[t][1] : '#3D4D40', bd: on ? tagMap[t][1] : '#D5E2D7', pick: () => this.setState({ draftType: t }) }; });
+    return {
+      groups, filters, draftTypes, sheet: st.sheet, draft: st.draft,
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false }),
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      save: () => {
+        const t = st.draft.trim();
+        if (!t) return;
+        this.setState({ entries: [{ day: 'Dnes', time: 'teď', type: st.draftType, bed: 'Záhon 1', weather: '4 °C', title: t, photo: false }].concat(st.entries), draft: '', sheet: false, filter: 'Vše' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

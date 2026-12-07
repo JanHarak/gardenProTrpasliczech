@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZahradniCzech – mobil, počasí</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E7D32}a:hover{color:#1F5F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17251A; background: #FAFCFA; display: flex; flex-direction: column; overflow: hidden">
+<header style="flex: none; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 2px">
+<a href="A-nastaveni-mobil.dc.html" aria-label="Zpět" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17251A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="display: flex; flex-direction: column"><h1 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Počasí</h1><span style="font-size: 12px; color: #5B6B5E">{{ place }} · v 9:40</span></div>
+</div>
+<div role="group" aria-label="Zahrada" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px; border-radius: 11px; background: #EEF6EF">
+<sc-for list="{{ gardens }}" as="g" hint-placeholder-count="2"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="min-height: 38px; border: 0; border-radius: 8px; background: {{ g.bg }}; color: {{ g.fg }}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ g.label }}</button></sc-for>
+</div>
+</header>
+<div style="flex: 1; overflow: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<section aria-label="Teď" style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z"></path></svg>
+<div style="display: flex; flex-direction: column; flex: 1"><span style="font-size: 38px; font-weight: 800; line-height: 1">{{ now.t }} °C</span><span style="font-size: 13px; color: #5B6B5E">Oblačno · pocitově {{ now.feel }} °C · vítr 12 km/h</span></div>
+</section>
+<div role="alert" style="padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F5D9AE; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 11px; font-weight: 700; color: #8A4B00; text-transform: uppercase; letter-spacing: 0.05em">Upozornění aplikace</span>
+<strong style="font-size: 15px; color: #6B3A00">Mráz až {{ frostMin }} °C v noci na úterý</strong>
+<span style="font-size: 13px; line-height: 1.4; color: #6B3A00">{{ frostAdvice }}</span>
+</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2EBE3; border-left: 5px solid #D9A400; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 11px; font-weight: 700; color: #7A5C00; text-transform: uppercase; letter-spacing: 0.05em">Výstraha ČHMÚ · nadcházející</span>
+<strong style="font-size: 15px">Silný vítr, Čt 3. 12.</strong>
+<span style="font-size: 13px; color: #3D4D40">Nárazy 20–25 m/s. Zatižte textilie a fólie.</span>
+</div>
+<section aria-labelledby="m7-h" style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2EBE3; display: flex; flex-direction: column; gap: 10px">
+<h2 id="m7-h" style="margin: 0; font-size: 16px; font-weight: 700">7 dní</h2>
+<div role="radiogroup" aria-label="Den" style="display: flex; flex-direction: column">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button type="button" role="radio" onClick="{{ d.pick }}" aria-checked="{{ d.checked }}" style="display: grid; grid-template-columns: 52px 28px minmax(0, 1fr) 44px 40px; align-items: center; gap: 8px; min-height: 46px; padding: 0 8px; border: 0; border-radius: 10px; background: {{ d.bg }}; font: inherit; color: #17251A; text-align: left; cursor: pointer">
+<span style="font-size: 14px; font-weight: 700">{{ d.name }}</span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d.icon }}"></path></svg>
+<span style="display: flex; gap: 4px"><sc-if value="{{ d.frost }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #E3EEF9; color: #1F5FA8">mráz</span></sc-if><sc-if value="{{ d.wind }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #FFF3C4; color: #6B4E00">vítr</span></sc-if></span>
+<span style="font-size: 13px; font-weight: 700; color: {{ d.loColor }}; text-align: right">{{ d.lo }}°</span>
+<span style="font-size: 15px; font-weight: 800; text-align: right">{{ d.hi }}°</span>
+</button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F6FAF6; font-size: 13px; line-height: 1.45"><strong>{{ dayTitle }}:</strong> {{ dayText }}</p>
+</section>
+<h2 style="margin: 4px 0 0; font-size: 17px; font-weight: 800">Pro vaši zahradu</h2>
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+<article style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2EBE3">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: {{ c.tint }}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ c.ink }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{ c.title }}</strong><span style="font-size: 13px; font-weight: 700; color: {{ c.ink }}">{{ c.verdict }}</span><span style="font-size: 12px; color: #5B6B5E">{{ c.basis }}</span></span>
+</article>
+</sc-for>
+<p style="margin: 0; font-size: 11px; color: #5B6B5E">Zdroj: ČHMÚ. Hodnoty v návrhu jsou ukázkové.</p>
+</div>
+<nav aria-label="Hlavní menu" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2EBE3">
+<a href="A-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Přehled</a>
+<a href="A-denik-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg>Deník</a>
+<a href="A-planovac-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Zahrada</a>
+<a href="A-plodiny-mobil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #5B6B5E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z"></path></svg>Plodiny</a>
+<a href="A-nastaveni-mobil.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: #2E7D32; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Více</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { garden: 0, day: 2 }; }
+  renderVals() {
+    const st = this.state;
+    const G = [{ label: 'Zahrada u domu', place: 'Chotěboř', off: 0 }, { label: 'Chata', place: 'Krucemburk', off: -1 }];
+    const g = G[st.garden];
+    const o = g.off;
+    const gardens = G.map((x, i) => ({ label: x.label, pressed: st.garden === i ? 'true' : 'false', bg: st.garden === i ? '#2E7D32' : 'transparent', fg: st.garden === i ? '#FFFFFF' : '#3D4D40', pick: () => this.setState({ garden: i }) }));
+    const temps = [];
+    for (let h = 0; h < 48; h++) {
+      const clock = (10 + h) % 24;
+      const daily = Math.cos((clock - 14) / 24 * 2 * Math.PI);
+      const trend = h < 14 ? 0 : -2.6 * Math.min(1, (h - 14) / 24);
+      temps.push(Math.round((0.9 + 2.6 * daily + trend + o) * 10) / 10);
+    }
+    const minT = Math.min.apply(null, temps);
+    const maxT = Math.max.apply(null, temps);
+    const lo = Math.floor(minT) - 1, hi = Math.ceil(maxT) + 1;
+    const X = (h) => 40 + h * (590 / 47);
+    const Y = (t) => 20 + (hi - t) / (hi - lo) * 160;
+    const tempPts = temps.map((t, h) => X(h).toFixed(1) + ',' + Y(t).toFixed(1)).join(' ');
+    const mi = temps.indexOf(minT);
+    const freezeBands = [];
+    let start = -1;
+    temps.forEach((t, h) => { if (t < 0 && start < 0) start = h; if ((t >= 0 || h === 47) && start >= 0) { const end = t >= 0 ? h : h + 1; freezeBands.push({ x: X(start).toFixed(1), w: (X(Math.min(end, 47)) - X(start)).toFixed(1) }); start = -1; } });
+    const rainVals = { 30: 0.2, 31: 0.4, 32: 0.3, 33: 0.1 };
+    const rain = Object.keys(rainVals).map(k => { const h = Number(k); const v = rainVals[k]; const ht = v * 60; return { x: (X(h) - 4.5).toFixed(1), y: (180 - ht).toFixed(1), h: ht.toFixed(1) }; });
+    const yTicks = [hi - 1, Math.round((hi + lo) / 2)].filter(v => v !== 0).map(v => ({ label: v + '°', y: (Y(v) + 4).toFixed(1), ly: Y(v).toFixed(1) }));
+    const xTicks = [0, 8, 14, 20, 26, 32, 38, 44].map(h => { const clock = (10 + h) % 24; const day = h < 14 ? 'Ne' : (h < 38 ? 'Po' : 'Út'); return { x: X(h).toFixed(1), label: (clock === 0 ? day + ' ' : '') + clock + ':00' }; });
+    const icons = { cloud: 'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18z', sun: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', part: 'M8 6a4 4 0 0 1 7.5 2M7 19h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 7 19z', rain: 'M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3' };
+    const D = [['Ne 29.', 4, -1, 0, 'cloud', 'Oblačno, odpoledne až 4 °C. Vhodný den na práce venku: zakryjte jahodník a přihrňte zeminu k růžím.'], ['Po 30.', 3, -2, 0, 'part', 'Polojasno a sucho. Poslední vhodný den na sázení česneku, půda ještě nezamrzla.'], ['Út 1.', 2, -4, 0, 'sun', 'Jasno, v noci mráz až −4 °C. Citlivé rostliny mějte zakryté od pondělního večera.'], ['St 2.', 4, -1, 0.5, 'cloud', 'Oblačno, ráno slabý mráz. Kontrola zakrytí po mrazivé noci.'], ['Čt 3.', 6, 1, 4, 'rain', 'Déšť a silný vítr podle výstrahy ČHMÚ. Zatižte textilie, práce na zahradě odložte.'], ['Pá 4.', 5, 0, 1, 'cloud', 'Oblačno, vítr slábne. Zkontrolujte škody po větru a uvolněné úvazky stromků.'], ['So 5.', 3, -3, 0, 'sun', 'Jasno a mrazivá noc. Vhodné na úklid nářadí a plánování.']];
+    const days = D.map((d, i) => { const on = st.day === i; return { name: d[0].replace('.', ''), hi: d[1] + o, lo: d[2] + o, rain: String(d[3]).replace('.', ','), icon: icons[d[4]], frost: d[2] + o <= -2, wind: i === 4, loColor: d[2] + o < 0 ? '#1F5FA8' : '#5B6B5E', checked: on ? 'true' : 'false', bd: on ? '#2E7D32' : '#EEF2EE', bg: on ? '#F1F8F1' : '#FFFFFF', pick: () => this.setState({ day: i }) }; });
+    const sd = D[st.day];
+    const frostMin = Math.round(minT);
+    const cards = [
+      { title: 'Zálivka', verdict: 'Nezalévat', text: 'Za 7 dní spadlo 6 mm a výpar je v chladu minimální. Půda je dost vlhká, zálivka by jen podpořila hniloby.', basis: 'Srážky 7 dní: 6 mm · výpar ET₀: 2 mm', icon: 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z', tint: '#E3EEF9', ink: '#1F5FA8' },
+      { title: 'Mráz', verdict: 'Zakrýt do pondělního večera', text: 'Jahodník (Jahody) a šalvěj (Bylinky) zakryjte textilií nebo chvojím. Česnek pod listím a kapusta mráz snesou.', basis: 'Nejnižší teplota: ' + frostMin + ' °C v noci na úterý', icon: 'M12 2v20M4.9 6.9l14.2 10.2M4.9 17.1L19.1 6.9', tint: '#FFF4E5', ink: '#8A4B00' },
+      { title: 'Postřik a hnojení', verdict: 'Vhodné okno: Po 10–14 h', text: 'Bez deště a s mírným větrem do 3 m/s. Ve čtvrtek nestříkejte, silný vítr postřik rozfouká.', basis: 'Vítr Po: 2–3 m/s · srážky 0 mm', icon: 'M5 9h8l2 3H5zM9 9V5h3M15 12l5-2M15 12l5 2M15 12h5', tint: '#EEF6EF', ink: '#1F5F24' },
+      { title: 'Sázení a výsev', verdict: 'Jen česnek, do pondělí', text: 'Půda ještě nezamrzla, ale od úterý přijdou mrazy. Ostatní výsevy venku až na jaře.', basis: 'Teplota půdy v 5 cm: zhruba 3 °C', icon: 'M12 21V9M12 9c-4 0-7-2-7-6 4 0 7 2 7 6zM12 13c4 0 7-2 7-6-4 0-7 2-7 6z', tint: '#EEF6EF', ink: '#1F5F24' }
+    ];
+    return {
+      gardens, place: g.place,
+      now: { t: 4 + o, feel: 1 + o, facts: [{ k: 'Vítr', v: '12 km/h, SZ' }, { k: 'Nárazy', v: '25 km/h' }, { k: 'Vlhkost', v: '84 %' }, { k: 'Srážky za 24 h', v: '0,4 mm' }, { k: 'Východ slunce', v: '7:31' }, { k: 'Západ slunce', v: '15:59' }] },
+      frostMin, frostAdvice: 'Večer předem zakryjte jahodník a šalvěj netkanou textilií, nádoby přeneste ke zdi domu.',
+      tempPts, freezeBands, rain, yTicks, xTicks,
+      zeroY: Y(0).toFixed(1), zeroYt: (Y(0) + 4).toFixed(1),
+      minPt: { x: X(mi).toFixed(1), y: Y(minT).toFixed(1), ly: (Y(minT) + 20).toFixed(1) },
+      days, dayTitle: sd[0].replace('.', '') + ' ' + ({ 'Ne': 'neděle', 'Po': 'pondělí', 'Út': 'úterý', 'St': 'středa', 'Čt': 'čtvrtek', 'Pá': 'pátek', 'So': 'sobota' }[sd[0].slice(0, 2)] || ''), dayText: sd[5],
+      cards
+    };
+  }
+}
+</script>
+</body>
+</html>
