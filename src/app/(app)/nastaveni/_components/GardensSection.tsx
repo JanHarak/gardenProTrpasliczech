@@ -6,9 +6,10 @@ import { useState, useTransition } from "react";
 import { selectGarden } from "@/app/actions/garden";
 import { Icon } from "@/components/icons";
 import { Sheet } from "@/components/ui-client";
-import { GARDEN_SIZE_LABELS, GARDEN_TYPE_LABELS } from "@/lib/labels";
+import { GARDEN_ROLE_LABELS, GARDEN_SIZE_LABELS, GARDEN_TYPE_LABELS } from "@/lib/labels";
 import { deleteGarden, renameGarden } from "../actions";
 import { SCard, smallBtn, Status } from "./bits";
+import { GardenSharing } from "./GardenSharing";
 import type { GardenInfo, SettingsProps } from "./SettingsView";
 
 function GardenRow({ garden, selected, last, onDelete }: { garden: GardenInfo; selected: boolean; last: boolean; onDelete: () => void }) {
@@ -17,6 +18,8 @@ function GardenRow({ garden, selected, last, onDelete }: { garden: GardenInfo; s
   const [name, setName] = useState(garden.name);
   const [status, setStatus] = useState<{ ok?: string; error?: string } | null>(null);
   const [pending, start] = useTransition();
+  const canRename = garden.role === "owner" || garden.role === "editor";
+  const canDelete = garden.role === "owner";
   const place = [garden.municipality, garden.region].filter(Boolean).join(", ");
   const meta = [place || "Poloha nezadána", garden.garden_type ? GARDEN_TYPE_LABELS[garden.garden_type] : null, garden.size_category ? GARDEN_SIZE_LABELS[garden.size_category] : null]
     .filter(Boolean)
@@ -64,6 +67,7 @@ function GardenRow({ garden, selected, last, onDelete }: { garden: GardenInfo; s
             <strong className="flex flex-wrap items-center gap-2 text-[15px]">
               {garden.name}
               {selected ? <span className="badge bg-primary-tint text-primary-dark">Vybraná</span> : null}
+              {garden.shared ? <span className="badge bg-surface-alt text-muted">Sdílená · {GARDEN_ROLE_LABELS[garden.role]}</span> : null}
             </strong>
             <span className="text-[13px] text-muted">{meta}</span>
           </span>
@@ -84,12 +88,16 @@ function GardenRow({ garden, selected, last, onDelete }: { garden: GardenInfo; s
                 Vybrat
               </button>
             ) : null}
-            <button type="button" className={smallBtn} onClick={() => setEditing(true)} aria-label={`Přejmenovat zahradu ${garden.name}`}>
-              Přejmenovat
-            </button>
-            <button type="button" className={`${smallBtn} text-danger`} onClick={onDelete} aria-label={`Smazat zahradu ${garden.name}`}>
-              Smazat
-            </button>
+            {canRename ? (
+              <button type="button" className={smallBtn} onClick={() => setEditing(true)} aria-label={`Přejmenovat zahradu ${garden.name}`}>
+                Přejmenovat
+              </button>
+            ) : null}
+            {canDelete ? (
+              <button type="button" className={`${smallBtn} text-danger`} onClick={onDelete} aria-label={`Smazat zahradu ${garden.name}`}>
+                Smazat
+              </button>
+            ) : null}
           </div>
         </div>
       )}
@@ -98,12 +106,14 @@ function GardenRow({ garden, selected, last, onDelete }: { garden: GardenInfo; s
   );
 }
 
-export function GardensSection({ gardens, selectedGardenId, crops }: SettingsProps) {
+export function GardensSection({ gardens, selectedGardenId, members, invites, crops }: SettingsProps) {
   const router = useRouter();
   const [toDelete, setToDelete] = useState<GardenInfo | null>(null);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+
+  const selectedGarden = gardens.find((g) => g.id === selectedGardenId) ?? null;
 
   const close = () => {
     setToDelete(null);
@@ -124,6 +134,10 @@ export function GardensSection({ gardens, selectedGardenId, crops }: SettingsPro
           Přidat zahradu
         </Link>
       </SCard>
+
+      {selectedGarden ? (
+        <GardenSharing garden={{ id: selectedGarden.id, name: selectedGarden.name }} role={selectedGarden.role} members={members} invites={invites} />
+      ) : null}
 
       <SCard id="sz2-h" title="Co pěstuji">
         <div className="flex flex-wrap gap-1.5">

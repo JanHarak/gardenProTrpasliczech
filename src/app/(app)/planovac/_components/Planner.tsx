@@ -46,6 +46,8 @@ type Props = {
   currentYear: number;
   currentSeason: Season;
   pendingCropPk: number | null;
+  /** Viewer of a shared garden: the plan is shown but cannot be changed. */
+  readOnly?: boolean;
 };
 
 type SaveState = "saved" | "dirty" | "saving" | "error";
@@ -79,6 +81,7 @@ function diff(a: PlanSnapshot, b: PlanSnapshot, gardenId: string): SyncInput | n
 
 export function Planner(props: Props) {
   const { garden } = props;
+  const readOnly = Boolean(props.readOnly);
   const initial = useMemo<PlanSnapshot>(
     () => ({ items: props.initialItems, plantings: props.initialPlantings, width: garden.width, length: garden.length }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,6 +118,8 @@ export function Planner(props: Props) {
 
   // ----- history -----
   const apply = useCallback((next: PlanSnapshot, history = true) => {
+    // Read-only (viewer of a shared garden): freeze the plan, so no edit, autosave or error loop.
+    if (readOnly) return;
     if (history) {
       past.current.push(planRef.current);
       if (past.current.length > 100) past.current.shift();
@@ -123,7 +128,7 @@ export function Planner(props: Props) {
     }
     planRef.current = next;
     setPlan(next);
-  }, []);
+  }, [readOnly]);
   const update = useCallback((fn: (s: PlanSnapshot) => PlanSnapshot, history = true) => apply(fn(planRef.current), history), [apply]);
 
   const undo = useCallback(() => {
@@ -405,21 +410,31 @@ export function Planner(props: Props) {
           </p>
           <h1 className="page-title">Plánovač zahrady</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span role="status" className={`text-[13px] font-semibold ${saveState === "error" ? "text-danger" : "text-muted"}`}>
-            {saveLabel}
-          </span>
-          <button type="button" className="btn btn-secondary px-0! size-11" aria-label="Zpět (Ctrl+Z)" title="Zpět" disabled={!histLen.past} onClick={undo}>
-            <Icon name="rotate" size={18} style={{ transform: "scaleX(-1)" }} />
-          </button>
-          <button type="button" className="btn btn-secondary px-0! size-11" aria-label="Znovu (Ctrl+Shift+Z)" title="Znovu" disabled={!histLen.future} onClick={redo}>
-            <Icon name="rotate" size={18} />
-          </button>
-          <button type="button" className="btn btn-primary" onClick={() => void flush()} disabled={saveState === "saving"}>
-            {saveState === "error" ? "Zkusit znovu uložit" : "Uložit plán"}
-          </button>
-        </div>
+        {readOnly ? (
+          <span className="badge bg-surface-alt text-muted">Jen pro čtení</span>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span role="status" className={`text-[13px] font-semibold ${saveState === "error" ? "text-danger" : "text-muted"}`}>
+              {saveLabel}
+            </span>
+            <button type="button" className="btn btn-secondary px-0! size-11" aria-label="Zpět (Ctrl+Z)" title="Zpět" disabled={!histLen.past} onClick={undo}>
+              <Icon name="rotate" size={18} style={{ transform: "scaleX(-1)" }} />
+            </button>
+            <button type="button" className="btn btn-secondary px-0! size-11" aria-label="Znovu (Ctrl+Shift+Z)" title="Znovu" disabled={!histLen.future} onClick={redo}>
+              <Icon name="rotate" size={18} />
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => void flush()} disabled={saveState === "saving"}>
+              {saveState === "error" ? "Zkusit znovu uložit" : "Uložit plán"}
+            </button>
+          </div>
+        )}
       </header>
+
+      {readOnly ? (
+        <p className="m-0 rounded-[14px] border border-border bg-surface px-[18px] py-3 text-sm text-muted">
+          Tuto zahradu máte sdílenou jen pro čtení. Plán si můžete prohlédnout, ale nejde upravovat.
+        </p>
+      ) : null}
 
       {guide ? (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[14px] border border-[#D3E6D5] bg-primary-tint px-[18px] py-3.5 dark:border-border">
@@ -450,7 +465,7 @@ export function Planner(props: Props) {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="toolbar" aria-label="Nástroje" className="flex flex-wrap gap-1 rounded-xl border border-border bg-surface p-1">
-          {TOOLS.map((t) => (
+          {(readOnly ? TOOLS.filter((t) => t.id === "select") : TOOLS).map((t) => (
             <button
               key={t.id}
               type="button"

@@ -25,6 +25,11 @@ export const EXPERIENCE_LABELS = { beginner: "Začátečník", intermediate: "M�
 export const GARDEN_TYPE_LABELS = { house: "Zahrada u domu", cottage: "Chata", allotment: "Zahrádkářská osada", balcony: "Balkon" } as const;
 export const GARDEN_SIZE_LABELS = { lt50: "do 50 m²", "50_200": "50–200 m²", "200_500": "200–500 m²", gt500: "nad 500 m²" } as const;
 
+/** Access roles for a shared garden. */
+export const GARDEN_ROLE_LABELS = { owner: "Vlastník", editor: "Úpravy", viewer: "Čtení" } as const;
+/** Short description of what a role can do, for invite screens. */
+export const GARDEN_ROLE_HINTS = { owner: "Může vše", editor: "Může prohlížet i upravovat", viewer: "Může jen prohlížet" } as const;
+
 /**
  * Planner objects (docs/podklady.md, table "Objekty").
  * w × l in metres, plantable, 3D height in metres, advice "Vliv na zahradu".

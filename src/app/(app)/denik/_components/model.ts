@@ -19,6 +19,10 @@ export type TimelineEntry = {
   photos: PhotoRef[];
   fromTask: boolean;
   harvestKg: number | null;
+  /** True when the signed-in user wrote this entry (only they may edit/delete it). */
+  own: boolean;
+  /** Author's name, shown on a shared garden's entries written by someone else. */
+  author: string | null;
 };
 
 export type DayGroup = { date: string; label: string; entries: TimelineEntry[] };

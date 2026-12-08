@@ -57,6 +57,7 @@ export function EntryCard({ entry, onEdit, onDeleted }: { entry: TimelineEntry; 
             <time dateTime={`${entry.date}T${entry.time}`}>{entry.time}</time>
             {entry.weather ? ` · ${entry.weather}` : ""}
           </span>
+          {!entry.own && entry.author ? <span className="text-[13px] font-semibold text-muted">· {entry.author}</span> : null}
           {entry.harvestKg != null ? (
             <span className="badge" style={{ background: "var(--color-primary-tint)", color: "var(--color-primary-dark)" }}>
               {formatNumber(entry.harvestKg, 2)} kg
@@ -78,6 +79,7 @@ export function EntryCard({ entry, onEdit, onDeleted }: { entry: TimelineEntry; 
           </span>
         ) : null}
 
+        {entry.own ? (
         <div className="flex flex-wrap items-center gap-1 pt-0.5">
           {confirming ? (
             <>
@@ -102,6 +104,7 @@ export function EntryCard({ entry, onEdit, onDeleted }: { entry: TimelineEntry; 
             </>
           )}
         </div>
+        ) : null}
         {error ? (
           <p role="alert" className="field-error m-0">
             {error}

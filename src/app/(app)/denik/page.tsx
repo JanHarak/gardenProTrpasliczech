@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Page, PageHeader } from "@/components/ui";
 import { pragueLocalToISO, isoToPragueLocal } from "@/components/journal/time";
 import { PHOTO_BUCKET } from "@/components/journal/types";
-import { requireOnboarded } from "@/lib/app-context";
+import { displayName, requireOnboarded } from "@/lib/app-context";
 import { addDays, capitalize, diffDays, formatCompact, formatTemp, formatWithWeekday, MONTHS, parseISO, todayISO, WEEKDAYS } from "@/lib/dates";
 import { JOURNAL_TYPES } from "@/lib/labels";
 import { nameDayLine } from "@/lib/namedays";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient, createClient } from "@/lib/supabase/server";
 import type { JournalType, WeatherSnapshot } from "@/lib/types";
 import { getForecastSafe, weatherSnapshot } from "@/lib/weather";
 import { JournalFilters, type FilterState } from "./_components/JournalFilters";
@@ -69,14 +69,16 @@ export default async function JournalPage(props: PageProps<"/denik">) {
   const datumParam = one(sp.datum);
   const datum = datumParam && pragueLocalToISO(datumParam, "12:00") && datumParam <= today ? datumParam : null;
 
+  // Scope to the selected garden (plus the user's own garden-less entries). We no
+  // longer filter by user_id: RLS returns the user's own entries plus every entry
+  // of a garden shared with them, so a shared garden's whole diary is visible.
   const gardenScope = `garden_id.eq.${garden.id},garden_id.is.null`;
   const yearRange = (y: string) => [pragueLocalToISO(`${y}-01-01`, "00:00")!, pragueLocalToISO(`${Number(y) + 1}-01-01`, "00:00")!] as const;
 
   // Timeline (type is filtered in memory so the chips can show counts)
   let timelineQ = supabase
     .from("journal_entries")
-    .select("id, occurred_at, type, text, garden_item_id, crop_pk, weather, photos, from_task_id, harvest_kg")
-    .eq("user_id", ctx.userId)
+    .select("id, user_id, occurred_at, type, text, garden_item_id, crop_pk, weather, photos, from_task_id, harvest_kg")
     .or(gardenScope)
     .order("occurred_at", { ascending: false })
     .limit(LIMIT);
@@ -98,11 +100,11 @@ export default async function JournalPage(props: PageProps<"/denik">) {
   const [timelineRes, itemsRes, harvestRes, prevRes, monthRes, cropUseRes, oldestRes, taskRes, forecast] = await Promise.all([
     timelineQ,
     supabase.from("garden_items").select("id, name, plantable").eq("garden_id", garden.id).order("plantable", { ascending: false }).order("name"),
-    supabase.from("journal_entries").select("crop_pk, harvest_kg").eq("user_id", ctx.userId).or(gardenScope).eq("type", "harvest").not("harvest_kg", "is", null).gte("occurred_at", hFrom).lt("occurred_at", hTo).limit(2000),
-    supabase.from("journal_entries").select("occurred_at, text, weather").eq("user_id", ctx.userId).or(gardenScope).gte("occurred_at", prevFrom).lt("occurred_at", prevTo).limit(50),
-    supabase.from("journal_entries").select("occurred_at").eq("user_id", ctx.userId).or(gardenScope).gte("occurred_at", monthFrom).limit(1000),
-    supabase.from("journal_entries").select("crop_pk").eq("user_id", ctx.userId).or(gardenScope).not("crop_pk", "is", null).limit(2000),
-    supabase.from("journal_entries").select("occurred_at").eq("user_id", ctx.userId).or(gardenScope).order("occurred_at", { ascending: true }).limit(1).maybeSingle(),
+    supabase.from("journal_entries").select("crop_pk, harvest_kg").or(gardenScope).eq("type", "harvest").not("harvest_kg", "is", null).gte("occurred_at", hFrom).lt("occurred_at", hTo).limit(2000),
+    supabase.from("journal_entries").select("occurred_at, text, weather").or(gardenScope).gte("occurred_at", prevFrom).lt("occurred_at", prevTo).limit(50),
+    supabase.from("journal_entries").select("occurred_at").or(gardenScope).gte("occurred_at", monthFrom).limit(1000),
+    supabase.from("journal_entries").select("crop_pk").or(gardenScope).not("crop_pk", "is", null).limit(2000),
+    supabase.from("journal_entries").select("occurred_at").or(gardenScope).order("occurred_at", { ascending: true }).limit(1).maybeSingle(),
     fromTaskId ? supabase.from("tasks").select("id, title, type, crop_pk, garden_item_id").eq("id", fromTaskId).maybeSingle() : Promise.resolve({ data: null }),
     getForecastSafe(garden.lat, garden.lon),
   ]);
@@ -134,12 +136,34 @@ export default async function JournalPage(props: PageProps<"/denik">) {
     const { data: signed, error } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(paths, SIGNED_URL_TTL);
     if (error) console.error("journal signed urls", error);
     for (const s of signed ?? []) if (s.path && s.signedUrl) urlMap.set(s.path, s.signedUrl);
+    // Photos authored by other members of a shared garden live outside the user's
+    // storage folder, so the user client cannot sign them. Every path here comes
+    // from an entry that already passed RLS (can_view_garden), so signing the rest
+    // with the admin client is safe.
+    const missing = [...new Set(paths.filter((p) => !urlMap.has(p)))];
+    if (missing.length) {
+      const admin = createAdminClient();
+      const { data: adminSigned, error: adminErr } = await admin.storage.from(PHOTO_BUCKET).createSignedUrls(missing, SIGNED_URL_TTL);
+      if (adminErr) console.error("journal signed urls (admin)", adminErr);
+      for (const s of adminSigned ?? []) if (s.path && s.signedUrl) urlMap.set(s.path, s.signedUrl);
+    }
+  }
+
+  // Names of co-authors on a shared garden (profiles are own-read only; these authors
+  // are members of a garden the user can view, so the admin lookup is scoped and safe).
+  const authorMap = new Map<string, string>();
+  const otherAuthorIds = [...new Set(typeFiltered.map((r) => r.user_id).filter((id) => id !== ctx.userId))];
+  if (otherAuthorIds.length) {
+    const admin = createAdminClient();
+    const { data: authors } = await admin.from("profiles").select("id, first_name, last_name, nickname").in("id", otherAuthorIds);
+    for (const a of authors ?? []) authorMap.set(a.id, displayName(a));
   }
 
   // Timeline grouped by month → day
   const months: MonthGroup[] = [];
   for (const r of typeFiltered) {
     const local = isoToPragueLocal(r.occurred_at);
+    const own = r.user_id === ctx.userId;
     const entry: TimelineEntry = {
       id: r.id,
       type: r.type,
@@ -152,6 +176,8 @@ export default async function JournalPage(props: PageProps<"/denik">) {
       photos: (r.photos ?? []).map((p) => ({ path: p, url: urlMap.get(p) ?? null })),
       fromTask: Boolean(r.from_task_id),
       harvestKg: r.harvest_kg,
+      own,
+      author: own ? null : (authorMap.get(r.user_id) ?? "Člen zahrady"),
     };
     const mKey = local.date.slice(0, 7);
     let month = months.at(-1);
@@ -251,6 +277,7 @@ export default async function JournalPage(props: PageProps<"/denik">) {
             key={`${fromTaskId ?? ""}|${datum ?? ""}|${filters.plodina ?? ""}`}
             userId={ctx.userId}
             gardenId={garden.id}
+            canEdit={garden.role !== "viewer"}
             items={items}
             weatherHint={weatherHint}
             prefill={prefill}

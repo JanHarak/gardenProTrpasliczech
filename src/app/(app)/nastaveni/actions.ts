@@ -138,6 +138,7 @@ async function ownGarden(gardenId: string) {
 export async function renameGarden(gardenId: string, name: string): Promise<Result> {
   const { garden } = await ownGarden(gardenId);
   if (!garden) return fail("Zahrada nenalezena.");
+  if (garden.role === "viewer") return fail("Na úpravy této zahrady nemáte oprávnění.");
   const clean = name.trim().slice(0, 80);
   if (!clean) return fail("Zadejte název zahrady.");
   const supabase = await createClient();
@@ -150,6 +151,7 @@ export async function renameGarden(gardenId: string, name: string): Promise<Resu
 export async function deleteGarden(gardenId: string, confirmName: string): Promise<Result> {
   const { ctx, garden } = await ownGarden(gardenId);
   if (!garden) return fail("Zahrada nenalezena.");
+  if (garden.role !== "owner") return fail("Smazat zahradu může jen její vlastník.");
   if (confirmName.trim() !== garden.name.trim()) return fail("Název zahrady nesouhlasí.");
   const supabase = await createClient();
   const { error } = await supabase.from("gardens").delete().eq("id", gardenId);
@@ -167,6 +169,7 @@ export async function deleteGarden(gardenId: string, confirmName: string): Promi
 export async function setGardenShare(gardenId: string, on: boolean): Promise<{ ok: true; token: string | null } | { error: string }> {
   const { garden } = await ownGarden(gardenId);
   if (!garden) return { error: "Zahrada nenalezena." };
+  if (garden.role !== "owner") return { error: "Veřejný odkaz může spravovat jen vlastník zahrady." };
   const token = on ? garden.share_token ?? randomBytes(15).toString("base64url") : null;
   const supabase = await createClient();
   const { error } = await supabase.from("gardens").update({ share_token: token, updated_at: new Date().toISOString() }).eq("id", gardenId);
@@ -179,6 +182,7 @@ export async function setGardenShare(gardenId: string, on: boolean): Promise<{ o
 export async function regenerateShare(gardenId: string): Promise<{ ok: true; token: string } | { error: string }> {
   const { garden } = await ownGarden(gardenId);
   if (!garden) return { error: "Zahrada nenalezena." };
+  if (garden.role !== "owner") return { error: "Veřejný odkaz může spravovat jen vlastník zahrady." };
   const token = randomBytes(15).toString("base64url");
   const supabase = await createClient();
   const { error } = await supabase.from("gardens").update({ share_token: token }).eq("id", gardenId);

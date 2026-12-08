@@ -20,6 +20,7 @@ type Msg = { text: string; ok: boolean } | null;
 export function JournalWorkspace({
   userId,
   gardenId,
+  canEdit,
   items,
   weatherHint,
   prefill,
@@ -31,6 +32,8 @@ export function JournalWorkspace({
 }: {
   userId: string;
   gardenId: string;
+  /** False for a viewer of a shared garden: no new entries, no edit/delete. */
+  canEdit: boolean;
   items: ItemOption[];
   weatherHint: string | null;
   prefill: Draft | null;
@@ -127,12 +130,18 @@ export function JournalWorkspace({
 
   return (
     <>
-      <section aria-labelledby="new-h" className="hidden flex-col gap-3 rounded-2xl border border-border bg-surface p-[18px] min-[600px]:flex">
-        <h2 id="new-h" className="m-0 text-base font-bold">
-          Nový zápis
-        </h2>
-        <EntryForm key={`panel-${panelKey}`} {...formProps} initial={panelKey === 0 ? initial : emptyDraft()} variant="panel" onSaved={onSaved} autoFocus={autoOpen && panelKey === 0} />
-      </section>
+      {canEdit ? (
+        <section aria-labelledby="new-h" className="hidden flex-col gap-3 rounded-2xl border border-border bg-surface p-[18px] min-[600px]:flex">
+          <h2 id="new-h" className="m-0 text-base font-bold">
+            Nový zápis
+          </h2>
+          <EntryForm key={`panel-${panelKey}`} {...formProps} initial={panelKey === 0 ? initial : emptyDraft()} variant="panel" onSaved={onSaved} autoFocus={autoOpen && panelKey === 0} />
+        </section>
+      ) : (
+        <p className="m-0 rounded-2xl border border-border bg-surface px-[18px] py-3.5 text-sm text-muted">
+          Tuto zahradu máte sdílenou jen pro čtení. Zápisy do deníku může přidávat její vlastník nebo člen s oprávněním k úpravám.
+        </p>
+      )}
 
       <p role="status" className={msg ? "m-0 text-[13px] font-semibold" : "sr-only"} style={{ color: msg?.ok ? "var(--color-primary-dark)" : "var(--color-danger)" }}>
         {msg?.text ?? ""}
@@ -188,15 +197,17 @@ export function JournalWorkspace({
         {truncated ? <p className="m-0 text-center text-[13px] text-muted">Zobrazeny jsou nejnovější zápisy. Starší najdete po výběru roku ve filtrech.</p> : null}
       </div>
 
-      <button
-        type="button"
-        onClick={() => setSheet({ mode: "new" })}
-        className="fixed right-5 bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 flex h-14 cursor-pointer items-center gap-2 rounded-[18px] border-0 bg-primary px-5 text-[15px] font-bold text-on-primary shadow-[0_8px_20px_rgba(46,125,50,0.35)] min-[600px]:hidden"
-      >
-        <Icon name="plus" size={20} strokeWidth={2.5} />
-        Zápis
-        <span className="sr-only"> – nový zápis do deníku</span>
-      </button>
+      {canEdit ? (
+        <button
+          type="button"
+          onClick={() => setSheet({ mode: "new" })}
+          className="fixed right-5 bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 flex h-14 cursor-pointer items-center gap-2 rounded-[18px] border-0 bg-primary px-5 text-[15px] font-bold text-on-primary shadow-[0_8px_20px_rgba(46,125,50,0.35)] min-[600px]:hidden"
+        >
+          <Icon name="plus" size={20} strokeWidth={2.5} />
+          Zápis
+          <span className="sr-only"> – nový zápis do deníku</span>
+        </button>
+      ) : null}
 
       <Sheet open={sheet !== null} onClose={() => setSheet(null)} title={sheet?.mode === "edit" ? "Upravit zápis" : "Nový zápis"}>
         {sheet ? (

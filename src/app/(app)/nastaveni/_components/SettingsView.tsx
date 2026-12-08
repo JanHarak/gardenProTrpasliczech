@@ -24,7 +24,16 @@ export type GardenInfo = {
   garden_type: Enums["garden_type"] | null;
   size_category: Enums["garden_size"] | null;
   share_token: string | null;
+  /** The current user's role in this garden. */
+  role: "owner" | Enums["garden_role"];
+  /** True when the garden belongs to someone else and is shared with the user. */
+  shared: boolean;
 };
+
+/** A person the selected (owned) garden is shared with. */
+export type GardenMemberInfo = { userId: string; name: string; role: Enums["garden_role"]; createdAt: string };
+/** A pending invite link for the selected (owned) garden. */
+export type GardenInviteInfo = { id: string; role: Enums["garden_role"]; url: string; expiresAt: string };
 
 export type ProfileInfo = {
   first_name: string;
@@ -46,6 +55,10 @@ export type SettingsProps = {
   prefs: Preferences;
   gardens: GardenInfo[];
   selectedGardenId: string | null;
+  /** Members of the selected garden (only when the user owns it). */
+  members: GardenMemberInfo[];
+  /** Pending invites for the selected garden (only when the user owns it). */
+  invites: GardenInviteInfo[];
   crops: string[];
   googleEmail: string | null;
   hasPassword: boolean;

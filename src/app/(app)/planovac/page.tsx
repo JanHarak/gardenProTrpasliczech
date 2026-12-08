@@ -82,6 +82,7 @@ export default async function PlannerPage({ searchParams }: PageProps<"/planovac
       currentYear={year}
       currentSeason={season}
       pendingCropPk={pendingPk}
+      readOnly={garden.role === "viewer"}
     />
   );
 }

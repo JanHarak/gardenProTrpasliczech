@@ -58,7 +58,9 @@ function cleanPlanting(p: PlanPlanting) {
 export async function syncPlan(input: SyncInput): Promise<{ ok: true } | { error: string }> {
   const ctx = await getAppContext();
   const gardenId = input.gardenId;
-  if (!ctx.gardens.some((g) => g.id === gardenId)) return { error: "Zahrada nenalezena." };
+  const garden = ctx.gardens.find((g) => g.id === gardenId);
+  if (!garden) return { error: "Zahrada nenalezena." };
+  if (garden.role === "viewer") return { error: "Tuto zahradu máte sdílenou jen pro čtení." };
   const supabase = await createClient();
 
   if (input.garden) {
@@ -105,7 +107,9 @@ export async function syncPlan(input: SyncInput): Promise<{ ok: true } | { error
 /** Hide the 3-step setup guide. */
 export async function dismissSetup(gardenId: string) {
   const ctx = await getAppContext();
-  if (!ctx.gardens.some((g) => g.id === gardenId)) return { error: "Zahrada nenalezena." };
+  const garden = ctx.gardens.find((g) => g.id === gardenId);
+  if (!garden) return { error: "Zahrada nenalezena." };
+  if (garden.role === "viewer") return { error: "Tuto zahradu máte sdílenou jen pro čtení." };
   const supabase = await createClient();
   await supabase.from("gardens").update({ setup_dismissed: true }).eq("id", gardenId);
   return { ok: true };

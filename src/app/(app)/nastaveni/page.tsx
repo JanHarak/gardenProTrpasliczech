@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { displayName, getAppContext, initials } from "@/lib/app-context";
 import { MONTHS_GEN } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
-import { SettingsView, type SectionKey, type SessionInfo } from "./_components/SettingsView";
+import { requestOrigin } from "../../auth/_lib/redirect";
+import { SettingsView, type GardenInviteInfo, type GardenMemberInfo, type SectionKey, type SessionInfo } from "./_components/SettingsView";
 
 export const metadata: Metadata = { title: "Nastavení a profil" };
 
@@ -61,6 +62,20 @@ export default async function SettingsPage({ searchParams }: PageProps<"/nastave
   const cropPks = (growing ?? []).map((g) => g.crop_pk);
   const { data: crops } = cropPks.length ? await supabase.from("crops").select("name").in("crop_pk", cropPks).order("name") : { data: [] };
 
+  // Sharing: members and pending invites of the selected garden, only if the user owns it.
+  let members: GardenMemberInfo[] = [];
+  let invites: GardenInviteInfo[] = [];
+  if (ctx.garden?.role === "owner") {
+    const gardenId = ctx.garden.id;
+    const [memberRes, inviteRes, origin] = await Promise.all([
+      supabase.rpc("list_garden_members", { p_garden: gardenId }),
+      supabase.rpc("list_garden_invites", { p_garden: gardenId }),
+      requestOrigin(),
+    ]);
+    members = (memberRes.data ?? []).map((m) => ({ userId: m.user_id, name: m.name, role: m.role, createdAt: m.created_at }));
+    invites = (inviteRes.data ?? []).map((i) => ({ id: i.id, role: i.role, url: `${origin}/pozvanka/${i.token}`, expiresAt: i.expires_at }));
+  }
+
   const fmt = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
   const sessionList: SessionInfo[] = (sessions ?? []).map((s) => ({
     id: s.id,
@@ -98,8 +113,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/nastave
         garden_type: g.garden_type,
         size_category: g.size_category,
         share_token: g.share_token,
+        role: g.role,
+        shared: g.shared,
       }))}
       selectedGardenId={ctx.garden?.id ?? null}
+      members={members}
+      invites={invites}
       crops={(crops ?? []).map((c) => c.name ?? "").filter(Boolean)}
       googleEmail={google ? ((google.identity_data?.email as string | undefined) ?? ctx.email ?? "") : null}
       hasPassword={hasPassword}
