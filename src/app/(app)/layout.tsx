@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { BottomNav } from "@/components/shell/BottomNav";
+import { NavProgress } from "@/components/shell/NavProgress";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TabletNav } from "@/components/shell/TabletNav";
 import { displayName, getAppContext, initials } from "@/lib/app-context";
@@ -11,6 +13,9 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const ctx = await getAppContext();
   return (
     <div className="flex min-h-dvh bg-background">
+      <Suspense fallback={null}>
+        <NavProgress />
+      </Suspense>
       <Sidebar
         name={displayName(ctx.profile)}
         initials={initials(ctx.profile)}

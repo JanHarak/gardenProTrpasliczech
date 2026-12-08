@@ -5,6 +5,7 @@ import type { AppContext } from "@/lib/app-context";
 import { todayISO } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import type { AppCategory } from "@/lib/types";
+import type { CatalogSort } from "./filters";
 
 export type CatalogCrop = {
   crop_pk: number;
@@ -62,13 +63,23 @@ export function fold(s: string): string {
 
 const collator = new Intl.Collator("cs-CZ");
 
-/** Common crops first, then crops with known dates, then alphabetically (Czech collation). */
-export function sortCatalog(list: CatalogCrop[]): CatalogCrop[] {
+const DIFFICULTY_ORDER: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
+const difficultyRank = (d: CatalogCrop["difficulty"]) => (d ? DIFFICULTY_ORDER[d] ?? 3 : 3);
+
+/**
+ * Orders the catalog by the chosen mode. "doporucene" (default): common crops
+ * first, then crops with known dates, then A–Z. "nazev": A–Z. "obtiznost":
+ * easy → hard, then A–Z. Czech collation throughout.
+ */
+export function sortCatalog(list: CatalogCrop[], sort: CatalogSort = "doporucene"): CatalogCrop[] {
+  const byName = (a: CatalogCrop, b: CatalogCrop) => collator.compare(a.name, b.name);
+  if (sort === "nazev") return [...list].sort(byName);
+  if (sort === "obtiznost") return [...list].sort((a, b) => difficultyRank(a.difficulty) - difficultyRank(b.difficulty) || byName(a, b));
   return [...list].sort(
     (a, b) =>
       Number(b.is_common) - Number(a.is_common) ||
       Number(b.sow.length + b.harvest.length > 0) - Number(a.sow.length + a.harvest.length > 0) ||
-      collator.compare(a.name, b.name),
+      byName(a, b),
   );
 }
 

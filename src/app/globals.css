@@ -358,3 +358,13 @@ body {
     break-inside: avoid;
   }
 }
+
+/* Top navigation progress bar (components/shell/NavProgress) */
+@keyframes zc-nav-slide {
+  from {
+    transform: translateX(-160%);
+  }
+  to {
+    transform: translateX(560%);
+  }
+}

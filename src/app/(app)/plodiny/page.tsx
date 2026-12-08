@@ -4,7 +4,7 @@ import { EmptyState, Page } from "@/components/ui";
 import { getAppContext } from "@/lib/app-context";
 import { MONTHS_LOC, plural, todayISO } from "@/lib/dates";
 import { AutoLoadMore } from "./_components/AutoLoadMore";
-import { CatalogSearch, FilterBar, NowToggles, ResetFilters } from "./_components/CatalogControls";
+import { CatalogSearch, FilterBar, NowToggles, ResetFilters, SortControl } from "./_components/CatalogControls";
 import { CropCard } from "./_components/CropCard";
 import { filtersToHref, hasActiveFilters, PAGE_SIZE, parseFilters } from "./_lib/filters";
 import { fold, loadCatalog, loadUserCropState, sortCatalog, type CatalogCrop } from "./_lib/queries";
@@ -25,7 +25,7 @@ export default async function PlodinyPage(props: PageProps<"/plodiny">) {
     loadError = true;
   }
   const user = await loadUserCropState(ctx);
-  const sorted = sortCatalog(catalog);
+  const sorted = sortCatalog(catalog, filters.sort);
 
   const q = fold(filters.q.trim());
   const list = sorted.filter((c) => {
@@ -87,9 +87,12 @@ export default async function PlodinyPage(props: PageProps<"/plodiny">) {
       <FilterBar filters={filters} />
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
-        <span aria-live="polite">
-          Zobrazeno {shown.length} z {list.length}
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span aria-live="polite">
+            Zobrazeno {shown.length} z {list.length}
+          </span>
+          <SortControl filters={filters} />
+        </div>
         <span className="flex gap-3.5" aria-hidden="true">
           <span className="flex items-center gap-1.5">
             <span className="h-[5px] w-3.5 rounded-[3px]" style={{ background: "var(--type-sow-fg)" }} />

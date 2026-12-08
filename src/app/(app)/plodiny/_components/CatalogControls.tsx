@@ -3,9 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons";
+import { startNav } from "@/components/shell/nav-progress";
 import { CATEGORY_LABELS } from "@/lib/labels";
 import type { AppCategory } from "@/lib/types";
-import { filtersToHref, type CatalogFilters } from "../_lib/filters";
+import { filtersToHref, SORT_LABELS, SORTS, type CatalogFilters, type CatalogSort } from "../_lib/filters";
 
 function useCatalogNav(filters: CatalogFilters) {
   const router = useRouter();
@@ -13,6 +14,7 @@ function useCatalogNav(filters: CatalogFilters) {
   const go = (patch: Partial<CatalogFilters>, replace = false) => {
     // any filter change resets "load more"
     const href = filtersToHref({ ...filters, limit: 0, ...patch });
+    startNav(); // show the top progress bar while the next render streams in
     startTransition(() => {
       if (replace) router.replace(href, { scroll: false });
       else router.push(href, { scroll: false });
@@ -129,6 +131,27 @@ export function FilterBar({ filters }: { filters: CatalogFilters }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Sort dropdown (Doporučené / Název / Obtížnost). */
+export function SortControl({ filters }: { filters: CatalogFilters }) {
+  const { go, pending } = useCatalogNav(filters);
+  return (
+    <label className="flex items-center gap-1.5 font-semibold text-ink-soft" aria-busy={pending}>
+      Řadit:
+      <select
+        value={filters.sort}
+        onChange={(e) => go({ sort: e.target.value as CatalogSort })}
+        className="min-h-9 cursor-pointer rounded-lg border border-border-strong bg-surface px-2 py-1 text-[13px] font-semibold text-ink outline-none focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        {SORTS.map((s) => (
+          <option key={s} value={s}>
+            {SORT_LABELS[s]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
