@@ -3,7 +3,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "./supabase/server";
-import type { Garden, Preferences, Profile } from "./types";
+import type { GardenWithRole, Preferences, Profile } from "./types";
 
 export type AppContext = {
   userId: string;
@@ -11,9 +11,10 @@ export type AppContext = {
   provider: string | null;
   profile: Profile;
   prefs: Preferences;
-  gardens: Garden[];
+  /** Owned gardens first, then gardens shared with the user; each carries the user's role. */
+  gardens: GardenWithRole[];
   /** Currently selected garden (preferences.selected_garden_id, else the first) or null before onboarding */
-  garden: Garden | null;
+  garden: GardenWithRole | null;
 };
 
 /**
@@ -27,16 +28,26 @@ export const getAppContext = cache(async (): Promise<AppContext> => {
   if (!claims?.sub) redirect("/prihlaseni");
 
   const userId = claims.sub;
-  const [{ data: profile }, { data: prefs }, { data: gardens }] = await Promise.all([
+  // RLS returns owned gardens plus any shared with the user; garden_members tells us the role.
+  const [{ data: profile }, { data: prefs }, { data: gardens }, { data: memberships }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
     supabase.from("preferences").select("*").eq("user_id", userId).maybeSingle(),
-    supabase.from("gardens").select("*").eq("user_id", userId).order("created_at"),
+    supabase.from("gardens").select("*").order("created_at"),
+    supabase.from("garden_members").select("garden_id, role").eq("user_id", userId),
   ]);
 
   // The auth trigger creates both rows; if they are missing the account is broken.
   if (!profile || !prefs) redirect("/prihlaseni?chyba=profil");
 
-  const list = gardens ?? [];
+  const roleByGarden = new Map((memberships ?? []).map((m) => [m.garden_id, m.role]));
+  const list: GardenWithRole[] = (gardens ?? [])
+    .map((g) => {
+      const owned = g.user_id === userId;
+      const role: GardenWithRole["role"] = owned ? "owner" : (roleByGarden.get(g.id) ?? "viewer");
+      return { ...g, role, shared: !owned };
+    })
+    // Owned gardens first, then shared; stable within each group (already ordered by created_at).
+    .sort((a, b) => Number(a.shared) - Number(b.shared));
   const garden = list.find((g) => g.id === prefs.selected_garden_id) ?? list[0] ?? null;
   const appMeta = (claims as { app_metadata?: { provider?: string } }).app_metadata;
 
@@ -52,10 +63,10 @@ export const getAppContext = cache(async (): Promise<AppContext> => {
 });
 
 /** Same as getAppContext, but sends users without a finished onboarding to the wizard. */
-export async function requireOnboarded(): Promise<AppContext & { garden: Garden }> {
+export async function requireOnboarded(): Promise<AppContext & { garden: GardenWithRole }> {
   const ctx = await getAppContext();
   if (!ctx.garden) redirect("/pruvodce");
-  return ctx as AppContext & { garden: Garden };
+  return ctx as AppContext & { garden: GardenWithRole };
 }
 
 export function displayName(p: Pick<Profile, "first_name" | "last_name" | "nickname">) {

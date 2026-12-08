@@ -27,6 +27,15 @@ export type JournalType = Enums["journal_type"];
 export type Season = Enums["season"];
 export type AppCategory = Enums["app_category"];
 
+/** Access level to a garden: its owner, or an invited editor / viewer. */
+export type GardenRole = "owner" | Enums["garden_role"];
+/** A garden plus the current user's role in it (and whether it is shared with them). */
+export type GardenWithRole = Garden & { role: GardenRole; shared: boolean };
+/** Owner and editor may change a garden's contents; viewer is read-only. */
+export function canEditRole(role: GardenRole): boolean {
+  return role !== "viewer";
+}
+
 export type CropStep = { title: string; when?: string; text: string };
 export type GrowthStage = { name: string; days: number };
 export type WeatherSnapshot = { temp: number; code: number; label: string };

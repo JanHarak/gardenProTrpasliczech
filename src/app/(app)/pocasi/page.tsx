@@ -27,7 +27,7 @@ export default async function PocasiPage() {
     <PageHeader
       eyebrow={`${place}${forecast ? ` · aktualizováno v ${pragueClock(forecast.fetchedAt)}` : ""}`}
       title="Počasí pro zahradu"
-      actions={<GardenSwitcher gardens={ctx.gardens.map((g) => ({ id: g.id, name: g.name }))} selectedId={garden.id} />}
+      actions={<GardenSwitcher gardens={ctx.gardens.map((g) => ({ id: g.id, name: g.name, shared: g.shared }))} selectedId={garden.id} />}
     />
   );
 

@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import { selectGarden } from "@/app/actions/garden";
 
 /** Header garden switcher (Zahrada u domu / Chata). Data on every screen follow the selected garden. */
-export function GardenSwitcher({ gardens, selectedId }: { gardens: { id: string; name: string }[]; selectedId: string | null }) {
+export function GardenSwitcher({ gardens, selectedId }: { gardens: { id: string; name: string; shared?: boolean }[]; selectedId: string | null }) {
   const [pending, start] = useTransition();
   if (gardens.length < 2) return null;
   return (
@@ -19,6 +19,7 @@ export function GardenSwitcher({ gardens, selectedId }: { gardens: { id: string;
         {gardens.map((g) => (
           <option key={g.id} value={g.id}>
             {g.name}
+            {g.shared ? " · sdílená" : ""}
           </option>
         ))}
       </select>

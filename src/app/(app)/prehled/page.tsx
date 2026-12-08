@@ -100,7 +100,7 @@ export default async function PrehledPage() {
         title={`${greeting()}, ${vocative(first)}`}
         actions={
           <>
-            <GardenSwitcher gardens={ctx.gardens.map((g) => ({ id: g.id, name: g.name }))} selectedId={garden.id} />
+            <GardenSwitcher gardens={ctx.gardens.map((g) => ({ id: g.id, name: g.name, shared: g.shared }))} selectedId={garden.id} />
             <form action="/plodiny" method="get" role="search" className="max-[599px]:hidden">
               <label className="flex min-h-11 min-w-[220px] items-center gap-2 rounded-[10px] border border-border-strong bg-surface px-3.5">
                 <Icon name="search" size={18} className="text-muted" />

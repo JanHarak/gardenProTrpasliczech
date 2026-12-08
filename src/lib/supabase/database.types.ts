@@ -141,6 +141,51 @@ export type Database = {
           },
         ]
       }
+      garden_invites: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          created_by: string
+          expires_at: string
+          garden_id: string
+          id: string
+          role: Database["public"]["Enums"]["garden_role"]
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          created_by: string
+          expires_at?: string
+          garden_id: string
+          id?: string
+          role?: Database["public"]["Enums"]["garden_role"]
+          token: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          garden_id?: string
+          id?: string
+          role?: Database["public"]["Enums"]["garden_role"]
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "garden_invites_garden_id_fkey"
+            columns: ["garden_id"]
+            isOneToOne: false
+            referencedRelation: "gardens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       garden_items: {
         Row: {
           confirmed: boolean
@@ -200,6 +245,39 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "garden_items_garden_id_fkey"
+            columns: ["garden_id"]
+            isOneToOne: false
+            referencedRelation: "gardens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      garden_members: {
+        Row: {
+          created_at: string
+          garden_id: string
+          invited_by: string | null
+          role: Database["public"]["Enums"]["garden_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          garden_id: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["garden_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          garden_id?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["garden_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "garden_members_garden_id_fkey"
             columns: ["garden_id"]
             isOneToOne: false
             referencedRelation: "gardens"
@@ -916,9 +994,48 @@ export type Database = {
       }
     }
     Functions: {
+      accept_garden_invite: { Args: { p_token: string }; Returns: string }
+      create_garden_invite: {
+        Args: {
+          p_garden: string
+          p_role: Database["public"]["Enums"]["garden_role"]
+          p_ttl?: string
+        }
+        Returns: string
+      }
       encyclopedia_submit: {
         Args: { p_crop: number; p_payload: Json }
         Returns: number
+      }
+      get_garden_invite: {
+        Args: { p_token: string }
+        Returns: {
+          garden_id: string
+          garden_name: string
+          owner_name: string
+          role: Database["public"]["Enums"]["garden_role"]
+          valid: boolean
+        }[]
+      }
+      leave_garden: { Args: { p_garden: string }; Returns: undefined }
+      list_garden_invites: {
+        Args: { p_garden: string }
+        Returns: {
+          created_at: string
+          expires_at: string
+          id: string
+          role: Database["public"]["Enums"]["garden_role"]
+          token: string
+        }[]
+      }
+      list_garden_members: {
+        Args: { p_garden: string }
+        Returns: {
+          created_at: string
+          name: string
+          role: Database["public"]["Enums"]["garden_role"]
+          user_id: string
+        }[]
       }
       my_sessions: {
         Args: Record<PropertyKey, never>
@@ -930,12 +1047,18 @@ export type Database = {
           user_agent: string
         }[]
       }
+      remove_garden_member: {
+        Args: { p_garden: string; p_user: string }
+        Returns: undefined
+      }
+      revoke_garden_invite: { Args: { p_id: string }; Returns: undefined }
       revoke_session: { Args: { session_id: string }; Returns: undefined }
     }
     Enums: {
       app_category: "vegetable" | "fruit" | "herb" | "flower"
       difficulty: "easy" | "medium" | "hard"
       experience_level: "beginner" | "intermediate" | "advanced"
+      garden_role: "viewer" | "editor"
       garden_size: "lt50" | "50_200" | "200_500" | "gt500"
       garden_type: "house" | "cottage" | "allotment" | "balcony"
       item_kind:
@@ -1103,6 +1226,7 @@ export const Constants = {
       app_category: ["vegetable", "fruit", "herb", "flower"],
       difficulty: ["easy", "medium", "hard"],
       experience_level: ["beginner", "intermediate", "advanced"],
+      garden_role: ["viewer", "editor"],
       garden_size: ["lt50", "50_200", "200_500", "gt500"],
       garden_type: ["house", "cottage", "allotment", "balcony"],
       item_kind: [
