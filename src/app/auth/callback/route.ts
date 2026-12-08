@@ -23,6 +23,11 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${origin}${next}`);
+    // Pojistka: jednorazovy kod lze smenit jen jednou. Pokud dojde k druhemu
+    // (soubeznemu) pozadavku na callback, prvni session uz je nastavena a druha
+    // smena selze. Nez ukazeme chybu, overime, zda uzivatel uz prihlasen neni.
+    const { data } = await supabase.auth.getClaims();
+    if (data?.claims?.sub) return NextResponse.redirect(`${origin}${next}`);
     console.error("auth callback", error.message);
   }
 

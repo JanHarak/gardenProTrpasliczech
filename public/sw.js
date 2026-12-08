@@ -8,7 +8,7 @@
  *
  * Bump VERSION when the shell or caching rules change.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = `zc-shell-${VERSION}`;
 const STATIC_CACHE = `zc-static-${VERSION}`;
 const PAGE_CACHE = `zc-pages-${VERSION}`;
@@ -34,7 +34,11 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(keys.filter((k) => k.startsWith("zc-") && !KNOWN.includes(k)).map((k) => caches.delete(k)));
-      if (self.registration.navigationPreload) await self.registration.navigationPreload.enable().catch(() => undefined);
+      // Navigation preload vypnuto zamerne: u navigaci, ktere SW odmitne (napr. /auth/*),
+      // preload vystreli druhy soubezny pozadavek na stejnou URL. U /auth/callback?code=...
+      // to znamena dvoji smenu jednorazoveho OAuth kodu -> prvni projde a nastavi session,
+      // druha selze a presmeruje na chybu (uzivatel po Google loginu videl chybu, az po refreshi prihlasen).
+      if (self.registration.navigationPreload) await self.registration.navigationPreload.disable().catch(() => undefined);
       await self.clients.claim();
     })(),
   );
