@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
 import { getForecastSafe } from "@/lib/weather";
 import type { CadastreSelection } from "@/app/(app)/zahrada/nova/_lib/geo";
+import { insertGardenRow } from "@/app/(app)/zahrada/nova/_lib/create";
 import { gardenDimensions, starterItems } from "./starter";
 
 type GardenType = Database["public"]["Enums"]["garden_type"];
@@ -78,7 +79,15 @@ function sanitize(input: WizardInput) {
     },
     digestTime: TIMES.includes(input.digestTime) ? input.digestTime : "07:00",
     step: Math.max(0, Math.min(5, Math.round(input.step || 0))),
+    cadastre: sanitizeCadastre(input.cadastre),
   };
+}
+
+/** Gate the cadastre selection; detailed clamping happens in insertGardenRow. */
+function sanitizeCadastre(c: CadastreSelection | null): CadastreSelection | null {
+  if (!c) return null;
+  const ok = Number.isFinite(c.width) && c.width >= 1 && c.width <= 999 && Number.isFinite(c.length) && c.length >= 1 && c.length <= 999 && Number.isFinite(c.lat) && Number.isFinite(c.lon);
+  return ok ? c : null;
 }
 
 /**
@@ -116,6 +125,30 @@ async function save(input: WizardInput, complete: boolean): Promise<WizardResult
       const { error } = await supabase.from("gardens").update(patch).eq("id", gardenId);
       if (error) return { ok: false, error: "Zahradu se nepodařilo uložit. Zkuste to prosím znovu." };
     }
+  } else if (v.cadastre) {
+    // Garden founded from a real cadastre plot: real outline, dimensions and
+    // buildings. No starterItems — their coordinates target the generic canvas
+    // and would land off the real outline.
+    const res = await insertGardenRow(supabase, ctx.userId, {
+      name: "Moje zahrada",
+      width: v.cadastre.width,
+      length: v.cadastre.length,
+      lat: v.cadastre.lat,
+      lon: v.cadastre.lon,
+      municipality: v.cadastre.municipality,
+      postcode: v.cadastre.postcode,
+      parcels: v.cadastre.parcels,
+      outline: v.cadastre.outline,
+      origin: v.cadastre.origin,
+      northRotation: v.cadastre.northRotation,
+      boundaryApproximate: v.cadastre.boundaryApproximate,
+      buildings: v.cadastre.buildings,
+    });
+    if ("error" in res) {
+      console.error("wizard garden (cadastre)");
+      return { ok: false, error: "Zahradu se nepodařilo založit. Zkuste to prosím znovu." };
+    }
+    gardenId = res.id;
   } else {
     const { data: garden, error } = await supabase
       .from("gardens")
