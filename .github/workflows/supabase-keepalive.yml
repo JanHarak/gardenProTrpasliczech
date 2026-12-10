@@ -1,11 +1,11 @@
 name: Supabase keep-alive
 
 # Udržuje Supabase projekt (free tier) aktivní - bez aktivity se po ~7 dnech
-# uspí. Jednoduchý GET na REST endpoint (anonymně, veřejná publishable klíč),
-# který sáhne na databázi. Odpověď se nekontroluje, job neselže na HTTP stavu.
+# uspí. Jednoduchý GET na REST endpoint (anonymně), který sáhne na databázi.
+# Odpověď se nekontroluje, job neselže na HTTP stavu.
 #
-# URL a klíč jsou veřejné (publishable), takže to funguje bez nastavení.
-# Volitelně lze přepsat repo secrets SUPABASE_URL a SUPABASE_ANON_KEY.
+# Vyžaduje repo secret SUPABASE_ANON_KEY (publishable klíč). URL je veřejná,
+# volitelně přepsatelná přes secret SUPABASE_URL.
 
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
       - name: Ping Supabase REST
         run: |
           URL="${{ secrets.SUPABASE_URL || 'https://nqrnryerfiafwbtielxy.supabase.co' }}"
-          KEY="${{ secrets.SUPABASE_ANON_KEY || 'sb_publishable_pfJqKAh1WkYwDkjDxDsGkg_ZRt4Yo2c' }}"
+          KEY="${{ secrets.SUPABASE_ANON_KEY }}"
           curl -sS -o /dev/null -w "keep-alive HTTP %{http_code}\n" \
             "$URL/rest/v1/crops?select=crop_pk&limit=1" \
             -H "apikey: $KEY"
