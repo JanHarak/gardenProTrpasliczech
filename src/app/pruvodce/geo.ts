@@ -1,7 +1,8 @@
 /**
  * Client-side geocoding for the wizard.
- * - Search: Open-Meteo geocoding (free, no key, CORS), Czech names, CZ only.
- *   Accepts a municipality name or a PSČ.
+ * - Search by name: Open-Meteo geocoding (free, no key, CORS), Czech names, CZ only.
+ * - Search by PSČ: OpenStreetMap Nominatim postcode search (Open-Meteo cannot
+ *   geocode postal codes, so a PSČ query goes here instead).
  * - Reverse ("Použít moji polohu"): OpenStreetMap Nominatim, falls back to
  *   plain coordinates when it is unavailable.
  */
@@ -28,10 +29,32 @@ type OpenMeteoPlace = {
   population?: number;
 };
 
+type NominatimPlace = {
+  lat: string;
+  lon: string;
+  address?: {
+    town?: string;
+    city?: string;
+    village?: string;
+    municipality?: string;
+    hamlet?: string;
+    suburb?: string;
+    county?: string;
+    region?: string;
+    state?: string;
+    postcode?: string;
+    country_code?: string;
+  };
+};
+
 export async function searchPlaces(query: string, signal?: AbortSignal): Promise<Place[]> {
   const raw = query.trim();
-  const isPostcode = /^\d{3}\s?\d{2}$/.test(raw);
-  const q = isPostcode ? raw.replace(/\s+/g, "") : raw;
+  if (/^\d{3}\s?\d{2}$/.test(raw)) return searchByPostcode(raw.replace(/\s+/g, ""), signal);
+  return searchByName(raw, signal);
+}
+
+/** Municipality name → Open-Meteo geocoding. */
+async function searchByName(q: string, signal?: AbortSignal): Promise<Place[]> {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=cs&format=json&countryCode=CZ`;
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`geocoding ${res.status}`);
@@ -49,9 +72,39 @@ export async function searchPlaces(query: string, signal?: AbortSignal): Promise
       municipality: r.name,
       region: r.admin1 ?? null,
       district: r.admin2 && r.admin2 !== r.name ? r.admin2.replace(/^Okres /, "okres ") : null,
-      postcode: isPostcode ? q : (r.postcodes?.[0] ?? null),
+      postcode: r.postcodes?.[0] ?? null,
       lat: r.latitude,
       lon: r.longitude,
+    });
+    if (places.length >= 6) break;
+  }
+  return places;
+}
+
+/** PSČ → Nominatim structured postcode search (Open-Meteo can't geocode postcodes). */
+async function searchByPostcode(psc: string, signal?: AbortSignal): Promise<Place[]> {
+  const url = `https://nominatim.openstreetmap.org/search?postalcode=${encodeURIComponent(psc)}&countrycodes=cz&format=jsonv2&addressdetails=1&limit=8&accept-language=cs`;
+  const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`geocoding ${res.status}`);
+  const data = (await res.json()) as NominatimPlace[];
+  const seen = new Set<string>();
+  const places: Place[] = [];
+  for (const r of data ?? []) {
+    const a = r.address ?? {};
+    if (a.country_code && a.country_code !== "cz") continue;
+    const name = a.town ?? a.city ?? a.village ?? a.municipality ?? a.hamlet ?? a.suburb ?? a.county;
+    const lat = Number(r.lat);
+    const lon = Number(r.lon);
+    if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    if (seen.has(name)) continue;
+    seen.add(name);
+    places.push({
+      municipality: name,
+      region: a.region ?? a.state ?? null,
+      district: a.county ? a.county.replace(/^Okres /, "okres ") : null,
+      postcode: a.postcode ? a.postcode.replace(/\s+/g, "") : psc,
+      lat,
+      lon,
     });
     if (places.length >= 6) break;
   }
