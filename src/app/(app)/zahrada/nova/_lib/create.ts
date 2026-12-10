@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { createClient } from "@/lib/supabase/server";
-import type { Json } from "@/lib/supabase/database.types";
+import type { Database, Json } from "@/lib/supabase/database.types";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
@@ -12,7 +12,9 @@ export type NewGardenInput = {
   lat?: number | null;
   lon?: number | null;
   municipality?: string | null;
+  region?: string | null;
   postcode?: string | null;
+  gardenType?: Database["public"]["Enums"]["garden_type"] | null;
   parcels?: { ku: string; kuCode: number; number: string; accuracy: string }[];
   outline?: { type: "MultiPolygon"; coordinates: number[][][][] } | null;
   origin?: { lat: number; lon: number } | null;
@@ -66,7 +68,9 @@ export async function insertGardenRow(supabase: Db, userId: string, input: NewGa
       lat,
       lon,
       municipality: input.municipality ? String(input.municipality).slice(0, 80) : null,
+      region: input.region ? String(input.region).slice(0, 120) : null,
       postcode: input.postcode ? String(input.postcode).replace(/\s/g, "").slice(0, 6) : null,
+      garden_type: input.gardenType ?? null,
       parcels: parcels as unknown as NonNullable<Json>,
       outline: outline as unknown as Json,
       origin: input.origin ? ({ lat: Number(input.origin.lat), lon: Number(input.origin.lon) } as Json) : null,

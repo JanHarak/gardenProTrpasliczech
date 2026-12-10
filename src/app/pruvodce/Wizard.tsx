@@ -94,6 +94,7 @@ export function Wizard({
   const [locMode, setLocMode] = useState<"katastr" | "obec">(initial.location ? "obec" : "katastr");
   const [pickerMode, setPickerMode] = useState<PickerMode>("mapa");
   const geoToken = useRef(0);
+  const geoCache = useRef<{ key: string; municipality: string | null; region: string | null; postcode: string | null } | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -128,18 +129,26 @@ export function Wizard({
       setLocation(null);
       return;
     }
-    const token = ++geoToken.current;
     const base = buildCadastreSelection(v, v.autoW, v.autoL);
-    setCadastre(base);
-    setLocation(base.municipality ? { municipality: base.municipality, region: base.region, postcode: base.postcode, lat: base.lat, lon: base.lon } : null);
+    const key = `${base.lat.toFixed(3)},${base.lon.toFixed(3)}`;
+    const cache = geoCache.current;
+    const apply = (municipality: string | null, region: string | null, postcode: string | null) => {
+      setCadastre({ ...base, municipality, region, postcode });
+      setLocation(municipality ? { municipality, region, postcode, lat: base.lat, lon: base.lon } : null);
+    };
+    // Optimistic: obec from ČÚZK, else the last resolved area — avoids blanking on parcel/building toggles.
+    apply(base.municipality ?? cache?.municipality ?? null, base.region ?? cache?.region ?? null, base.postcode ?? cache?.postcode ?? null);
+    // Reverse-geocode (kraj + obec for a map-only pick) once per plot area, not on every toggle.
+    if (cache?.key === key) return;
+    const token = ++geoToken.current;
     reverseGeocode(base.lat, base.lon)
       .then((rev) => {
         if (token !== geoToken.current) return;
         const municipality = base.municipality ?? rev.municipality ?? null;
         const region = rev.region ?? base.region ?? null;
         const postcode = base.postcode ?? rev.postcode ?? null;
-        setCadastre({ ...base, municipality, region, postcode });
-        setLocation(municipality ? { municipality, region, postcode, lat: base.lat, lon: base.lon } : null);
+        geoCache.current = { key, municipality, region, postcode };
+        apply(municipality, region, postcode);
       })
       .catch(() => {});
   };
