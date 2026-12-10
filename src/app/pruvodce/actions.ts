@@ -7,6 +7,7 @@ import { formatTemp } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
 import { getForecastSafe } from "@/lib/weather";
+import type { CadastreSelection } from "@/app/(app)/zahrada/nova/_lib/geo";
 import { gardenDimensions, starterItems } from "./starter";
 
 type GardenType = Database["public"]["Enums"]["garden_type"];
@@ -25,6 +26,8 @@ export type WizardInput = {
   digestTime: string;
   /** 1–4: last step the user reached */
   step: number;
+  /** When set, the garden is founded from this cadastre selection instead of a generic rectangle. */
+  cadastre: CadastreSelection | null;
 };
 
 export type WizardResult = { ok: true } | { ok: false; error: string };

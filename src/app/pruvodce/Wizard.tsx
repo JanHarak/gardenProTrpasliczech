@@ -5,12 +5,14 @@ import { BrandName } from "@/components/BrandName";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { Icon, LogoMark } from "@/components/icons";
-import { Switch } from "@/components/ui-client";
+import { Segmented, Switch } from "@/components/ui-client";
 import { WORK_CALENDAR } from "@/data/work-calendar";
 import { GARDEN_SIZE_LABELS } from "@/lib/labels";
 import type { Database } from "@/lib/supabase/database.types";
 import { completeOnboarding, finishLater, previewWeather, type WizardInput } from "./actions";
 import { reverseGeocode, searchPlaces, type Place } from "./geo";
+import { CadastrePicker, fmt, type PickerMode } from "@/app/(app)/zahrada/nova/_components/CadastrePicker";
+import { buildCadastreSelection, type CadastreSelection, type PickerValue } from "@/app/(app)/zahrada/nova/_lib/geo";
 
 type GardenType = Database["public"]["Enums"]["garden_type"];
 type GardenSize = Database["public"]["Enums"]["garden_size"];
@@ -19,7 +21,7 @@ type Category = Database["public"]["Enums"]["app_category"];
 
 export type WizardCrop = { pk: number; name: string; category: Category; sow: number[]; harvest: number[] };
 
-type Initial = Omit<WizardInput, "unsure" | "nickname" | "step">;
+type Initial = Omit<WizardInput, "unsure" | "nickname" | "step" | "cadastre">;
 
 const STEP_LABELS = ["Poloha", "Zahrada", "Plodiny", "Rady a upozornění", "Hotovo"];
 
@@ -88,6 +90,10 @@ export function Wizard({
   const [nickname, setNickname] = useState(initialNickname);
   const [notify, setNotify] = useState(initial.notify);
   const [digestTime, setDigestTime] = useState(TIMES.includes(initial.digestTime) ? initial.digestTime : "07:00");
+  const [cadastre, setCadastre] = useState<CadastreSelection | null>(null);
+  const [locMode, setLocMode] = useState<"katastr" | "obec">(initial.location ? "obec" : "katastr");
+  const [pickerMode, setPickerMode] = useState<PickerMode>("mapa");
+  const geoToken = useRef(0);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -110,7 +116,33 @@ export function Wizard({
     notify,
     digestTime,
     step,
+    cadastre,
   });
+
+  // Cadastre selection → garden + location. Fills obec/kraj/PSČ by reverse-geocoding
+  // the plot centre (ČÚZK gives obec/PSČ but no kraj, and a map-only pick has no obec).
+  const onCadastre = (v: PickerValue | null) => {
+    setError("");
+    if (!v) {
+      setCadastre(null);
+      setLocation(null);
+      return;
+    }
+    const token = ++geoToken.current;
+    const base = buildCadastreSelection(v, v.autoW, v.autoL);
+    setCadastre(base);
+    setLocation(base.municipality ? { municipality: base.municipality, region: base.region, postcode: base.postcode, lat: base.lat, lon: base.lon } : null);
+    reverseGeocode(base.lat, base.lon)
+      .then((rev) => {
+        if (token !== geoToken.current) return;
+        const municipality = base.municipality ?? rev.municipality ?? null;
+        const region = rev.region ?? base.region ?? null;
+        const postcode = base.postcode ?? rev.postcode ?? null;
+        setCadastre({ ...base, municipality, region, postcode });
+        setLocation(municipality ? { municipality, region, postcode, lat: base.lat, lon: base.lon } : null);
+      })
+      .catch(() => {});
+  };
 
   const validate = (): string => {
     if (step === 1 && !location) return "Vyberte obec ze seznamu, nebo použijte svou polohu.";
@@ -243,13 +275,53 @@ export function Wizard({
                   </h1>
                   <p className={lead}>Podle místa hlídáme mráz a sucho a doporučujeme termíny výsevu pro váš kraj.</p>
                 </div>
-                <LocationStep
-                  location={location}
-                  onPick={(p) => {
-                    setLocation(p);
-                    setError("");
-                  }}
-                />
+                {locMode === "katastr" ? (
+                  <div className="flex flex-col gap-4">
+                    <Segmented
+                      label="Jak najít pozemek"
+                      value={pickerMode}
+                      onChange={setPickerMode}
+                      options={[
+                        { value: "mapa", label: "Na mapě" },
+                        { value: "adresa", label: "Adresa" },
+                        { value: "parcela", label: "Číslo parcely" },
+                      ]}
+                    />
+                    <CadastrePicker mode={pickerMode} onValueChange={onCadastre} onError={(m) => setError(m ?? "")} />
+                    <button
+                      type="button"
+                      className="btn btn-ghost min-h-11 self-start px-2 text-sm font-semibold"
+                      onClick={() => {
+                        setLocMode("obec");
+                        setCadastre(null);
+                        setError("");
+                      }}
+                    >
+                      Zadat jen obec a PSČ
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    <LocationStep
+                      location={location}
+                      onPick={(p) => {
+                        setLocation(p);
+                        setCadastre(null);
+                        setError("");
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-ghost min-h-11 self-start px-2 text-sm font-semibold"
+                      onClick={() => {
+                        setLocMode("katastr");
+                        setError("");
+                      }}
+                    >
+                      Najít pozemek přesně v katastru
+                    </button>
+                  </div>
+                )}
               </>
             ) : null}
 
@@ -284,18 +356,24 @@ export function Wizard({
                   </div>
                 </fieldset>
                 {gardenType !== "balcony" ? (
-                  <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-                    <legend className="mb-2 p-0 text-sm font-bold">
-                      Přibližná velikost <span className="font-normal text-muted">(nepovinné)</span>
-                    </legend>
-                    <div className="flex flex-wrap gap-2">
-                      {SIZES.map((z) => (
-                        <PillRadio key={z} name="garden-size" checked={size === z} onChange={() => setSize(z)}>
-                          {GARDEN_SIZE_LABELS[z]}
-                        </PillRadio>
-                      ))}
-                    </div>
-                  </fieldset>
+                  cadastre ? (
+                    <p className="m-0 rounded-xl bg-surface-alt px-3.5 py-3 text-sm">
+                      Rozměr z katastru: <strong>{fmt(cadastre.width)} × {fmt(cadastre.length)} m</strong>
+                    </p>
+                  ) : (
+                    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+                      <legend className="mb-2 p-0 text-sm font-bold">
+                        Přibližná velikost <span className="font-normal text-muted">(nepovinné)</span>
+                      </legend>
+                      <div className="flex flex-wrap gap-2">
+                        {SIZES.map((z) => (
+                          <PillRadio key={z} name="garden-size" checked={size === z} onChange={() => setSize(z)}>
+                            {GARDEN_SIZE_LABELS[z]}
+                          </PillRadio>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )
                 ) : null}
               </>
             ) : null}
