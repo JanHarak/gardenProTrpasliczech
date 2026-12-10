@@ -150,3 +150,69 @@ export function localBox(frame: LocalFrame, ring: LonLat[], W: number, L: number
   if (x2 - x1 < 0.5 || y2 - y1 < 0.5) return null;
   return { x: r2(x1), y: r2(y1), w: r2(x2 - x1), h: r2(y2 - y1) };
 }
+
+// ---------------------------------------------------------------------------
+// Shared cadastre selection (used by CadastrePicker, /zahrada/nova and the wizard)
+// ---------------------------------------------------------------------------
+
+/** Garden-item box derived from a RÚIAN building ring (planner metres). */
+export type CadastreBuilding = { x: number; y: number; width: number; length: number; needsCheck?: boolean };
+
+/** Everything needed to found a garden from the cadastre, at a chosen width/length. */
+export type CadastreSelection = {
+  width: number;
+  length: number;
+  lat: number;
+  lon: number;
+  municipality: string | null;
+  region: string | null;
+  postcode: string | null;
+  parcels: { ku: string; kuCode: number; number: string; accuracy: string }[];
+  outline: { type: "MultiPolygon"; coordinates: number[][][][] } | null;
+  origin: { lat: number; lon: number } | null;
+  northRotation: number;
+  boundaryApproximate: boolean;
+  buildings: CadastreBuilding[];
+};
+
+/** Raw ingredients the CadastrePicker emits; `buildCadastreSelection` turns them into a selection at a given size. */
+export type PickerValue = {
+  frame: LocalFrame;
+  rings: LonLat[][];
+  parcels: { ku: string; kuCode: number; number: string; accuracy: string }[];
+  buildingRings: LonLat[][];
+  place: { lat: number; lon: number; municipality: string | null; postcode: string | null };
+  autoW: number;
+  autoL: number;
+  approx: boolean;
+};
+
+/** Build a CadastreSelection from picker ingredients at width W, length L (metres). */
+export function buildCadastreSelection(v: PickerValue, W: number, L: number): CadastreSelection {
+  const buildings = v.buildingRings
+    .map((ring): CadastreBuilding | null => {
+      const box = localBox(v.frame, ring, W, L);
+      if (!box) return null;
+      // Non-rectangular or rotated buildings fill their box poorly → "needs check".
+      let a = 0;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) a += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]);
+      const areaM2 = Math.abs(a / 2) * M_PER_DEG_LON_EQ * Math.cos((v.frame.lat0 * Math.PI) / 180) * M_PER_DEG_LAT;
+      return { x: box.x, y: box.y, width: box.w, length: box.h, needsCheck: areaM2 / (box.w * box.h) < 0.8 };
+    })
+    .filter((b): b is CadastreBuilding => b !== null);
+  return {
+    width: W,
+    length: L,
+    lat: v.frame.center.lat,
+    lon: v.frame.center.lon,
+    municipality: v.place.municipality,
+    region: null,
+    postcode: v.place.postcode,
+    parcels: v.parcels,
+    outline: localOutline(v.frame, v.rings),
+    origin: v.frame.origin,
+    northRotation: v.frame.northRotation,
+    boundaryApproximate: v.approx,
+    buildings,
+  };
+}
