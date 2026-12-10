@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Ping Supabase REST
         run: |
-          URL="${{ secrets.SUPABASE_URL || 'https://nqrnryerfiafwbtielxy.supabase.co' }}"
+          URL="${{ secrets.SUPABASE_URL }}"
           KEY="${{ secrets.SUPABASE_ANON_KEY }}"
           curl -sS -o /dev/null -w "keep-alive HTTP %{http_code}\n" \
             "$URL/rest/v1/crops?select=crop_pk&limit=1" \
